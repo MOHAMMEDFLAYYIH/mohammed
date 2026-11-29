@@ -23,12 +23,12 @@ window.addEventListener('load', () => {
 window.addEventListener('scroll', () => {
   const nb = document.getElementById('navbar');
   if (window.scrollY > 60) {
-    nb.style.background = 'rgba(10,10,10,0.92)';
-    nb.style.borderColor = 'rgba(255,255,255,0.06)';
-    nb.style.boxShadow = '0 8px 32px rgba(0,0,0,0.5)';
+    nb.style.background = 'rgba(255,255,255,0.96)';
+    nb.style.borderColor = '#d0d7de';
+    nb.style.boxShadow = '0 8px 24px rgba(140,149,159,0.16)';
   } else {
-    nb.style.background = 'rgba(255,255,255,0.08)';
-    nb.style.borderColor = 'rgba(255,255,255,0.1)';
+    nb.style.background = 'rgba(255,255,255,0.92)';
+    nb.style.borderColor = '#d0d7de';
     nb.style.boxShadow = 'none';
   }
 }, { passive: true });
@@ -58,7 +58,7 @@ function setLang(l) {
   document.documentElement.dir = isAr ? 'rtl' : 'ltr';
   document.body.classList.toggle('en', !isAr);
   document.body.style.direction = isAr ? 'rtl' : 'ltr';
-  langBtn.textContent = isAr ? '🇬🇧 EN' : '🇸🇦 AR';
+  langBtn.textContent = isAr ? 'English' : 'العربية';
   // Update all translatable
   document.querySelectorAll('[data-ar][data-en]').forEach(el => {
     const val = isAr ? el.dataset.ar : el.dataset.en;
@@ -136,7 +136,7 @@ document.addEventListener('mousemove', e => {
   if (e.clientY > r.bottom) return;
   const x = ((e.clientX - r.left) / r.width) * 100;
   const y = ((e.clientY - r.top) / r.height) * 100;
-  g.style.background = `radial-gradient(ellipse at ${x}% ${y}%, rgba(79,255,176,0.12) 0%, transparent 60%)`;
+  g.style.background = `radial-gradient(ellipse at ${x}% ${y}%, rgba(9,105,218,0.07) 0%, transparent 60%)`;
 });
 
 /* ===== CONTACT FORM ===== */
@@ -147,8 +147,8 @@ if (form) {
     const btn = document.getElementById('submitBtn');
     const orig = btn.innerHTML;
     btn.innerHTML = '<span>✅ ' + (lang === 'ar' ? 'تم الإرسال بنجاح!' : 'Message Sent!') + '</span>';
-    btn.style.background = '#22C55E';
-    btn.style.boxShadow = '5px 5px 0 #166534';
+    btn.style.background = '#1f883d';
+    btn.style.boxShadow = 'none';
     btn.disabled = true;
     setTimeout(() => {
       btn.innerHTML = orig;
@@ -277,13 +277,13 @@ initTimelineScroll();
 const botReplies = {
   ar: {
     services: "أقدم خدمات متكاملة لتطوير تطبيقات الجوال باستخدام Flutter، بما في ذلك:\n- تطوير تطبيقات iOS & Android بكود موحد.\n- تحويل تصاميم Figma بدقة بكسل-بيكسل.\n- إدارة الحالة باستخدام BLoC و GetX.\n- ربط خوادم REST APIs و Firebase/Supabase.\n- فحص وتحسين أداء التطبيقات وتقليص حجمها.\n- نشر التطبيقات على App Store و Google Play.",
-    projects: "لقد قمت ببناء العديد من التطبيقات المميزة:\n1. **Malej (ملج)**: تطبيق إدارة مشاريع البناء (Supabase، معمارية Clean Architecture).\n2. **NewsLingo**: تطبيق لتعلم اللغة الإنجليزية لمتحدثي العربية (Offline-First، باستخدام Hive DB و BLoC/Cubit).\n3. **SplitEase**: تطبيق تقسيم الفواتير مع واجهة Bento Grid (Hive DB، عملات متعددة).\n4. **Meney**: تطبيق إدارة التمويل الشخصي (Supabase ومزامنة فورية).",
+    projects: "لقد قمت ببناء العديد من التطبيقات المميزة:\n1. **Mostar (مسطر)**: تطبيق إدارة مشاريع البناء (Supabase، معمارية Clean Architecture).\n2. **NewsLingo**: تطبيق لتعلم اللغة الإنجليزية لمتحدثي العربية (Offline-First، باستخدام Hive DB و BLoC/Cubit).\n3. **SplitEase**: تطبيق تقسيم الفواتير مع واجهة Bento Grid (Hive DB، عملات متعددة).\n4. **Meney**: تطبيق إدارة التمويل الشخصي (Supabase ومزامنة فورية).",
     available: "نعم! أنا متاح للعمل حالياً كـ Freelancer أو للتعاقد والمشاريع بدوام كامل أو جزئي. لنتحدث عن فكرتك ونحولها لتطبيق حقيقي!",
     contact: "يمكنك التواصل معي مباشرة عبر:\n- ✉️ البريد الإلكتروني: mohammedihsanflayyih@gmail.com\n- 💬 واتساب: بالنقر على الزر العائم أسفل اليسار.\n- 📝 أو املأ نموذج الاتصال في أسفل الصفحة وسأرد عليك فوراً!"
   },
   en: {
     services: "I provide end-to-end mobile development services using Flutter, including:\n- Cross-Platform iOS & Android development.\n- Figma to Flutter UI conversion (pixel-perfect).\n- State management with BLoC & GetX.\n- REST APIs & Firebase/Supabase integration.\n- Performance profiling & size optimization.\n- Publishing to App Store & Google Play Store.",
-    projects: "I have built several professional apps:\n1. **Malej (ملج)**: Construction Project Management App (Supabase, Clean Architecture).\n2. **NewsLingo**: English-Learning App for Arabic speakers (Offline-First, Hive, BLoC/Cubit).\n3. **SplitEase**: Bento Grid Bill-Splitting App (Hive DB, multi-currency).\n4. **Meney**: Personal Finance Management App (Supabase, real-time sync).",
+    projects: "I have built several professional apps:\n1. **Mostar**: Construction Project Management App (Supabase, Clean Architecture).\n2. **NewsLingo**: English-Learning App for Arabic speakers (Offline-First, Hive, BLoC/Cubit).\n3. **SplitEase**: Bento Grid Bill-Splitting App (Hive DB, multi-currency).\n4. **Meney**: Personal Finance Management App (Supabase, real-time sync).",
     available: "Yes! I am currently available for freelance work, contract roles, or full/part-time opportunities. Let's discuss your project!",
     contact: "You can reach me directly via:\n- ✉️ Email: mohammedihsanflayyih@gmail.com\n- 💬 WhatsApp: Click the floating button in the bottom-left.\n- 📝 Or fill out the contact form below and I'll reply instantly!"
   }
@@ -335,17 +335,23 @@ if (chatToggleBtn && chatWindow) {
   }
 
   // Function to add chat bubbles
+  function escapeChatHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+  function formatChat(str) {
+    return escapeChatHtml(str)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
   function addChatMessage(textAr, textEn, sender) {
     const msg = document.createElement('div');
     msg.className = `chat-msg ${sender}`;
     msg.dataset.ar = textAr;
     msg.dataset.en = textEn;
 
-    // Replace newlines with <br> for neat formatting
-    const formattedAr = textAr.replace(/\n/g, '<br>');
-    const formattedEn = textEn.replace(/\n/g, '<br>');
-
-    msg.innerHTML = lang === 'ar' ? formattedAr : formattedEn;
+    msg.innerHTML = formatChat(lang === 'ar' ? textAr : textEn);
     chatMessages.appendChild(msg);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
@@ -454,3 +460,28 @@ if (chatToggleBtn && chatWindow) {
     });
   }
 }
+
+/* ===== CONTRIBUTION GRAPH (GitHub-style) ===== */
+(function initContribGraph() {
+  const graph = document.getElementById('contribGraph');
+  if (!graph) return;
+  const total = 53 * 7; // 53 weeks
+  let seed = 2026;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < total; i++) {
+    const r = rand();
+    let level = 0;
+    if (r > 0.93) level = 4;
+    else if (r > 0.80) level = 3;
+    else if (r > 0.62) level = 2;
+    else if (r > 0.36) level = 1;
+    const cell = document.createElement('i');
+    cell.className = 'c' + level;
+    frag.appendChild(cell);
+  }
+  graph.appendChild(frag);
+})();
