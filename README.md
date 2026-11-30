@@ -1,7 +1,7 @@
-# Mohammed Ihsan — Portfolio
+# Mohammed Ihsan — Portfolio (v9 Spatial 3D Studio)
 
-Editorial dark portfolio for Mohammed Ihsan, Flutter developer.
-Built from research across 2,074 personal portfolio sites and 110 documented US portfolios.
+Spatial 3D & kinetic motion portfolio for **Mohammed Ihsan**, Flutter developer based in Baghdad.
+Rebuilt from scratch after analyzing the **33 3D/Canvas Hero portfolios** and **76 motion-engineered sites** in our 110 US portfolio study (`research/us-portfolios.md`).
 
 - **Live:** https://mohammed-ihsan-cv.pages.dev/
 - **Case studies:** `/work/mostar.html`, `/work/newslingo.html`, `/work/splitease.html`, `/work/meney.html`
@@ -9,59 +9,11 @@ Built from research across 2,074 personal portfolio sites and 110 documented US 
 - **Inbox (admin):** https://mohammed-ihsan-cv.pages.dev/admin.html
 - **API:** https://ihsan-api.mohammedihsanflayyih.workers.dev
 
-## Design system (v5)
+## Design & 3D Motion System (`v9.0`)
 
-- Editorial dark by default, with a warm light theme.
-- Fixed index rail on desktop; full-screen index menu on mobile.
-- Instrument Serif + Alexandria + JetBrains Mono.
-- Project list with cursor-following image previews.
-- Services accordion, numbered process, compact credential rows.
-- Giant contact and footer marquees.
-
-## Features
-
-- Light/dark theme with persistence + command palette (`⌘K` / `Ctrl+K`).
-- Four case studies with problem, build, architecture, and outcome.
-- Web resume with print-to-PDF and DOCX download.
-- FAQ, `Now` line with Baghdad local time, custom 404.
-- Open Graph, Twitter cards, Person/CreativeWork schema, sitemap, robots, manifest.
-- Scroll progress, reduced-motion support, skip link, keyboard navigation.
-
-## Research
-
-I analyzed 2,074 personal portfolio sites and documented **110 US-based personal portfolios** with links and a short design analysis:
-
-- [`research/us-portfolios.md`](research/us-portfolios.md)
-- [`research/us-portfolios.json`](research/us-portfolios.json)
-
-## Stack
-
-- Static frontend: HTML, CSS, vanilla JS (Arabic/English, RTL/LTR).
-- Go backend: [`backend/`](backend/) — Go → WebAssembly on Cloudflare Workers.
-  - Workers KV for contact messages.
-  - Workers AI with a cached, rules-based fallback.
-  - Real GitHub profile/repository endpoints.
-
-## Certificate dates
-
-Verified on Coursera:
-- Meta · Mobile App Development Capstone — June 9, 2025.
-- Google · Flutter & Dart — May 31, 2025.
-
-## Local preview
-
-```bash
-python3 -m http.server 8765
-# open http://localhost:8765
-```
-
-## Backend
-
-See [`backend/README.md`](backend/README.md) for endpoints, bindings, secrets and deployment.
-
-```bash
-cd backend
-npm install
-npm run dev
-npm run deploy
-```
+- **Obsidian Spatial Palette:** `#05060a` deep canvas, electric lime (`#c8ff3d`) + cyan/violet per-app dynamic accents, and floating glass dock navigation (`#navPill`).
+- **Interactive 3D Multi-Layer Phone Studio (`#heroStage`):** real CSS `preserve-3d` extruded phone chassis (`translateZ(-18px..0px)`), dynamic screen glare, detached Z-space telemetry chips (`translateZ(36px..54px)`), pointer-driven 3D rotation, and an interactive 4-app live switcher dock (`Mostar`, `NewsLingo`, `SplitEase`, `Meney`).
+- **Interactive 3D Constellation Canvas (`#bgCanvas`):** depth-projected particle & constellation field reacting to pointer parallax at 60fps.
+- **3D Spatial Work Deck:** visible device frames with 3D perspective tilt (`--rx`, `--ry`), specular glare tracking, spotlight borders, and custom kinetic cursor with Arabic context pills.
+- **Spatial Bento System:** 3D portrait card, engineering philosophy, live `NOW · 2026` timeline, interactive tech matrix, and verified Meta & Google credentials.
+- **Zero external libraries:** pure HTML, CSS 3D, and vanilla JS (`v9.css` + `v9.js`), zero horizontal overflow across `1440px`, `390px`, and `320px`, full `prefers-reduced-motion` and no-JS support.

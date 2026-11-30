@@ -14,7 +14,7 @@
     })();
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css?v=6.0" />
+  <link rel="stylesheet" href="v9.css?v=9.0" />
 </head>
 
 <body class="admin-body">
@@ -38,8 +38,8 @@
     <div class="admin-list" id="adminList"></div>
   </main>
 
-  <script src="config.js?v=6.0"></script>
-  <script src="icons.js?v=6.0"></script>
+  <script src="config.js?v=9.0"></script>
+  <script src="icons.js?v=9.0"></script>
   <script>
     (function () {
       const API = window.IHSAN_API;
@@ -95,7 +95,7 @@
 
       async function load(token) {
         if (!API) {
-          setStatus('API URL is not configured (config.js).', true);
+          setStatus('API URL is not configured (config.js?v=9.0).', true);
           return;
         }
         setStatus('Loading…', false);

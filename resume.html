@@ -7,24 +7,14 @@
   <title>Resume — Mohammed Ihsan</title>
   <meta name="description"
     content="Resume of Mohammed Ihsan, Flutter developer and Computer Engineering student in Baghdad. Flutter, Dart, Supabase, Firebase, Clean Architecture." />
-  <meta name="theme-color" content="#080b09" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme') || 'dark';
-        document.documentElement.dataset.theme = t;
-      } catch (e) { }
-    })();
-  </script>
+  <meta name="theme-color" content="#05060a" />
   <link rel="canonical" href="https://mohammed-ihsan-cv.pages.dev/resume.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v9.css?v=9.0" />
 </head>
 
 <body class="resume-body">
@@ -38,9 +28,6 @@
         <a href="index.html#contact">Contact</a>
       </nav>
       <div class="case-nav-actions">
-        <button id="themeToggle" class="icon-btn theme-btn" aria-label="Toggle theme" title="Theme">
-          <span class="icon" data-icon="moon"></span>
-        </button>
         <button class="btn btn-sm btn-ghost" onclick="window.print()">
           <span class="icon" data-icon="printer"></span>
           <span>Print / PDF</span>
@@ -67,14 +54,6 @@
           rel="noopener">linkedin.com/in/mohammed-flayyih</a>
       </div>
       <div class="resume-actions no-print">
-        <a href="MOHAMMED%20FLAYYIH.CV%20.docx" download class="btn btn-dark">
-          <span class="icon" data-icon="download"></span>
-          <span>Download DOCX</span>
-        </a>
-        <button class="btn btn-ghost no-print" onclick="window.print()">
-          <span class="icon" data-icon="printer"></span>
-          <span>Print / PDF</span>
-        </button>
         <a href="index.html#work" class="btn btn-ghost">
           <span class="icon" data-icon="arrow-up-right"></span>
           <span>Selected work</span>
@@ -195,38 +174,6 @@
       </dl>
     </section>
   </main>
-
-  <script src="icons.js?v=6.0"></script>
-  <script>
-    (function () {
-      var btn = document.getElementById('themeToggle');
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function apply(theme) {
-        document.documentElement.dataset.theme = theme;
-        try { localStorage.setItem('theme', theme); } catch (e) { }
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#080b09' : '#f4f1ea');
-        var icon = btn && btn.querySelector('.icon');
-        if (icon && window.IhsanIcons) icon.innerHTML = window.IhsanIcons.oct(theme === 'dark' ? 'sun' : 'moon');
-      }
-      apply(document.documentElement.dataset.theme || 'dark');
-      if (btn) btn.addEventListener('click', function (e) {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        if (!prefersReduced && typeof document.startViewTransition === 'function') {
-          var rect = btn.getBoundingClientRect();
-          var x = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
-          var y = (e && e.clientY) ? e.clientY : rect.top + rect.height / 2;
-          var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-          document.documentElement.style.setProperty('--vt-x', x + 'px');
-          document.documentElement.style.setProperty('--vt-y', y + 'px');
-          document.documentElement.style.setProperty('--vt-r', r + 'px');
-          document.startViewTransition(function () { apply(next); });
-        } else {
-          apply(next);
-        }
-      });
-    })();
-  </script>
 </body>
 
 </html>
