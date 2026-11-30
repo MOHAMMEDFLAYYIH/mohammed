@@ -9,12 +9,13 @@
   <meta name="description" content="محمد إحسان | مطور Flutter متخصص في بناء تطبيقات iOS و Android احترافية." />
   <meta name="google-site-verification" content="googleb917a796fd1f3320" />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3.0" />
+  <link rel="stylesheet" href="style.css?v=3.1" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
@@ -283,7 +284,8 @@
               <div id="contribGraph" class="contrib-graph" aria-hidden="true"></div>
             </div>
             <div class="contrib-foot">
-              <span data-ar="أكثر من 1,200 ساعة برمجة موثّقة" data-en="1,200+ tracked coding hours">أكثر من 1,200 ساعة برمجة موثّقة</span>
+              <span id="contribTotal" data-ar="جارٍ تحميل نشاط GitHub…"
+                data-en="Loading GitHub activity…">جارٍ تحميل نشاط GitHub…</span>
               <span class="contrib-legend">
                 <span data-ar="أقل" data-en="Less">أقل</span>
                 <i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
@@ -303,6 +305,7 @@
             <ul class="fact-list">
               <li><span class="fact-key" data-ar="التخصص" data-en="Focus">التخصص</span><span class="fact-val" data-ar="تطبيقات Flutter" data-en="Flutter apps">تطبيقات Flutter</span></li>
               <li><span class="fact-key" data-ar="المنصات" data-en="Platforms">المنصات</span><span class="fact-val">iOS · Android</span></li>
+              <li><span class="fact-key">GitHub</span><span class="fact-val" id="ghStats">—</span></li>
               <li><span class="fact-key" data-ar="الموقع" data-en="Location">الموقع</span><span class="fact-val" data-ar="بغداد، العراق" data-en="Baghdad, Iraq">بغداد، العراق</span></li>
               <li><span class="fact-key" data-ar="اللغات" data-en="Languages">اللغات</span><span class="fact-val" data-ar="العربية · الإنجليزية" data-en="Arabic · English">العربية · الإنجليزية</span></li>
             </ul>
@@ -856,6 +859,10 @@
               <span data-octicon="comment-discussion"></span>
               <span data-ar="سأرد عليك خلال 24 ساعة" data-en="I usually reply within 24 hours">سأرد عليك خلال 24 ساعة</span>
             </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="fwebsite">Website</label>
+              <input type="text" id="fwebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-row">
               <div class="form-group"><label for="fname" data-ar="الاسم" data-en="Name">الاسم</label>
                 <input type="text" id="fname" autocomplete="name" required /></div>
@@ -949,7 +956,8 @@
       </div>
       <div class="chat-header-info">
         <div class="chat-header-name" data-ar="اسأل محمد" data-en="Ask Ihsan">اسأل محمد</div>
-        <div class="chat-header-status" data-ar="متصل · يرد فوراً" data-en="Online · Replies instantly">متصل · يرد فوراً</div>
+        <div class="chat-header-status" data-ar="مدعوم بالذكاء الاصطناعي · يرد فوراً"
+          data-en="AI-powered · Replies instantly">مدعوم بالذكاء الاصطناعي · يرد فوراً</div>
       </div>
       <button id="chatCloseBtn" class="chat-close-btn" aria-label="إغلاق المحادثة"><span data-octicon="x"></span></button>
     </div>
@@ -986,8 +994,9 @@
     <span class="brand" data-brand="whatsapp"></span>
   </a>
 
-  <script src="icons.js?v=3.0"></script>
-  <script src="script.js?v=3.0"></script>
+  <script src="config.js?v=3.1"></script>
+  <script src="icons.js?v=3.1"></script>
+  <script src="script.js?v=3.1"></script>
 </body>
 
 </html>

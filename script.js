@@ -139,24 +139,49 @@ document.addEventListener('mousemove', e => {
   g.style.background = `radial-gradient(ellipse at ${x}% ${y}%, rgba(9,105,218,0.07) 0%, transparent 60%)`;
 });
 
-/* ===== CONTACT FORM ===== */
+/* ===== CONTACT FORM (real Go API) ===== */
 const form = document.getElementById('contactForm');
 if (form) {
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('submitBtn');
+    if (!btn || btn.disabled) return;
+
+    const api = window.IHSAN_API || '';
     const orig = btn.innerHTML;
-    btn.innerHTML = '<span>✅ ' + (lang === 'ar' ? 'تم الإرسال بنجاح!' : 'Message Sent!') + '</span>';
-    btn.style.background = '#1f883d';
-    btn.style.boxShadow = 'none';
+    const payload = {
+      name: (document.getElementById('fname')?.value || '').trim(),
+      email: (document.getElementById('femail')?.value || '').trim(),
+      subject: (document.getElementById('fsubject')?.value || '').trim(),
+      message: (document.getElementById('fmessage')?.value || '').trim(),
+      website: (document.getElementById('fwebsite')?.value || '').trim()
+    };
+    const sending = lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…';
+    const success = lang === 'ar' ? 'تم إرسال رسالتك!' : 'Message sent!';
+    const failure = lang === 'ar' ? 'تعذّر الإرسال، حاول مرة أخرى' : 'Could not send, please try again';
+
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = orig;
-      btn.style.background = '';
-      btn.style.boxShadow = '';
-      btn.disabled = false;
+    btn.innerHTML = '<span>' + sending + '</span>';
+
+    try {
+      if (!api) throw new Error('API is not configured');
+      const res = await fetch(api + '/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'request failed');
+      btn.innerHTML = '<span>✅ ' + success + '</span>';
       form.reset();
-    }, 3000);
+    } catch (err) {
+      btn.innerHTML = '<span>❌ ' + failure + '</span>';
+    } finally {
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }, 3500);
+    }
   });
 }
 
@@ -379,25 +404,65 @@ if (chatToggleBtn && chatWindow) {
     }
   }
 
+  // Ask the real Go + Workers AI backend, then fall back to local answers.
+  let chatBusy = false;
+
+  function detectIntent(text) {
+    const t = text.toLowerCase();
+    if (t.includes('خدم') || t.includes('service') || t.includes('تطور') || t.includes('برمج') || t.includes('flutter')) return 'services';
+    if (t.includes('مشروع') || t.includes('project') || t.includes('work') || t.includes('تطبيق') || t.includes('app')) return 'projects';
+    if (t.includes('متاح') || t.includes('توظيف') || t.includes('hire') || t.includes('avail') || t.includes('job')) return 'available';
+    if (t.includes('تواصل') || t.includes('contact') || t.includes('email') || t.includes('ايميل') || t.includes('واتس') || t.includes('whatsapp')) return 'contact';
+    return '';
+  }
+
+  async function fetchBotReply(text, key) {
+    const api = window.IHSAN_API || '';
+    if (api) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        const res = await fetch(api + '/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, lang: lang }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.reply) return data.reply;
+      } catch (err) {
+        // fall through to the local knowledge base
+      }
+    }
+    const intent = key || detectIntent(text);
+    if (intent && botReplies[lang] && botReplies[lang][intent]) {
+      return botReplies[lang][intent];
+    }
+    return lang === 'ar'
+      ? 'تعذّر الوصول للمساعد حالياً. يمكنك التواصل مباشرة عبر البريد mohammedihsanflayyih@gmail.com أو واتساب ‎+964 775 533 2607.'
+      : 'The assistant is unavailable right now. Reach Mohammed at mohammedihsanflayyih@gmail.com or WhatsApp +964 775 533 2607.';
+  }
+
+  async function answerChat(promptAr, promptEn, key) {
+    if (chatBusy) return;
+    chatBusy = true;
+    addChatMessage(promptAr, promptEn, 'user');
+    showChatTypingIndicator();
+    try {
+      const reply = await fetchBotReply(lang === 'ar' ? promptAr : promptEn, key);
+      removeChatTypingIndicator();
+      addChatMessage(reply, reply, 'bot');
+    } finally {
+      chatBusy = false;
+    }
+  }
+
   // Handle suggestion prompts
   const sugKeys = ['services', 'projects', 'available', 'contact'];
   document.querySelectorAll('.chat-sug-btn').forEach((btn, index) => {
     btn.addEventListener('click', () => {
-      const promptAr = btn.dataset.ar;
-      const promptEn = btn.dataset.en;
-      const key = sugKeys[index];
-
-      // Add user prompt bubble
-      addChatMessage(promptAr, promptEn, 'user');
-
-      // Show typing indicator
-      showChatTypingIndicator();
-
-      // Answer after delay
-      setTimeout(() => {
-        removeChatTypingIndicator();
-        addChatMessage(botReplies.ar[key], botReplies.en[key], 'bot');
-      }, 1000);
+      answerChat(btn.dataset.ar, btn.dataset.en, sugKeys[index]);
     });
   });
 
@@ -418,70 +483,102 @@ if (chatToggleBtn && chatWindow) {
 
     chatSendBtn.addEventListener('click', () => {
       const text = chatInput.value.trim();
-      if (!text) return;
+      if (!text || chatBusy) return;
 
       chatInput.value = '';
       chatSendBtn.classList.remove('active');
       chatSendBtn.disabled = true;
 
-      // Add user message
-      addChatMessage(text, text, 'user');
-
-      // Show typing indicator
-      showChatTypingIndicator();
-
-      setTimeout(() => {
-        removeChatTypingIndicator();
-
-        let matchedKey = '';
-        const textLower = text.toLowerCase();
-
-        if (textLower.includes('خدم') || textLower.includes('service') || textLower.includes('تطور') || textLower.includes('برمج') || textLower.includes('فلتر') || textLower.includes('flutter')) {
-          matchedKey = 'services';
-        } else if (textLower.includes('مشروع') || textLower.includes('عمل') || textLower.includes('project') || textLower.includes('work') || textLower.includes('app') || textLower.includes('تطبيق')) {
-          matchedKey = 'projects';
-        } else if (textLower.includes('متاح') || textLower.includes('توظيف') || textLower.includes('شغل') || textLower.includes('hire') || textLower.includes('avail') || textLower.includes('job') || textLower.includes('فرصة')) {
-          matchedKey = 'available';
-        } else if (textLower.includes('تواصل') || textLower.includes('رقم') || textLower.includes('ايميل') || textLower.includes('contact') || textLower.includes('email') || textLower.includes('phone') || textLower.includes('whatsapp') || textLower.includes('واتس')) {
-          matchedKey = 'contact';
-        }
-
-        let replyAr, replyEn;
-        if (matchedKey) {
-          replyAr = botReplies.ar[matchedKey];
-          replyEn = botReplies.en[matchedKey];
-        } else {
-          replyAr = "شكراً لرسالتك! لم أفهم هذا السؤال تماماً، ولكن يمكنك التواصل معي مباشرة لمناقشة أي تفاصيل عبر البريد الإلكتروني: mohammedihsanflayyih@gmail.com أو واتساب: +9647755332607.";
-          replyEn = "Thanks for your message! I didn't quite get that, but you can contact me directly to discuss details via email: mohammedihsanflayyih@gmail.com or WhatsApp: +9647755332607.";
-        }
-
-        addChatMessage(replyAr, replyEn, 'bot');
-      }, 1000);
+      answerChat(text, text, '');
     });
   }
 }
 
-/* ===== CONTRIBUTION GRAPH (GitHub-style) ===== */
+/* ===== CONTRIBUTION PLACEHOLDER (replaced by real API data) ===== */
 (function initContribGraph() {
   const graph = document.getElementById('contribGraph');
   if (!graph) return;
-  const total = 53 * 7; // 53 weeks
-  let seed = 2026;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
   const frag = document.createDocumentFragment();
-  for (let i = 0; i < total; i++) {
-    const r = rand();
-    let level = 0;
-    if (r > 0.93) level = 4;
-    else if (r > 0.80) level = 3;
-    else if (r > 0.62) level = 2;
-    else if (r > 0.36) level = 1;
+  for (let i = 0; i < 53 * 7; i++) {
     const cell = document.createElement('i');
-    cell.className = 'c' + level;
+    cell.className = 'c0';
     frag.appendChild(cell);
   }
   graph.appendChild(frag);
 })();
+
+/* ===== REAL DATA FROM THE GO API ===== */
+function renderContribGraph(days) {
+  const graph = document.getElementById('contribGraph');
+  if (!graph || !Array.isArray(days) || !days.length) return;
+  const frag = document.createDocumentFragment();
+  const first = new Date(days[0].date + 'T00:00:00Z');
+  const pad = isNaN(first.getTime()) ? 0 : first.getUTCDay();
+  for (let i = 0; i < pad; i++) {
+    const c = document.createElement('i');
+    c.className = 'c0';
+    c.style.visibility = 'hidden';
+    frag.appendChild(c);
+  }
+  days.forEach((d) => {
+    const c = document.createElement('i');
+    const level = Math.max(0, Math.min(4, Number(d.level) || 0));
+    c.className = 'c' + level;
+    c.title = d.date + ': ' + d.count;
+    frag.appendChild(c);
+  });
+  graph.replaceChildren(frag);
+}
+
+function setContribTotal(total) {
+  const el = document.getElementById('contribTotal');
+  if (!el || typeof total !== 'number') return;
+  el.dataset.ar = total + ' مساهمة على GitHub في آخر سنة';
+  el.dataset.en = total + ' GitHub contributions in the last year';
+  el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+}
+
+function setContribUnavailable() {
+  const el = document.getElementById('contribTotal');
+  if (!el) return;
+  el.dataset.ar = 'نشاط GitHub غير متاح حالياً';
+  el.dataset.en = 'GitHub activity is unavailable right now';
+  el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+}
+
+async function loadRealData() {
+  const api = window.IHSAN_API;
+  if (!api) {
+    setContribUnavailable();
+    return;
+  }
+
+  try {
+    const res = await fetch(api + '/api/contributions');
+    const data = await res.json();
+    if (res.ok && Array.isArray(data.days) && data.days.length) {
+      renderContribGraph(data.days);
+      setContribTotal(data.total);
+    } else {
+      setContribUnavailable();
+    }
+  } catch (err) {
+    setContribUnavailable();
+  }
+
+  try {
+    const res = await fetch(api + '/api/github');
+    const data = await res.json();
+    if (res.ok && data.stats) {
+      const s = data.stats;
+      const el = document.getElementById('ghStats');
+      if (el) {
+        el.dataset.ar = s.followers + ' متابع · ' + s.publicRepos + ' مستودع · ' + s.totalStars + ' نجمة';
+        el.dataset.en = s.followers + ' followers · ' + s.publicRepos + ' repos · ' + s.totalStars + ' stars';
+        el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+      }
+    }
+  } catch (err) { /* ignore */ }
+}
+
+loadRealData();

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ihsan-api",
+  "main": "./build/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "npm run build"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "MESSAGES",
+      "id": "a2fd655310804c2c9ad9c997dfe5700f"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
