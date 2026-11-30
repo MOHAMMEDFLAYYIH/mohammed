@@ -32,7 +32,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=5.0" />
+  <link rel="stylesheet" href="../style.css?v=6.0" />
+  <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,11 +65,11 @@
         <a href="../index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
       </nav>
       <div class="case-nav-actions">
-        <button id="themeToggle" class="icon-btn theme-btn" aria-label="تبديل المظهر" title="Theme">
+        <button id="themeToggle" class="icon-btn theme-btn" data-magnetic aria-label="تبديل المظهر" title="Theme">
           <span class="icon" data-icon="moon"></span>
         </button>
         <button id="langToggle" class="lang-btn" title="Switch Language">EN</button>
-        <a href="../index.html#contact" class="btn btn-dark btn-sm">
+        <a href="../index.html#contact" class="btn btn-dark btn-sm" data-magnetic>
           <span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span>
           <span class="icon" data-icon="arrow-up-right"></span>
         </a>
@@ -77,7 +78,7 @@
   </header>
 
   <main id="main">
-    <section class="case-hero">
+    <section class="case-hero" data-reveal>
       <div class="container">
         <span class="kicker"><span class="dot"></span><span data-ar="أداة مالية · 2024" data-en="Finance utility · 2024">أداة مالية · 2024</span></span>
         <h1 class="case-title">SplitEase <span class="case-title-ar"></span></h1>
@@ -92,7 +93,7 @@
     </section>
 
     <div class="container">
-      <div class="case-cover" data-reveal>
+      <div class="case-cover" data-reveal style="--d: 0.08s">
         <div class="work-media cover cover-split">
           <div class="cover-orb orb-a"></div><div class="cover-orb orb-b"></div>
           <div class="cover-ui split-ui"><div class="split-top"><span>Dinner · 4 people</span><span class="split-total">$128.40</span></div><div class="split-avatars"><i>AK</i><i>MI</i><i>SA</i><i>+1</i></div><div class="split-row"><span></span><b>$32.10</b></div><div class="split-row"><span></span><b>$32.10</b></div><div class="split-row"><span></span><b>$64.20</b></div></div>
@@ -102,42 +103,42 @@
     </div>
 
     <article class="case-body container">
-      <h2 data-ar="نظرة عامة" data-en="Overview">نظرة عامة</h2>
-      <p data-ar="SplitEase يعيد تصميم تجربة تقسيم الفواتير: واجهة Bento Grid، مظهر AMOLED، عملات متعددة، وكل شيء محفوظ محلياً." data-en="SplitEase rethinks bill splitting: a Bento Grid interface, AMOLED theme, multiple currencies, and everything stored locally.">SplitEase يعيد تصميم تجربة تقسيم الفواتير: واجهة Bento Grid، مظهر AMOLED، عملات متعددة، وكل شيء محفوظ محلياً.</p>
+      <h2 data-reveal data-ar="نظرة عامة" data-en="Overview">نظرة عامة</h2>
+      <p data-reveal data-ar="SplitEase يعيد تصميم تجربة تقسيم الفواتير: واجهة Bento Grid، مظهر AMOLED، عملات متعددة، وكل شيء محفوظ محلياً." data-en="SplitEase rethinks bill splitting: a Bento Grid interface, AMOLED theme, multiple currencies, and everything stored locally.">SplitEase يعيد تصميم تجربة تقسيم الفواتير: واجهة Bento Grid، مظهر AMOLED، عملات متعددة، وكل شيء محفوظ محلياً.</p>
 
-      <h2 data-ar="المشكلة" data-en="The problem">المشكلة</h2>
-      <p data-ar="تقسيم المصاريف بين الأصدقاء فوضوي: حسابات ذهنية، رسائل متفرقة، وتطبيقات مليئة بالخيارات غير الضرورية." data-en="Splitting expenses with friends is messy: mental math, scattered messages, and apps full of unnecessary options.">تقسيم المصاريف بين الأصدقاء فوضوي: حسابات ذهنية، رسائل متفرقة، وتطبيقات مليئة بالخيارات غير الضرورية.</p>
+      <h2 data-reveal data-ar="المشكلة" data-en="The problem">المشكلة</h2>
+      <p data-reveal data-ar="تقسيم المصاريف بين الأصدقاء فوضوي: حسابات ذهنية، رسائل متفرقة، وتطبيقات مليئة بالخيارات غير الضرورية." data-en="Splitting expenses with friends is messy: mental math, scattered messages, and apps full of unnecessary options.">تقسيم المصاريف بين الأصدقاء فوضوي: حسابات ذهنية، رسائل متفرقة، وتطبيقات مليئة بالخيارات غير الضرورية.</p>
 
-      <h2 data-ar="ما بنيته" data-en="What I built">ما بنيته</h2>
+      <h2 data-reveal data-ar="ما بنيته" data-en="What I built">ما بنيته</h2>
       <div class="case-features">
-        <div class="case-feature">
+        <div class="case-feature" data-spotlight data-reveal style="--d: 0.04s">
           <h3 data-ar="Bento Grid" data-en="Bento Grid">Bento Grid</h3>
           <p data-ar="تخطيط بصري واضح بدل قوائم طويلة." data-en="A clear visual layout instead of long lists.">تخطيط بصري واضح بدل قوائم طويلة.</p>
         </div>
-        <div class="case-feature">
+        <div class="case-feature" data-spotlight data-reveal style="--d: 0.1s">
           <h3 data-ar="ثلاثة مظاهر" data-en="Three themes">ثلاثة مظاهر</h3>
           <p data-ar="فاتح، داكن، وAMOLED." data-en="Light, dark, and AMOLED.">فاتح، داكن، وAMOLED.</p>
         </div>
-        <div class="case-feature">
+        <div class="case-feature" data-spotlight data-reveal style="--d: 0.16s">
           <h3 data-ar="عملات متعددة" data-en="Multi-currency">عملات متعددة</h3>
           <p data-ar="تقسيم دقيق بدون تحويل يدوي." data-en="Precise splitting without manual conversion.">تقسيم دقيق بدون تحويل يدوي.</p>
         </div>
-        <div class="case-feature">
+        <div class="case-feature" data-spotlight data-reveal style="--d: 0.22s">
           <h3 data-ar="محلي أولاً" data-en="Local-first">محلي أولاً</h3>
           <p data-ar="بيانات فورية محفوظة عبر Hive." data-en="Instant data stored with Hive.">بيانات فورية محفوظة عبر Hive.</p>
         </div>
       </div>
 
-      <h2 data-ar="المعمارية والتقنيات" data-en="Architecture & stack">المعمارية والتقنيات</h2>
-      <p data-ar="Flutter مع Hive للتخزين المحلي، ونظام تخطيط Bento قابل لإعادة الاستخدام، وثلاث مجموعات ألوان كاملة." data-en="Flutter with Hive for local storage, a reusable Bento layout system, and three complete color schemes.">Flutter مع Hive للتخزين المحلي، ونظام تخطيط Bento قابل لإعادة الاستخدام، وثلاث مجموعات ألوان كاملة.</p>
+      <h2 data-reveal data-ar="المعمارية والتقنيات" data-en="Architecture & stack">المعمارية والتقنيات</h2>
+      <p data-reveal data-ar="Flutter مع Hive للتخزين المحلي، ونظام تخطيط Bento قابل لإعادة الاستخدام، وثلاث مجموعات ألوان كاملة." data-en="Flutter with Hive for local storage, a reusable Bento layout system, and three complete color schemes.">Flutter مع Hive للتخزين المحلي، ونظام تخطيط Bento قابل لإعادة الاستخدام، وثلاث مجموعات ألوان كاملة.</p>
 
-      <h2 data-ar="النتيجة" data-en="Outcome">النتيجة</h2>
-      <p data-ar="تجربة تقسيم سريعة وواضحة تعمل بدون إنترنت، وتبدو جيدة في كل مظهر." data-en="A fast, clear splitting experience that works without internet and looks good in every theme.">تجربة تقسيم سريعة وواضحة تعمل بدون إنترنت، وتبدو جيدة في كل مظهر.</p>
-      <div class="case-quote" data-ar="التصميم الجيد يختصر الحساب قبل أن يبدأ المستخدم بالضغط." data-en="Good design shortens the math before the user starts tapping.">“التصميم الجيد يختصر الحساب قبل أن يبدأ المستخدم بالضغط.”</div>
+      <h2 data-reveal data-ar="النتيجة" data-en="Outcome">النتيجة</h2>
+      <p data-reveal data-ar="تجربة تقسيم سريعة وواضحة تعمل بدون إنترنت، وتبدو جيدة في كل مظهر." data-en="A fast, clear splitting experience that works without internet and looks good in every theme.">تجربة تقسيم سريعة وواضحة تعمل بدون إنترنت، وتبدو جيدة في كل مظهر.</p>
+      <div class="case-quote" data-reveal data-ar="التصميم الجيد يختصر الحساب قبل أن يبدأ المستخدم بالضغط." data-en="Good design shortens the math before the user starts tapping.">“التصميم الجيد يختصر الحساب قبل أن يبدأ المستخدم بالضغط.”</div>
 
-      <div class="case-next">
+      <div class="case-next" data-reveal>
         <span data-ar="المشروع التالي" data-en="Next project">المشروع التالي</span>
-        <a href="meney.html">Meney <span class="icon" data-icon="arrow-up-right"></span></a>
+        <a href="meney.html" data-cursor="view">Meney <span class="icon" data-icon="arrow-up-right"></span></a>
       </div>
     </article>
   </main>
@@ -149,9 +150,9 @@
     </div>
   </footer>
 
-  <script src="../config.js?v=5.0"></script>
-  <script src="../icons.js?v=5.0"></script>
-  <script src="../script.js?v=5.0"></script>
+  <script src="../config.js?v=6.0"></script>
+  <script src="../icons.js?v=6.0"></script>
+  <script src="../script.js?v=6.0"></script>
 </body>
 
 </html>

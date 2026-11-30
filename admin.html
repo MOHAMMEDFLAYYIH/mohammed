@@ -6,8 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
   <title>Inbox · Ihsan API</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+      } catch (e) { }
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css?v=5.0" />
+  <link rel="stylesheet" href="style.css?v=6.0" />
 </head>
 
 <body class="admin-body">
@@ -31,8 +38,8 @@
     <div class="admin-list" id="adminList"></div>
   </main>
 
-  <script src="config.js?v=5.0"></script>
-  <script src="icons.js?v=5.0"></script>
+  <script src="config.js?v=6.0"></script>
+  <script src="icons.js?v=6.0"></script>
   <script>
     (function () {
       const API = window.IHSAN_API;

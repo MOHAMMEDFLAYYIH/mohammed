@@ -24,7 +24,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5.0" />
+  <link rel="stylesheet" href="style.css?v=6.0" />
 </head>
 
 <body class="resume-body">
@@ -34,6 +34,7 @@
       <nav class="case-nav-links">
         <a href="index.html#work">Work</a>
         <a href="index.html#about">About</a>
+        <a href="index.html#notes">Notes</a>
         <a href="index.html#contact">Contact</a>
       </nav>
       <div class="case-nav-actions">
@@ -195,21 +196,34 @@
     </section>
   </main>
 
-  <script src="icons.js?v=5.0"></script>
+  <script src="icons.js?v=6.0"></script>
   <script>
     (function () {
       var btn = document.getElementById('themeToggle');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function apply(theme) {
         document.documentElement.dataset.theme = theme;
         try { localStorage.setItem('theme', theme); } catch (e) { }
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a100d' : '#f4f2ec');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#080b09' : '#f4f1ea');
         var icon = btn && btn.querySelector('.icon');
         if (icon && window.IhsanIcons) icon.innerHTML = window.IhsanIcons.oct(theme === 'dark' ? 'sun' : 'moon');
       }
-      apply(document.documentElement.dataset.theme || 'light');
-      if (btn) btn.addEventListener('click', function () {
-        apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      apply(document.documentElement.dataset.theme || 'dark');
+      if (btn) btn.addEventListener('click', function (e) {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        if (!prefersReduced && typeof document.startViewTransition === 'function') {
+          var rect = btn.getBoundingClientRect();
+          var x = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
+          var y = (e && e.clientY) ? e.clientY : rect.top + rect.height / 2;
+          var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+          document.documentElement.style.setProperty('--vt-x', x + 'px');
+          document.documentElement.style.setProperty('--vt-y', y + 'px');
+          document.documentElement.style.setProperty('--vt-r', r + 'px');
+          document.startViewTransition(function () { apply(next); });
+        } else {
+          apply(next);
+        }
       });
     })();
   </script>

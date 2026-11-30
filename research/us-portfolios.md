@@ -54,6 +54,7 @@ I analyzed **2074 personal portfolio sites** from the developer-portfolios datas
    _Dark · Manrope · work, about, process, blog, now, uses, booking, resume · austin, texas, schema US, en_US_
 
 - **v5.0:** a full editorial-dark redesign — fixed index rail, Instrument Serif + Alexandria, project list with cursor-follow previews, service accordion, and a giant contact/footer marquee.
+- **v6.0:** closed the remaining high-frequency gaps from the 110-site US audit — added **Engineering Notes** (section `05`, bilingual slide-over reader drawer, 59% pattern #7), elevated **Now / Currently** live focus module in About (46% pattern #6), added **1-click Copy Email** + **15-min Intro Call** booking path (25% pattern #8), and built a restrained **Motion & Craft system** (pattern #10: kinetic preloader, masked hero entrance, easeOutExpo counters, ambient cursor glow & kinetic ring, spring-lerp tilt project preview, 3D portrait tilt/parallax, spotlight cards, magnetic buttons, WAAPI smooth accordions, circular View Transition theme ripple, page transitions, `G`-key navigation chords, and full `prefers-reduced-motion` support).
 
 ## The US portfolio list
 
