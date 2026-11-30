@@ -53,6 +53,8 @@ I analyzed **2074 personal portfolio sites** from the developer-portfolios datas
 10. **Ethan Lanting** — https://ethanlanting.dev/#home  
    _Dark · Manrope · work, about, process, blog, now, uses, booking, resume · austin, texas, schema US, en_US_
 
+- **v5.0:** a full editorial-dark redesign — fixed index rail, Instrument Serif + Alexandria, project list with cursor-follow previews, service accordion, and a giant contact/footer marquee.
+
 ## The US portfolio list
 
 ### 1. Tanay Shah

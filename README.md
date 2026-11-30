@@ -1,7 +1,7 @@
 # Mohammed Ihsan — Portfolio
 
-Personal portfolio for Mohammed Ihsan, Flutter developer.
-Warm editorial design with light/dark themes, case studies, a web resume, and a real Go backend.
+Editorial dark portfolio for Mohammed Ihsan, Flutter developer.
+Built from research across 2,074 personal portfolio sites and 110 documented US portfolios.
 
 - **Live:** https://mohammed-ihsan-cv.pages.dev/
 - **Case studies:** `/work/mostar.html`, `/work/newslingo.html`, `/work/splitease.html`, `/work/meney.html`
@@ -9,18 +9,18 @@ Warm editorial design with light/dark themes, case studies, a web resume, and a 
 - **Inbox (admin):** https://mohammed-ihsan-cv.pages.dev/admin.html
 - **API:** https://ihsan-api.mohammedihsanflayyih.workers.dev
 
-## Stack
+## Design system (v5)
 
-- Static frontend: HTML, CSS, vanilla JS (Arabic/English, RTL/LTR).
-- Go backend: [`backend/`](backend/) — Go → WebAssembly on Cloudflare Workers.
-  - Workers KV for contact messages.
-  - Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`) with a cached, rules-based fallback.
-  - Real GitHub profile/repository endpoints.
+- Editorial dark by default, with a warm light theme.
+- Fixed index rail on desktop; full-screen index menu on mobile.
+- Instrument Serif + Alexandria + JetBrains Mono.
+- Project list with cursor-following image previews.
+- Services accordion, numbered process, compact credential rows.
+- Giant contact and footer marquees.
 
 ## Features
 
-- Light/dark theme with system preference + persistence.
-- Command palette (`⌘K` / `Ctrl+K`).
+- Light/dark theme with persistence + command palette (`⌘K` / `Ctrl+K`).
 - Four case studies with problem, build, architecture, and outcome.
 - Web resume with print-to-PDF and DOCX download.
 - FAQ, `Now` line with Baghdad local time, custom 404.
@@ -33,6 +33,14 @@ I analyzed 2,074 personal portfolio sites and documented **110 US-based personal
 
 - [`research/us-portfolios.md`](research/us-portfolios.md)
 - [`research/us-portfolios.json`](research/us-portfolios.json)
+
+## Stack
+
+- Static frontend: HTML, CSS, vanilla JS (Arabic/English, RTL/LTR).
+- Go backend: [`backend/`](backend/) — Go → WebAssembly on Cloudflare Workers.
+  - Workers KV for contact messages.
+  - Workers AI with a cached, rules-based fallback.
+  - Real GitHub profile/repository endpoints.
 
 ## Certificate dates
 

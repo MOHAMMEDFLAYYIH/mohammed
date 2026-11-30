@@ -1,64 +1,43 @@
-/* Mohammed Ihsan — portfolio interactions */
+/* Mohammed Ihsan — v5.0 interactions */
 let lang = 'ar';
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* ===== PRELOADER + HERO INTRO ===== */
-function revealHero() {
-  const heroItems = document.querySelectorAll('.hero .h-anim');
-  heroItems.forEach((el, i) => {
-    setTimeout(() => el.classList.add('vis'), i * 120 + 80);
+/* ===== PRELOADER ===== */
+function hidePreloader() {
+  const pre = $('#preloader');
+  if (pre) pre.classList.add('gone');
+}
+window.addEventListener('load', () => setTimeout(hidePreloader, 600));
+setTimeout(hidePreloader, 3200);
+
+/* ===== THEME ===== */
+function updateThemeButtons(theme) {
+  const iconName = theme === 'dark' ? 'sun' : 'moon';
+  $$('.theme-toggle, #themeToggle').forEach((btn) => {
+    const icon = btn.querySelector('.icon');
+    if (icon && window.IhsanIcons) icon.innerHTML = window.IhsanIcons.oct(iconName);
+    btn.setAttribute('aria-label', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
+    btn.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
   });
 }
 
-window.addEventListener('load', () => {
-  const pre = document.getElementById('preloader');
-  if (pre) {
-    setTimeout(() => {
-      pre.classList.add('gone');
-      revealHero();
-    }, 700);
-  } else {
-    revealHero();
-  }
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('theme', theme); } catch (e) { }
+  updateThemeButtons(theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#080b09' : '#f2efe7');
+}
+
+applyTheme(document.documentElement.dataset.theme || 'dark');
+$$('.theme-toggle, #themeToggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
 });
 
-// Safety net if load never fires (cached edge cases)
-setTimeout(() => {
-  const pre = document.getElementById('preloader');
-  if (pre && !pre.classList.contains('gone')) pre.classList.add('gone');
-  document.querySelectorAll('.hero .h-anim').forEach((el) => el.classList.add('vis'));
-}, 3200);
-
-/* ===== HEADER SCROLL ===== */
-const navbar = document.getElementById('navbar');
-function updateHeader() {
-  if (!navbar) return;
-  navbar.classList.toggle('scrolled', window.scrollY > 12);
-}
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
-
-/* ===== MOBILE MENU ===== */
-const ham = document.getElementById('hamburger');
-const mob = document.getElementById('mobileMenu');
-if (ham && mob) {
-  ham.addEventListener('click', () => {
-    const open = ham.classList.toggle('open');
-    mob.classList.toggle('open', open);
-    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  document.querySelectorAll('.mobile-link, .mobile-cta').forEach((link) => {
-    link.addEventListener('click', () => {
-      ham.classList.remove('open');
-      mob.classList.remove('open');
-      ham.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
-  });
-}
-
-/* ===== LANGUAGE TOGGLE ===== */
-const langBtn = document.getElementById('langToggle');
+/* ===== LANGUAGE ===== */
 function setLang(l) {
   lang = l;
   const isAr = l === 'ar';
@@ -66,9 +45,12 @@ function setLang(l) {
   document.documentElement.dir = isAr ? 'rtl' : 'ltr';
   document.body.classList.toggle('en', !isAr);
   document.body.style.direction = isAr ? 'rtl' : 'ltr';
-  if (langBtn) langBtn.textContent = isAr ? 'EN' : 'عربي';
 
-  document.querySelectorAll('[data-ar][data-en]').forEach((el) => {
+  $$('.lang-toggle, #langToggle').forEach((btn) => {
+    btn.textContent = isAr ? 'EN' : 'عربي';
+  });
+
+  $$('[data-ar][data-en]').forEach((el) => {
     const val = isAr ? el.dataset.ar : el.dataset.en;
     if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
       el.placeholder = val;
@@ -76,76 +58,160 @@ function setLang(l) {
       el.textContent = val;
     }
   });
-  localStorage.setItem('lang', l);
+  try { localStorage.setItem('lang', l); } catch (e) { }
 }
-if (langBtn) {
-  langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
-}
-const savedLang = localStorage.getItem('lang');
+
+$$('.lang-toggle, #langToggle').forEach((btn) => {
+  btn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+});
+const savedLang = (() => { try { return localStorage.getItem('lang'); } catch (e) { return null; } })();
 if (savedLang) setLang(savedLang);
 
-/* ===== THEME ===== */
-function updateThemeIcon(theme) {
-  const btn = document.getElementById('themeToggle');
-  if (!btn) return;
-  const icon = btn.querySelector('.icon');
-  if (icon && window.IhsanIcons) {
-    icon.innerHTML = window.IhsanIcons.oct(theme === 'dark' ? 'sun' : 'moon');
-  }
-  btn.setAttribute('aria-label', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
-  btn.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
+/* ===== MOBILE MENU ===== */
+const mobileMenu = $('#mobileMenu');
+const menuToggle = $('#menuToggle');
+const menuClose = $('#menuClose');
+
+function openMenu() {
+  if (!mobileMenu) return;
+  mobileMenu.classList.add('open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  menuToggle?.classList.add('open');
+  menuToggle?.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
 }
 
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('theme', theme); } catch (e) { }
-  updateThemeIcon(theme);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a100d' : '#f4f2ec');
+function closeMenu() {
+  if (!mobileMenu) return;
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  menuToggle?.classList.remove('open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
 }
 
-const initialTheme = document.documentElement.dataset.theme || 'light';
-applyTheme(initialTheme);
+menuToggle?.addEventListener('click', () => {
+  mobileMenu?.classList.contains('open') ? closeMenu() : openMenu();
+});
+menuClose?.addEventListener('click', closeMenu);
+$$('[data-close-menu]').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu?.classList.contains('open')) closeMenu();
+});
 
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+/* ===== SMOOTH SCROLL ===== */
+$$('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ===== RAIL ACTIVE ===== */
+const sectionEls = $$('main section[id]');
+const railLinks = $$('.rail-link');
+function updateRail() {
+  if (!railLinks.length) return;
+  let current = 'top';
+  sectionEls.forEach((section) => {
+    if (window.scrollY >= section.offsetTop - 220) current = section.id;
+  });
+  railLinks.forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === '#' + current);
   });
 }
+window.addEventListener('scroll', updateRail, { passive: true });
+updateRail();
 
 /* ===== SCROLL PROGRESS ===== */
-const progressBar = document.getElementById('scrollProgress');
+const progress = $('#scrollProgress');
 function updateProgress() {
-  if (!progressBar) return;
+  if (!progress) return;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-  progressBar.style.transform = 'scaleX(' + value + ')';
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
 }
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
 
-/* ===== LOCAL TIME (BAGHDAD) ===== */
+/* ===== LOCAL TIME ===== */
 function updateLocalTime() {
-  const el = document.getElementById('localTime');
+  const el = $('#localTime');
   if (!el) return;
   try {
     el.textContent = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Baghdad',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
+      timeZone: 'Asia/Baghdad', hour: '2-digit', minute: '2-digit', hour12: false
     }).format(new Date());
   } catch (e) { }
 }
 updateLocalTime();
 setInterval(updateLocalTime, 30000);
 
-/* ===== TOAST ===== */
+/* ===== PROJECT PREVIEW ===== */
+const projectPreview = $('#projectPreview');
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (projectPreview && canHover) {
+  const previewImg = projectPreview.querySelector('img');
+  const rows = $$('.project-row[data-img]');
+  const place = (e) => {
+    const w = 300, h = 220, pad = 22;
+    let x = e.clientX + pad;
+    let y = e.clientY + 18;
+    if (x + w > window.innerWidth - 16) x = e.clientX - w - pad;
+    if (y < 16) y = 16;
+    if (y + h > window.innerHeight - 16) y = e.clientY - h - 18;
+    projectPreview.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => {
+      if (previewImg) previewImg.src = row.dataset.img;
+      projectPreview.classList.add('show');
+    });
+    row.addEventListener('mousemove', place);
+    row.addEventListener('mouseleave', () => projectPreview.classList.remove('show'));
+  });
+  window.addEventListener('scroll', () => projectPreview.classList.remove('show'), { passive: true });
+}
+
+/* ===== SERVICES ACCORDION ===== */
+$$('.service-item').forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (item.open) {
+      $$('.service-item').forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
+
+/* ===== REVEAL (case pages / data-reveal) ===== */
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  $$('[data-reveal]').forEach((el) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+  setTimeout(() => {
+    $$('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
+  }, 2600);
+}
+
+/* ===== TOAST / COPY ===== */
 let toastTimer;
 function showToast(message) {
-  let toast = document.getElementById('toast');
+  let toast = $('#toast');
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'toast';
@@ -175,18 +241,63 @@ async function copyEmail() {
   showToast(lang === 'ar' ? 'تم نسخ البريد الإلكتروني' : 'Email copied');
 }
 
+/* ===== CONTACT ===== */
+const form = $('#contactForm');
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#submitBtn');
+    if (!btn || btn.disabled) return;
+
+    const api = window.IHSAN_API || '';
+    const orig = btn.innerHTML;
+    const payload = {
+      name: ($('#fname')?.value || '').trim(),
+      email: ($('#femail')?.value || '').trim(),
+      subject: ($('#fsubject')?.value || '').trim(),
+      message: ($('#fmessage')?.value || '').trim(),
+      website: ($('#fwebsite')?.value || '').trim()
+    };
+    const sending = lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…';
+    const success = lang === 'ar' ? 'تم إرسال رسالتك!' : 'Message sent!';
+    const failure = lang === 'ar' ? 'تعذّر الإرسال، حاول مرة أخرى' : 'Could not send, please try again';
+
+    btn.disabled = true;
+    btn.innerHTML = '<span>' + sending + '</span>';
+
+    try {
+      if (!api) throw new Error('API is not configured');
+      const res = await fetch(api + '/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'request failed');
+      btn.innerHTML = '<span>✓ ' + success + '</span>';
+      form.reset();
+    } catch (err) {
+      btn.innerHTML = '<span>✕ ' + failure + '</span>';
+    } finally {
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }, 3500);
+    }
+  });
+}
+
 /* ===== COMMAND PALETTE ===== */
-const cmdk = document.getElementById('cmdk');
-const cmdkInput = document.getElementById('cmdkInput');
-const cmdkList = document.getElementById('cmdkList');
-const cmdkOpenBtn = document.getElementById('cmdkOpen');
-const cmdkItems = [...document.querySelectorAll('.cmdk-item')];
+const cmdk = $('#cmdk');
+const cmdkInput = $('#cmdkInput');
+const cmdkList = $('#cmdkList');
+const cmdkOpenBtn = $('#cmdkOpen');
+const cmdkItems = $$('.cmdk-item');
 let cmdkIndex = 0;
 
 function cmdkVisible() {
   return cmdkItems.filter((item) => item.style.display !== 'none');
 }
-
 function setCmdkActive() {
   const visible = cmdkVisible();
   cmdkItems.forEach((item) => item.classList.remove('active'));
@@ -195,27 +306,22 @@ function setCmdkActive() {
   visible[cmdkIndex].classList.add('active');
   visible[cmdkIndex].scrollIntoView({ block: 'nearest' });
 }
-
 function filterCmdk(query) {
   const q = (query || '').trim().toLowerCase();
   cmdkItems.forEach((item) => {
     const label = item.querySelector('[data-ar][data-en]');
-    const hay = (
-      item.textContent + ' ' +
-      (label ? label.dataset.ar + ' ' + label.dataset.en : '')
-    ).toLowerCase();
-    const show = !q || hay.includes(q);
-    item.style.display = show ? '' : 'none';
+    const hay = (item.textContent + ' ' + (label ? label.dataset.ar + ' ' + label.dataset.en : '')).toLowerCase();
+    item.style.display = (!q || hay.includes(q)) ? '' : 'none';
   });
   const visible = cmdkVisible();
-  let empty = document.getElementById('cmdkEmpty');
+  let empty = $('#cmdkEmpty');
   if (!visible.length) {
     if (!empty) {
       empty = document.createElement('div');
       empty.id = 'cmdkEmpty';
       empty.className = 'cmdk-empty';
       empty.textContent = lang === 'ar' ? 'لا توجد نتائج' : 'No results';
-      cmdkList.appendChild(empty);
+      cmdkList?.appendChild(empty);
     }
   } else if (empty) {
     empty.remove();
@@ -223,7 +329,6 @@ function filterCmdk(query) {
   cmdkIndex = 0;
   setCmdkActive();
 }
-
 function openCmdk() {
   if (!cmdk) return;
   cmdk.classList.add('open');
@@ -233,14 +338,12 @@ function openCmdk() {
   filterCmdk('');
   setTimeout(() => cmdkInput && cmdkInput.focus(), 40);
 }
-
 function closeCmdk() {
   if (!cmdk) return;
   cmdk.classList.remove('open');
   cmdk.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 }
-
 function runCmd(cmd) {
   const section = document.getElementById(cmd);
   if (section) {
@@ -255,14 +358,14 @@ function runCmd(cmd) {
       : (lang === 'ar' ? 'الوضع الفاتح' : 'Light mode'));
   } else if (cmd === 'lang') {
     setLang(lang === 'ar' ? 'en' : 'ar');
+  } else if (cmd === 'resume') {
+    window.location.href = 'resume.html';
+    return;
   } else if (cmd === 'cv') {
     const a = document.createElement('a');
     a.href = 'MOHAMMED%20FLAYYIH.CV%20.docx';
     a.download = 'Mohammed-Ihsan-CV.docx';
     a.click();
-  } else if (cmd === 'resume') {
-    window.location.href = 'resume.html';
-    return;
   } else if (cmd === 'email') {
     copyEmail();
   } else if (cmd === 'chat') {
@@ -283,7 +386,6 @@ if (cmdk) {
     const item = e.target.closest('.cmdk-item');
     if (item) runCmd(item.dataset.cmd);
   });
-
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
@@ -319,101 +421,6 @@ if (cmdk) {
   });
 }
 
-/* ===== SMOOTH SCROLL ===== */
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
-  a.addEventListener('click', (e) => {
-    const href = a.getAttribute('href');
-    if (href === '#') return;
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-/* ===== ACTIVE NAV ===== */
-const sections = document.querySelectorAll('main section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach((s) => {
-    if (window.scrollY >= s.offsetTop - 180) current = s.id;
-  });
-  navLinks.forEach((l) => {
-    const active = l.getAttribute('href') === '#' + current;
-    l.classList.toggle('active', active);
-    if (active) l.setAttribute('aria-current', 'page');
-    else l.removeAttribute('aria-current');
-  });
-}, { passive: true });
-
-/* ===== SCROLL REVEAL ===== */
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      revealObs.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('[data-reveal]').forEach((el) => {
-  el.classList.add('reveal');
-  revealObs.observe(el);
-});
-
-// Never leave content invisible if the observer misses an element.
-setTimeout(() => {
-  document.querySelectorAll('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
-}, 2600);
-
-/* ===== CONTACT FORM (real Go API) ===== */
-const form = document.getElementById('contactForm');
-if (form) {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    if (!btn || btn.disabled) return;
-
-    const api = window.IHSAN_API || '';
-    const orig = btn.innerHTML;
-    const payload = {
-      name: (document.getElementById('fname')?.value || '').trim(),
-      email: (document.getElementById('femail')?.value || '').trim(),
-      subject: (document.getElementById('fsubject')?.value || '').trim(),
-      message: (document.getElementById('fmessage')?.value || '').trim(),
-      website: (document.getElementById('fwebsite')?.value || '').trim()
-    };
-    const sending = lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…';
-    const success = lang === 'ar' ? 'تم إرسال رسالتك!' : 'Message sent!';
-    const failure = lang === 'ar' ? 'تعذّر الإرسال، حاول مرة أخرى' : 'Could not send, please try again';
-
-    btn.disabled = true;
-    btn.innerHTML = '<span>' + sending + '</span>';
-
-    try {
-      if (!api) throw new Error('API is not configured');
-      const res = await fetch(api + '/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || 'request failed');
-      btn.innerHTML = '<span>✓ ' + success + '</span>';
-      form.reset();
-    } catch (err) {
-      btn.innerHTML = '<span>✕ ' + failure + '</span>';
-    } finally {
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.disabled = false;
-      }, 3500);
-    }
-  });
-}
-
 /* ===== CHATBOT ===== */
 const botReplies = {
   ar: {
@@ -430,20 +437,20 @@ const botReplies = {
   }
 };
 
-const chatToggleBtn = document.getElementById('chatToggleBtn');
-const chatWindow = document.getElementById('chatWindow');
-const chatCloseBtn = document.getElementById('chatCloseBtn');
-const chatMessages = document.getElementById('chatMessages');
-const chatInput = document.getElementById('chatInput');
-const chatSendBtn = document.getElementById('chatSendBtn');
+const chatToggleBtn = $('#chatToggleBtn');
+const chatWindow = $('#chatWindow');
+const chatCloseBtn = $('#chatCloseBtn');
+const chatMessages = $('#chatMessages');
+const chatInput = $('#chatInput');
+const chatSendBtn = $('#chatSendBtn');
 
 if (chatToggleBtn && chatWindow) {
-  const chatTooltip = document.getElementById('chatTooltip');
+  const chatTooltip = $('#chatTooltip');
   if (chatTooltip) {
-    setTimeout(() => chatTooltip.classList.add('show'), 1900);
+    setTimeout(() => { if (window.scrollY < 120) chatTooltip.classList.add('show'); }, 1900);
     setTimeout(() => chatTooltip.classList.remove('show'), 11900);
+    window.addEventListener('scroll', () => chatTooltip.classList.remove('show'), { passive: true });
   }
-
   if (chatSendBtn) chatSendBtn.disabled = true;
 
   chatToggleBtn.addEventListener('click', () => {
@@ -452,26 +459,19 @@ if (chatToggleBtn && chatWindow) {
     if (chatTooltip) chatTooltip.classList.remove('show');
     if (chatWindow.classList.contains('open') && chatInput) chatInput.focus();
   });
-
-  if (chatCloseBtn) {
-    chatCloseBtn.addEventListener('click', () => {
-      chatWindow.classList.remove('open');
-      chatToggleBtn.classList.remove('open');
-    });
-  }
+  chatCloseBtn?.addEventListener('click', () => {
+    chatWindow.classList.remove('open');
+    chatToggleBtn.classList.remove('open');
+  });
 
   function escapeChatHtml(str) {
     return String(str).replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
   }
-
   function formatChat(str) {
-    return escapeChatHtml(str)
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
+    return escapeChatHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   }
-
   function addChatMessage(textAr, textEn, sender) {
     const msg = document.createElement('div');
     msg.className = 'chat-msg ' + sender;
@@ -481,7 +481,6 @@ if (chatToggleBtn && chatWindow) {
     chatMessages.appendChild(msg);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
-
   function showChatTypingIndicator() {
     const indicator = document.createElement('div');
     indicator.className = 'chat-msg bot typing';
@@ -490,12 +489,9 @@ if (chatToggleBtn && chatWindow) {
     chatMessages.appendChild(indicator);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
-
   function removeChatTypingIndicator() {
-    const indicator = document.getElementById('chatTypingIndicator');
-    if (indicator) indicator.remove();
+    $('#chatTypingIndicator')?.remove();
   }
-
   function detectIntent(text) {
     const t = text.toLowerCase();
     if (t.includes('خدم') || t.includes('service') || t.includes('تطور') || t.includes('برمج') || t.includes('flutter')) return 'services';
@@ -504,9 +500,7 @@ if (chatToggleBtn && chatWindow) {
     if (t.includes('تواصل') || t.includes('contact') || t.includes('email') || t.includes('ايميل') || t.includes('واتس') || t.includes('whatsapp')) return 'contact';
     return '';
   }
-
   let chatBusy = false;
-
   async function fetchBotReply(text, key) {
     const api = window.IHSAN_API || '';
     if (api) {
@@ -522,17 +516,14 @@ if (chatToggleBtn && chatWindow) {
         clearTimeout(timer);
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.reply) return data.reply;
-      } catch (err) {
-        // fall back to the local knowledge base
-      }
+      } catch (err) { }
     }
     const intent = key || detectIntent(text);
-    if (intent && botReplies[lang] && botReplies[lang][intent]) return botReplies[lang][intent];
+    if (intent && botReplies[lang]?.[intent]) return botReplies[lang][intent];
     return lang === 'ar'
       ? 'تعذّر الوصول للمساعد حالياً. تقدر تتواصل مباشرة عبر البريد mohammedihsanflayyih@gmail.com أو واتساب ‎+964 775 533 2607.'
       : 'The assistant is unavailable right now. Reach Mohammed at mohammedihsanflayyih@gmail.com or WhatsApp +964 775 533 2607.';
   }
-
   async function answerChat(promptAr, promptEn, key) {
     if (chatBusy) return;
     chatBusy = true;
@@ -546,28 +537,22 @@ if (chatToggleBtn && chatWindow) {
       chatBusy = false;
     }
   }
-
   const sugKeys = ['services', 'projects', 'available', 'contact'];
-  document.querySelectorAll('.chat-sug-btn').forEach((btn, index) => {
-    btn.addEventListener('click', () => {
-      answerChat(btn.dataset.ar, btn.dataset.en, sugKeys[index]);
-    });
+  $$('.chat-sug-btn').forEach((btn, index) => {
+    btn.addEventListener('click', () => answerChat(btn.dataset.ar, btn.dataset.en, sugKeys[index]));
   });
-
   if (chatInput && chatSendBtn) {
     chatInput.addEventListener('input', () => {
       const hasText = chatInput.value.trim().length > 0;
       chatSendBtn.classList.toggle('active', hasText);
       chatSendBtn.disabled = !hasText;
     });
-
     chatInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         chatSendBtn.click();
       }
     });
-
     chatSendBtn.addEventListener('click', () => {
       const text = chatInput.value.trim();
       if (!text || chatBusy) return;

@@ -6,12 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Meney — Mohammed Ihsan</title>
   <meta name="description" content="Meney is a personal finance and expense tracking app with real-time Supabase sync, budgets, and smart categorization." />
-  <meta name="theme-color" content="#f4f2ec" />
+  <meta name="theme-color" content="#080b09" />
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var t = localStorage.getItem('theme') || 'dark';
         document.documentElement.dataset.theme = t;
       } catch (e) { }
     })();
@@ -31,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=4.1" />
+  <link rel="stylesheet" href="../style.css?v=5.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,9 +149,9 @@
     </div>
   </footer>
 
-  <script src="../config.js?v=4.1"></script>
-  <script src="../icons.js?v=4.1"></script>
-  <script src="../script.js?v=4.1"></script>
+  <script src="../config.js?v=5.0"></script>
+  <script src="../icons.js?v=5.0"></script>
+  <script src="../script.js?v=5.0"></script>
 </body>
 
 </html>

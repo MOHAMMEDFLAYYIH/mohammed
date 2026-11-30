@@ -4,8 +4,8 @@
   "description": "Flutter developer building mobile products from Baghdad.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f2ec",
-  "theme_color": "#0a7d55",
+  "background_color": "#080b09",
+  "theme_color": "#c7f284",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
