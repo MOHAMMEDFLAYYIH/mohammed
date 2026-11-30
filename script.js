@@ -1,53 +1,61 @@
-/* Mohammed Ihsan Portfolio - script.js */
+/* Mohammed Ihsan — portfolio interactions */
 let lang = 'ar';
 
-/* ===== PRELOADER ===== */
+/* ===== PRELOADER + HERO INTRO ===== */
+function revealHero() {
+  const heroItems = document.querySelectorAll('.hero .h-anim');
+  heroItems.forEach((el, i) => {
+    setTimeout(() => el.classList.add('vis'), i * 120 + 80);
+  });
+}
+
 window.addEventListener('load', () => {
   const pre = document.getElementById('preloader');
-  const nav = document.getElementById('navbar');
-  setTimeout(() => {
-    pre.classList.add('gone');
-    nav.classList.add('show');
-    // Animate hero elements
-    document.querySelectorAll('.hero .h-anim').forEach((el, i) => {
-      setTimeout(() => el.classList.add('vis'), i * 200 + 100);
-    });
-    // Float pills
-    document.querySelectorAll('.float-pill').forEach((p, i) => {
-      setTimeout(() => p.classList.add('vis'), i * 150 + 600);
-    });
-  }, 1400);
+  if (pre) {
+    setTimeout(() => {
+      pre.classList.add('gone');
+      revealHero();
+    }, 700);
+  } else {
+    revealHero();
+  }
 });
 
-/* ===== NAVBAR SCROLL ===== */
-window.addEventListener('scroll', () => {
-  const nb = document.getElementById('navbar');
-  if (window.scrollY > 60) {
-    nb.style.background = 'rgba(255,255,255,0.96)';
-    nb.style.borderColor = '#d0d7de';
-    nb.style.boxShadow = '0 8px 24px rgba(140,149,159,0.16)';
-  } else {
-    nb.style.background = 'rgba(255,255,255,0.92)';
-    nb.style.borderColor = '#d0d7de';
-    nb.style.boxShadow = 'none';
-  }
-}, { passive: true });
+// Safety net if load never fires (cached edge cases)
+setTimeout(() => {
+  const pre = document.getElementById('preloader');
+  if (pre && !pre.classList.contains('gone')) pre.classList.add('gone');
+  document.querySelectorAll('.hero .h-anim').forEach((el) => el.classList.add('vis'));
+}, 3200);
 
-/* ===== HAMBURGER ===== */
+/* ===== HEADER SCROLL ===== */
+const navbar = document.getElementById('navbar');
+function updateHeader() {
+  if (!navbar) return;
+  navbar.classList.toggle('scrolled', window.scrollY > 12);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+/* ===== MOBILE MENU ===== */
 const ham = document.getElementById('hamburger');
 const mob = document.getElementById('mobileMenu');
-ham.addEventListener('click', () => {
-  ham.classList.toggle('open');
-  mob.classList.toggle('open');
-  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
-});
-document.querySelectorAll('.mobile-link, .mobile-cta').forEach(l => {
-  l.addEventListener('click', () => {
-    ham.classList.remove('open');
-    mob.classList.remove('open');
-    document.body.style.overflow = '';
+if (ham && mob) {
+  ham.addEventListener('click', () => {
+    const open = ham.classList.toggle('open');
+    mob.classList.toggle('open', open);
+    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
   });
-});
+  document.querySelectorAll('.mobile-link, .mobile-cta').forEach((link) => {
+    link.addEventListener('click', () => {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+}
 
 /* ===== LANGUAGE TOGGLE ===== */
 const langBtn = document.getElementById('langToggle');
@@ -58,9 +66,9 @@ function setLang(l) {
   document.documentElement.dir = isAr ? 'rtl' : 'ltr';
   document.body.classList.toggle('en', !isAr);
   document.body.style.direction = isAr ? 'rtl' : 'ltr';
-  langBtn.textContent = isAr ? 'English' : 'العربية';
-  // Update all translatable
-  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+  if (langBtn) langBtn.textContent = isAr ? 'EN' : 'عربي';
+
+  document.querySelectorAll('[data-ar][data-en]').forEach((el) => {
     const val = isAr ? el.dataset.ar : el.dataset.en;
     if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
       el.placeholder = val;
@@ -70,74 +78,57 @@ function setLang(l) {
   });
   localStorage.setItem('lang', l);
 }
-langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
-// Load saved
-const saved = localStorage.getItem('lang');
-if (saved) setLang(saved);
+if (langBtn) {
+  langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+}
+const savedLang = localStorage.getItem('lang');
+if (savedLang) setLang(savedLang);
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ===== ACTIVE NAV ===== */
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach((s) => {
+    if (window.scrollY >= s.offsetTop - 180) current = s.id;
+  });
+  navLinks.forEach((l) => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
 
 /* ===== SCROLL REVEAL ===== */
 const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      // Stagger children
-      const items = e.target.querySelectorAll('.service-card, .service-card-shell-ar, .project-card-big, .proj-card-ar, .timeline-item, .contact-card, .about-stat, .hiw-step-ar');
-      if (items.length) {
-        items.forEach((item, i) => {
-          item.style.opacity = '0';
-          item.style.transform = 'translateY(24px)';
-          item.style.transition = `opacity .6s ease ${i * .1}s, transform .6s ease ${i * .1}s`;
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, 50);
-        });
-      }
-      e.target.classList.add('vis');
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObs.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.section-header, .projects-list, .timeline, .contact-grid, .about-center, .about-stats, .hiw-steps, .services-deck-inner').forEach(el => {
+document.querySelectorAll('[data-reveal]').forEach((el) => {
   el.classList.add('reveal');
   revealObs.observe(el);
 });
 
-/* ===== ACTIVE NAV ===== */
-const sects = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-window.addEventListener('scroll', () => {
-  let cur = '';
-  sects.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 150) cur = s.id;
-  });
-  navLinks.forEach(l => {
-    const active = l.getAttribute('href') === '#' + cur;
-    l.classList.toggle('active', active);
-  });
-}, { passive: true });
-
-/* ===== SMOOTH SCROLL ===== */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const h = a.getAttribute('href');
-    if (h === '#') return;
-    const t = document.querySelector(h);
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  });
-});
-
-/* ===== HERO GLOW FOLLOW ===== */
-document.addEventListener('mousemove', e => {
-  const g = document.querySelector('.hero-bg-glow');
-  if (!g) return;
-  const h = document.querySelector('.hero');
-  if (!h) return;
-  const r = h.getBoundingClientRect();
-  if (e.clientY > r.bottom) return;
-  const x = ((e.clientX - r.left) / r.width) * 100;
-  const y = ((e.clientY - r.top) / r.height) * 100;
-  g.style.background = `radial-gradient(ellipse at ${x}% ${y}%, rgba(9,105,218,0.07) 0%, transparent 60%)`;
-});
+// Never leave content invisible if the observer misses an element.
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
+}, 2600);
 
 /* ===== CONTACT FORM (real Go API) ===== */
 const form = document.getElementById('contactForm');
@@ -172,10 +163,10 @@ if (form) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'request failed');
-      btn.innerHTML = '<span>✅ ' + success + '</span>';
+      btn.innerHTML = '<span>✓ ' + success + '</span>';
       form.reset();
     } catch (err) {
-      btn.innerHTML = '<span>❌ ' + failure + '</span>';
+      btn.innerHTML = '<span>✕ ' + failure + '</span>';
     } finally {
       setTimeout(() => {
         btn.innerHTML = orig;
@@ -185,132 +176,19 @@ if (form) {
   });
 }
 
-/* ===== SERVICES STICKY DECK ANIMATION ===== */
-function initServicesDeck() {
-  const container = document.querySelector('.services-deck-container');
-  const shells = document.querySelectorAll('.service-card-shell-ar');
-  if (!container || !shells.length) return;
-
-  function updateDeck() {
-    if (window.innerWidth <= 768) {
-      shells.forEach((shell) => {
-        const card = shell.querySelector('.service-card-inner');
-        if (card) {
-          card.style.transform = '';
-          card.style.opacity = '';
-        }
-      });
-      return;
-    }
-
-    const rect = container.getBoundingClientRect();
-    const totalHeight = rect.height;
-    const viewportHeight = window.innerHeight;
-    const scrollable = totalHeight - viewportHeight;
-
-    // If section is not visible in viewport, exit
-    if (rect.top > viewportHeight || rect.bottom < 0) return;
-
-    // Progress goes from 0 (start of section) to 1 (end of section)
-    const progress = Math.max(0, Math.min(1, -rect.top / (scrollable || 1)));
-
-    const numCards = shells.length;
-    // Each segment represents card transition
-    const segment = 1 / (numCards - 1);
-
-    shells.forEach((shell, index) => {
-      const card = shell.querySelector('.service-card-inner');
-      if (!card) return;
-
-      const start = (index - 1) * segment;
-      const end = index * segment;
-
-      let cardProgress = 0;
-      if (index === 0) {
-        cardProgress = 1; // first card is fully visible at start
-      } else {
-        cardProgress = Math.max(0, Math.min(1, (progress - start) / segment));
-      }
-
-      let scale = 1;
-      let opacity = 1;
-      let translateY = 0;
-
-      // Card is scroll-past (behind subsequent cards)
-      if (progress > end && index < numCards - 1) {
-        scale = 1;       // Do not scale
-        opacity = 1;     // Do not fade
-        translateY = 0;  // Stay completely still
-      }
-      // Card is not yet visible (below viewport)
-      else if (index > 0 && progress < start) {
-        translateY = window.innerHeight; // Start completely off screen
-        opacity = 1; // Must be 1 so it doesn't look transparent when sliding in
-        scale = 1;
-      }
-      // Card is transitioning in
-      else if (index > 0) {
-        const t = (1 - cardProgress);
-        translateY = t * window.innerHeight; // Slide in from bottom
-        opacity = 1; // Full opacity to cover the card below cleanly
-        scale = 1;
-      }
-
-      card.style.transform = `translateY(${translateY}px) scale(${scale})`;
-      card.style.opacity = opacity;
-    });
-  }
-
-  window.addEventListener('scroll', updateDeck, { passive: true });
-  window.addEventListener('resize', updateDeck, { passive: true });
-  updateDeck(); // Init on load
-}
-
-// Call on load
-initServicesDeck();
-
-/* ===== TIMELINE DYNAMIC SCROLL ===== */
-function initTimelineScroll() {
-  const container = document.querySelector('.hiw-steps');
-  const progressLine = document.querySelector('.hiw-line-progress');
-  if (!container || !progressLine) return;
-
-  function updateTimeline() {
-    try {
-      const rect = container.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      
-      // How far the viewport center has scrolled past the top of the timeline container
-      const trigger = viewportHeight / 2;
-      const progressVal = (trigger - rect.top) / (rect.height || 1);
-      
-      const scale = Math.max(0, Math.min(1, progressVal));
-      progressLine.style.transform = `scaleY(${scale})`;
-    } catch (err) {
-      console.error("Timeline scroll error:", err);
-    }
-  }
-
-  window.addEventListener('scroll', updateTimeline, { passive: true });
-  window.addEventListener('resize', updateTimeline, { passive: true });
-  updateTimeline(); // run once on load
-}
-
-initTimelineScroll();
-
-/* ===== INTERACTIVE CHATBOT ("اسأل محمد") ===== */
+/* ===== CHATBOT ===== */
 const botReplies = {
   ar: {
-    services: "أقدم خدمات متكاملة لتطوير تطبيقات الجوال باستخدام Flutter، بما في ذلك:\n- تطوير تطبيقات iOS & Android بكود موحد.\n- تحويل تصاميم Figma بدقة بكسل-بيكسل.\n- إدارة الحالة باستخدام BLoC و GetX.\n- ربط خوادم REST APIs و Firebase/Supabase.\n- فحص وتحسين أداء التطبيقات وتقليص حجمها.\n- نشر التطبيقات على App Store و Google Play.",
-    projects: "لقد قمت ببناء العديد من التطبيقات المميزة:\n1. **Mostar (مسطر)**: تطبيق إدارة مشاريع البناء (Supabase، معمارية Clean Architecture).\n2. **NewsLingo**: تطبيق لتعلم اللغة الإنجليزية لمتحدثي العربية (Offline-First، باستخدام Hive DB و BLoC/Cubit).\n3. **SplitEase**: تطبيق تقسيم الفواتير مع واجهة Bento Grid (Hive DB، عملات متعددة).\n4. **Meney**: تطبيق إدارة التمويل الشخصي (Supabase ومزامنة فورية).",
-    available: "نعم! أنا متاح للعمل حالياً كـ Freelancer أو للتعاقد والمشاريع بدوام كامل أو جزئي. لنتحدث عن فكرتك ونحولها لتطبيق حقيقي!",
-    contact: "يمكنك التواصل معي مباشرة عبر:\n- ✉️ البريد الإلكتروني: mohammedihsanflayyih@gmail.com\n- 💬 واتساب: بالنقر على الزر العائم أسفل اليسار.\n- 📝 أو املأ نموذج الاتصال في أسفل الصفحة وسأرد عليك فوراً!"
+    services: 'أقدّم تطبيقات iOS وAndroid عبر Flutter، تحويل تصميم Figma لواجهات، إدارة حالة ومعمارية Clean، ربط APIs وFirebase/Supabase، تحسين الأداء، والنشر على المتاجر.',
+    projects: 'أبرز مشاريعي: Mostar لإدارة مشاريع البناء، NewsLingo لتعلم الإنجليزية عبر الأخبار، SplitEase لتقسيم الفواتير، وMeney لإدارة التمويل الشخصي. التفاصيل في قسم الأعمال.',
+    available: 'نعم، محمد متاح حالياً للعمل الحر والعقود والدوام الكامل أو الجزئي. يسعدني ترتيب التواصل معه.',
+    contact: 'تقدر تتواصل عبر البريد mohammedihsanflayyih@gmail.com أو واتساب ‎+964 775 533 2607، أو عبر نموذج التواصل في أسفل الصفحة.'
   },
   en: {
-    services: "I provide end-to-end mobile development services using Flutter, including:\n- Cross-Platform iOS & Android development.\n- Figma to Flutter UI conversion (pixel-perfect).\n- State management with BLoC & GetX.\n- REST APIs & Firebase/Supabase integration.\n- Performance profiling & size optimization.\n- Publishing to App Store & Google Play Store.",
-    projects: "I have built several professional apps:\n1. **Mostar**: Construction Project Management App (Supabase, Clean Architecture).\n2. **NewsLingo**: English-Learning App for Arabic speakers (Offline-First, Hive, BLoC/Cubit).\n3. **SplitEase**: Bento Grid Bill-Splitting App (Hive DB, multi-currency).\n4. **Meney**: Personal Finance Management App (Supabase, real-time sync).",
-    available: "Yes! I am currently available for freelance work, contract roles, or full/part-time opportunities. Let's discuss your project!",
-    contact: "You can reach me directly via:\n- ✉️ Email: mohammedihsanflayyih@gmail.com\n- 💬 WhatsApp: Click the floating button in the bottom-left.\n- 📝 Or fill out the contact form below and I'll reply instantly!"
+    services: 'I build iOS and Android apps with Flutter, convert Figma designs into UI, set up Clean Architecture and state management, integrate APIs/Firebase/Supabase, optimize performance, and publish to the stores.',
+    projects: 'Key projects: Mostar (construction management), NewsLingo (English through news), SplitEase (bill splitting), and Meney (personal finance). Full details are in the Work section.',
+    available: 'Yes, Mohammed is currently available for freelance, contract, and full/partial-time work. Happy to connect you.',
+    contact: 'Reach Mohammed at mohammedihsanflayyih@gmail.com, WhatsApp +964 775 533 2607, or the contact form at the bottom of the page.'
   }
 };
 
@@ -324,32 +202,17 @@ const chatSendBtn = document.getElementById('chatSendBtn');
 if (chatToggleBtn && chatWindow) {
   const chatTooltip = document.getElementById('chatTooltip');
   if (chatTooltip) {
-    // Show tooltip with a slight delay after preloader
-    setTimeout(() => {
-      chatTooltip.classList.add('show');
-    }, 1900);
-    
-    // Auto-hide tooltip after 10 seconds
-    setTimeout(() => {
-      chatTooltip.classList.remove('show');
-    }, 11900);
+    setTimeout(() => chatTooltip.classList.add('show'), 1900);
+    setTimeout(() => chatTooltip.classList.remove('show'), 11900);
   }
 
-  // Initially disable send button
-  if (chatSendBtn) {
-    chatSendBtn.disabled = true;
-  }
+  if (chatSendBtn) chatSendBtn.disabled = true;
 
-  // Toggle Chat window
   chatToggleBtn.addEventListener('click', () => {
     chatWindow.classList.toggle('open');
     chatToggleBtn.classList.toggle('open');
-    if (chatTooltip) {
-      chatTooltip.classList.remove('show');
-    }
-    if (chatWindow.classList.contains('open') && chatInput) {
-      chatInput.focus();
-    }
+    if (chatTooltip) chatTooltip.classList.remove('show');
+    if (chatWindow.classList.contains('open') && chatInput) chatInput.focus();
   });
 
   if (chatCloseBtn) {
@@ -359,53 +222,41 @@ if (chatToggleBtn && chatWindow) {
     });
   }
 
-  // Function to add chat bubbles
   function escapeChatHtml(str) {
     return String(str).replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
   }
+
   function formatChat(str) {
     return escapeChatHtml(str)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br>');
   }
+
   function addChatMessage(textAr, textEn, sender) {
     const msg = document.createElement('div');
-    msg.className = `chat-msg ${sender}`;
+    msg.className = 'chat-msg ' + sender;
     msg.dataset.ar = textAr;
     msg.dataset.en = textEn;
-
     msg.innerHTML = formatChat(lang === 'ar' ? textAr : textEn);
     chatMessages.appendChild(msg);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  // Function to show/hide typing indicator
   function showChatTypingIndicator() {
     const indicator = document.createElement('div');
     indicator.className = 'chat-msg bot typing';
     indicator.id = 'chatTypingIndicator';
-    indicator.innerHTML = `
-      <div class="chat-typing-dots">
-        <span class="chat-typing-dot"></span>
-        <span class="chat-typing-dot"></span>
-        <span class="chat-typing-dot"></span>
-      </div>
-    `;
+    indicator.innerHTML = '<div class="chat-typing-dots"><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span></div>';
     chatMessages.appendChild(indicator);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
   function removeChatTypingIndicator() {
     const indicator = document.getElementById('chatTypingIndicator');
-    if (indicator) {
-      indicator.remove();
-    }
+    if (indicator) indicator.remove();
   }
-
-  // Ask the real Go + Workers AI backend, then fall back to local answers.
-  let chatBusy = false;
 
   function detectIntent(text) {
     const t = text.toLowerCase();
@@ -415,6 +266,8 @@ if (chatToggleBtn && chatWindow) {
     if (t.includes('تواصل') || t.includes('contact') || t.includes('email') || t.includes('ايميل') || t.includes('واتس') || t.includes('whatsapp')) return 'contact';
     return '';
   }
+
+  let chatBusy = false;
 
   async function fetchBotReply(text, key) {
     const api = window.IHSAN_API || '';
@@ -432,15 +285,13 @@ if (chatToggleBtn && chatWindow) {
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.reply) return data.reply;
       } catch (err) {
-        // fall through to the local knowledge base
+        // fall back to the local knowledge base
       }
     }
     const intent = key || detectIntent(text);
-    if (intent && botReplies[lang] && botReplies[lang][intent]) {
-      return botReplies[lang][intent];
-    }
+    if (intent && botReplies[lang] && botReplies[lang][intent]) return botReplies[lang][intent];
     return lang === 'ar'
-      ? 'تعذّر الوصول للمساعد حالياً. يمكنك التواصل مباشرة عبر البريد mohammedihsanflayyih@gmail.com أو واتساب ‎+964 775 533 2607.'
+      ? 'تعذّر الوصول للمساعد حالياً. تقدر تتواصل مباشرة عبر البريد mohammedihsanflayyih@gmail.com أو واتساب ‎+964 775 533 2607.'
       : 'The assistant is unavailable right now. Reach Mohammed at mohammedihsanflayyih@gmail.com or WhatsApp +964 775 533 2607.';
   }
 
@@ -458,7 +309,6 @@ if (chatToggleBtn && chatWindow) {
     }
   }
 
-  // Handle suggestion prompts
   const sugKeys = ['services', 'projects', 'available', 'contact'];
   document.querySelectorAll('.chat-sug-btn').forEach((btn, index) => {
     btn.addEventListener('click', () => {
@@ -466,7 +316,6 @@ if (chatToggleBtn && chatWindow) {
     });
   });
 
-  // Handle text area change and sending
   if (chatInput && chatSendBtn) {
     chatInput.addEventListener('input', () => {
       const hasText = chatInput.value.trim().length > 0;
@@ -484,101 +333,10 @@ if (chatToggleBtn && chatWindow) {
     chatSendBtn.addEventListener('click', () => {
       const text = chatInput.value.trim();
       if (!text || chatBusy) return;
-
       chatInput.value = '';
       chatSendBtn.classList.remove('active');
       chatSendBtn.disabled = true;
-
       answerChat(text, text, '');
     });
   }
 }
-
-/* ===== CONTRIBUTION PLACEHOLDER (replaced by real API data) ===== */
-(function initContribGraph() {
-  const graph = document.getElementById('contribGraph');
-  if (!graph) return;
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 53 * 7; i++) {
-    const cell = document.createElement('i');
-    cell.className = 'c0';
-    frag.appendChild(cell);
-  }
-  graph.appendChild(frag);
-})();
-
-/* ===== REAL DATA FROM THE GO API ===== */
-function renderContribGraph(days) {
-  const graph = document.getElementById('contribGraph');
-  if (!graph || !Array.isArray(days) || !days.length) return;
-  const frag = document.createDocumentFragment();
-  const first = new Date(days[0].date + 'T00:00:00Z');
-  const pad = isNaN(first.getTime()) ? 0 : first.getUTCDay();
-  for (let i = 0; i < pad; i++) {
-    const c = document.createElement('i');
-    c.className = 'c0';
-    c.style.visibility = 'hidden';
-    frag.appendChild(c);
-  }
-  days.forEach((d) => {
-    const c = document.createElement('i');
-    const level = Math.max(0, Math.min(4, Number(d.level) || 0));
-    c.className = 'c' + level;
-    c.title = d.date + ': ' + d.count;
-    frag.appendChild(c);
-  });
-  graph.replaceChildren(frag);
-}
-
-function setContribTotal(total) {
-  const el = document.getElementById('contribTotal');
-  if (!el || typeof total !== 'number') return;
-  el.dataset.ar = total + ' مساهمة على GitHub في آخر سنة';
-  el.dataset.en = total + ' GitHub contributions in the last year';
-  el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
-}
-
-function setContribUnavailable() {
-  const el = document.getElementById('contribTotal');
-  if (!el) return;
-  el.dataset.ar = 'نشاط GitHub غير متاح حالياً';
-  el.dataset.en = 'GitHub activity is unavailable right now';
-  el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
-}
-
-async function loadRealData() {
-  const api = window.IHSAN_API;
-  if (!api) {
-    setContribUnavailable();
-    return;
-  }
-
-  try {
-    const res = await fetch(api + '/api/contributions');
-    const data = await res.json();
-    if (res.ok && Array.isArray(data.days) && data.days.length) {
-      renderContribGraph(data.days);
-      setContribTotal(data.total);
-    } else {
-      setContribUnavailable();
-    }
-  } catch (err) {
-    setContribUnavailable();
-  }
-
-  try {
-    const res = await fetch(api + '/api/github');
-    const data = await res.json();
-    if (res.ok && data.stats) {
-      const s = data.stats;
-      const el = document.getElementById('ghStats');
-      if (el) {
-        el.dataset.ar = s.followers + ' متابع · ' + s.publicRepos + ' مستودع · ' + s.totalStars + ' نجمة';
-        el.dataset.en = s.followers + ' followers · ' + s.publicRepos + ' repos · ' + s.totalStars + ' stars';
-        el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
-      }
-    }
-  } catch (err) { /* ignore */ }
-}
-
-loadRealData();

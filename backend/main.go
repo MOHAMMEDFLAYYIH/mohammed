@@ -13,6 +13,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
@@ -613,6 +614,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	if strings.EqualFold(req.Lang, "en") {
 		siteLang = "en"
 	}
+	replyLang := detectLang(msg, siteLang)
 
 	// Rate limit: 12 messages / minute per IP.
 	if ns, err := store(); err == nil {
@@ -629,7 +631,23 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		_ = ns.PutString(bucket, strconv.Itoa(count+1), &kv.PutOptions{ExpirationTTL: 70})
 	}
 
-	if reply, model, ok := askAI(msg, siteLang); ok {
+	// Cache common questions so repeat visitors do not consume AI quota.
+	cacheKey := chatCacheKey(msg, replyLang)
+	if ns, err := store(); err == nil {
+		if cached, _ := ns.GetString(cacheKey, nil); cached != "" {
+			writeJSON(w, http.StatusOK, map[string]any{
+				"ok":     true,
+				"reply":  cached,
+				"source": "cache",
+			})
+			return
+		}
+	}
+
+	if reply, model, ok := askAI(msg, siteLang, replyLang); ok {
+		if ns, err := store(); err == nil {
+			_ = ns.PutString(cacheKey, reply, &kv.PutOptions{ExpirationTTL: 604800})
+		}
 		writeJSON(w, http.StatusOK, map[string]any{
 			"ok":     true,
 			"reply":  reply,
@@ -641,18 +659,17 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok":     true,
-		"reply":  fallbackReply(msg, siteLang),
+		"reply":  fallbackReply(msg, replyLang),
 		"source": "fallback",
 	})
 }
 
-func askAI(message, siteLang string) (string, string, bool) {
+func askAI(message, siteLang, replyLang string) (string, string, bool) {
 	binding, err := ai.NewAi(aiBinding)
 	if err != nil {
 		return "", "", false
 	}
 
-	replyLang := detectLang(message, siteLang)
 	userContent := message
 	if replyLang == "en" {
 		userContent = "Reply in English only.\n\n" + message
@@ -665,7 +682,7 @@ func askAI(message, siteLang string) (string, string, bool) {
 			{Role: "system", Content: systemPrompt(siteLang, replyLang)},
 			{Role: "user", Content: userContent},
 		},
-		MaxTokens:   480,
+		MaxTokens:   320,
 		Temperature: 0.35,
 	}
 
@@ -682,6 +699,12 @@ func askAI(message, siteLang string) (string, string, bool) {
 		}
 	}
 	return "", "", false
+}
+
+func chatCacheKey(message, siteLang string) string {
+	normalized := strings.Join(strings.Fields(strings.ToLower(message)), " ")
+	sum := sha256.Sum256([]byte(normalized))
+	return "chat:" + siteLang + ":" + hex.EncodeToString(sum[:12])
 }
 
 func detectLang(message, fallback string) string {
@@ -753,6 +776,36 @@ func fallbackReply(msg, lang string) string {
 	}
 
 	switch {
+	case has("mostar", "مسطر"):
+		if ar {
+			return "Mostar (مسطر) تطبيق لإدارة مشاريع البناء، صدر 2024. فيه حاسبة تكاليف ودليل عمال ودليل مواد، ومبني بـ Flutter وSupabase وClean Architecture."
+		}
+		return "Mostar is a 2024 construction management app with a cost calculator, labor directory, and materials catalog, built with Flutter, Supabase, and Clean Architecture."
+	case has("newslingo", "news lingo"):
+		if ar {
+			return "NewsLingo تطبيق لتعلم الإنجليزية عبر أخبار حقيقية لمتحدثي العربية، بواجهة RTL وتصميم Offline-First، مبني بـ Flutter وHive وBLoC/Cubit."
+		}
+		return "NewsLingo is an English-learning app that uses real news for Arabic speakers, with an RTL interface and offline-first design, built with Flutter, Hive, and BLoC/Cubit."
+	case has("splitease", "split ease"):
+		if ar {
+			return "SplitEase تطبيق لتقسيم الفواتير بواجهة Bento Grid، مظهر AMOLED، ودعم عملات متعددة مع تخزين محلي عبر Hive."
+		}
+		return "SplitEase is a bill-splitting app with a Bento Grid UI, AMOLED theme, multi-currency support, and local Hive storage."
+	case has("meney"):
+		if ar {
+			return "Meney تطبيق لإدارة المصاريف والتمويل الشخصي، مع مزامنة فورية عبر Supabase وتتبع دقيق للميزانيات."
+		}
+		return "Meney is a personal finance and expense tracking app with real-time Supabase sync and precise budget tracking."
+	case has("شهاد", "certificat", "credential", "coursera"):
+		if ar {
+			return "عند محمد شهادتان موثقتان من Coursera: مشروع تخرج تطوير تطبيقات الجوال من Meta (9 يونيو 2025)، وتطوير تطبيقات الجوال بـ Flutter & Dart من Google (31 مايو 2025)."
+		}
+		return "Mohammed has two verified Coursera certificates: a Meta Mobile App Development Capstone (June 9, 2025) and Google Flutter & Dart (May 31, 2025)."
+	case has("stack", "تقني", "technolog", "tools", "framework"):
+		if ar {
+			return "تقنيات محمد: Flutter وDart وFirebase وSupabase وHive وBLoC وGetX وClean Architecture وREST APIs وGit وFigma."
+		}
+		return "Mohammed's stack: Flutter, Dart, Firebase, Supabase, Hive, BLoC, GetX, Clean Architecture, REST APIs, Git, and Figma."
 	case has("سعر", "تكلفة", "كم", "price", "cost", "budget", "quote"):
 		if ar {
 			return "السعر يعتمد على نطاق المشروع وعدد الشاشات والتكاملات. أرسل تفاصيل فكرتك عبر نموذج التواصل أو واتساب وسأعطيك تقديراً واضحاً."
