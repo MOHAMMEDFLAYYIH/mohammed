@@ -1,0 +1,5876 @@
+[
+  {
+    "name": "Tanay Shah",
+    "role": "AI Engineer | Agent Infrastructure · Founding-Engineer Reps · NYC",
+    "url": "https://tanayshah.dev",
+    "finalUrl": "https://tanayshah.dev/",
+    "title": "Tanay Shah — AI Infrastructure Engineer in NYC · Agent Infrastructure",
+    "description": "Analyst at TQ Ventures · AI infrastructure engineer in NYC. Production AI agent infrastructure — LangGraph + Claude, hardened Python sandbox, eval harnesses, durable event-sourced chat, iOS shipping. 1,035 commits over a documented 14-week sample as founding engineer at a Y Combinator F25 startup.",
+    "lang": "en",
+    "us": 8,
+    "usEvidence": [
+      "new york",
+      "nyc",
+      "san francisco",
+      "san francisco, ca"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(237, 230, 211)",
+    "h1": [
+      "Tanay\nShah."
+    ],
+    "h2": [
+      "How I architect\nagent systems.",
+      "What fourteen weeks of me looks like.",
+      "The path,\nreplayed from origin.",
+      "7 builds shipped\noutside the day job.",
+      "What I've\nwritten down.",
+      "Surface area —\ninstrumented.",
+      "The\nquick answers.",
+      "Want to build\nsomething serious?"
+    ],
+    "nav": [
+      "§01",
+      "§02",
+      "§03",
+      "§04",
+      "§05",
+      "§06",
+      "§07",
+      "§08",
+      "§01",
+      "§02",
+      "§03",
+      "§04",
+      "§05",
+      "§06"
+    ],
+    "fonts": [
+      "Onest, \"Onest Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "\"Instrument Serif\", \"Instrument Serif Fallback\", \"Times New Roman\", serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "caseStudy",
+      "clients",
+      "blog",
+      "now",
+      "uses",
+      "booking",
+      "resume"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 14508,
+    "status": 200,
+    "ms": 2411,
+    "error": ""
+  },
+  {
+    "name": "Ali Raza",
+    "role": "Product Manager & AI Builder | AI Prototypes, Analytics, LLM Evaluation",
+    "url": "https://alirazaai.page",
+    "finalUrl": "https://alirazaai.page/",
+    "title": "Ali Raza · Product Manager · Data Analyst · AI Builder",
+    "description": "Ali Raza’s portfolio: AI product development, product analytics, operations tools, and semiconductor product marketing. Explore projects and case studies.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "usa",
+      "san francisco",
+      "california",
+      "bay area"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(203, 213, 225)",
+    "h1": [
+      "I build real products, not just decks."
+    ],
+    "h2": [
+      "Case Studies",
+      "Presentations",
+      "Product-minded builder",
+      "Creative Portfolio",
+      "Get in Touch",
+      "Ask about Ali’s work"
+    ],
+    "nav": [
+      "Ali Raza",
+      "Work",
+      "Projects",
+      "Presentations",
+      "Experience",
+      "Notes",
+      "About",
+      "Creative",
+      "Contact",
+      "Work with me"
+    ],
+    "fonts": [
+      "Inter, system-ui, -apple-system, sans-serif",
+      "Inter, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "caseStudy",
+      "clients",
+      "blog",
+      "booking",
+      "resume"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 8341,
+    "status": 200,
+    "ms": 2444,
+    "error": ""
+  },
+  {
+    "name": "Leo Ashcraft",
+    "role": "Full Stack Software Developer | PHP, React, Astro",
+    "url": "https://leoashcraft.com",
+    "finalUrl": "https://leoashcraft.com/",
+    "title": "Leo Ashcraft | Full-Stack Software Developer",
+    "description": "Full Stack Software Developer with 17+ years of IT experience, specializing in clean, maintainable PHP and JavaScript code. Currently developing solutions at Parker University.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "austin",
+      "dallas",
+      "texas",
+      "US phone format"
+    ],
+    "light": false,
+    "bg": "rgb(10, 10, 15)",
+    "fg": "rgb(229, 229, 229)",
+    "h1": [
+      "Lead the web with LeoFull-Stack Software Developer",
+      "Lead the web with Leo\nFull-Stack Software Developer"
+    ],
+    "h2": [
+      "About Me",
+      "Featured Projects",
+      "Work Experience",
+      "GitHub Activity",
+      "Get In Touch"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Projects",
+      "Experience",
+      "GitHub",
+      "Contact",
+      "Home",
+      "About",
+      "Projects",
+      "Experience",
+      "GitHub",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "now",
+      "uses",
+      "booking",
+      "resume"
+    ],
+    "imgs": 23,
+    "videos": 0,
+    "height": 15217,
+    "status": 200,
+    "ms": 2960,
+    "error": ""
+  },
+  {
+    "name": "Kushan Devarajegowda",
+    "role": "Software Developer | Software Engineer | Sde | Swe",
+    "url": "https://ikushdev.github.io",
+    "finalUrl": "https://ikushdev.github.io/",
+    "title": "Kushan Devarajegowda - Software Engineer",
+    "description": "Kushan Devarajegowda - Software Engineer with 8+ years of experience specializing in distributed systems, cloud architecture, and scalable software solutions.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "united states",
+      "new york",
+      "nyc",
+      "seattle"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(44, 62, 80)",
+    "h1": [
+      "Kushan Devarajegowda"
+    ],
+    "h2": [
+      "About Me",
+      "Experience",
+      "Education",
+      "Skills & Technologies",
+      "Featured Projects",
+      "Awards & Certifications",
+      "Get In Touch"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Experience",
+      "Education",
+      "Skills",
+      "Projects",
+      "Awards",
+      "Contact"
+    ],
+    "fonts": [
+      "Inter, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "now",
+      "uses",
+      "speaking"
+    ],
+    "imgs": 15,
+    "videos": 0,
+    "height": 14089,
+    "status": 200,
+    "ms": 2438,
+    "error": ""
+  },
+  {
+    "name": "Ashish Namdeo",
+    "role": "",
+    "url": "https://ashishnamdeo.com",
+    "finalUrl": "https://ashishnamdeo.com/",
+    "title": "Ashish Namdeo | Full-Stack Java Engineer",
+    "description": "Full-Stack Java Engineer specializing in Spring Boot, microservices, Apache Kafka, AWS, and React. 4+ years building production distributed systems.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "los angeles",
+      "california",
+      "los angeles, ca",
+      "schema US"
+    ],
+    "light": true,
+    "bg": "rgb(243, 239, 230)",
+    "fg": "rgb(28, 25, 20)",
+    "h1": [
+      "Ashish Namdeo"
+    ],
+    "h2": [
+      "I design the path a request takes through a system.",
+      "A timeline of systems that had to keep running.",
+      "BookStore Microservices Platform",
+      "The mechanics, not the metaphor.",
+      "Systems, services, and the decisions behind them.",
+      "A map of the stack, grouped by the job it does.",
+      "Let's build something."
+    ],
+    "nav": [
+      "AN\nAshish Namdeo",
+      "PROFILE",
+      "EXPERIENCE",
+      "DESIGNS",
+      "BLOG",
+      "WORK",
+      "CONTACT",
+      "DOWNLOAD RESUME",
+      "CONTACT"
+    ],
+    "fonts": [
+      "Manrope, \"Manrope Fallback\", system-ui, sans-serif",
+      "Syne, \"Syne Fallback\""
+    ],
+    "features": [
+      "work",
+      "services",
+      "process",
+      "blog",
+      "resume"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 12233,
+    "status": 200,
+    "ms": 2165,
+    "error": ""
+  },
+  {
+    "name": "Mihir Chauhan",
+    "role": "ML / AI Engineer | Data Science",
+    "url": "https://chauhan-mihir.vercel.app",
+    "finalUrl": "https://chauhan-mihir.vercel.app/",
+    "title": "Mihir Chauhan — ML / AI Engineer",
+    "description": "Mihir Chauhan — ML/AI engineer building production AI systems: LLM evaluation pipelines, multi-agent systems, RAG, MLOps, and cloud-native infrastructure. Applied AI & Analytics Co-op at SharkNinja. M.S. Data Science, CU Boulder.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "denver",
+      "colorado",
+      "+1 phone",
+      "schema US"
+    ],
+    "light": true,
+    "bg": "rgb(242, 241, 235)",
+    "fg": "rgb(22, 24, 29)",
+    "h1": [
+      "MIHIR\nCHAUHAN"
+    ],
+    "h2": [
+      "OVERVIEW",
+      "EXPERIENCE",
+      "PROJECTS",
+      "SKILLS",
+      "PUBLICATIONS",
+      "CONTACT"
+    ],
+    "nav": [
+      "MIHIR.CHAUHAN",
+      "01OVERVIEW",
+      "02EXPERIENCE",
+      "03PROJECTS",
+      "04SKILLS",
+      "05PUBLICATIONS",
+      "06CONTACT"
+    ],
+    "fonts": [
+      "Archivo, -apple-system, sans-serif"
+    ],
+    "features": [
+      "work",
+      "blog",
+      "now",
+      "resume"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 8518,
+    "status": 200,
+    "ms": 2285,
+    "error": ""
+  },
+  {
+    "name": "Andrew Demarest",
+    "role": "Senior Software Engineer",
+    "url": "https://portfolio-sweandrew.vercel.app",
+    "finalUrl": "https://portfolio-sweandrew.vercel.app/",
+    "title": "Andrew Demarest — Senior Full-Stack Engineer",
+    "description": "Andrew Demarest — senior full-stack software engineer. End-to-end software: full-stack, AI integration, APIs, bots, and automation. 10+ years from aerospace/defense to Google.",
+    "lang": "en",
+    "us": 6,
+    "usEvidence": [
+      "san francisco",
+      "boston",
+      "atlanta",
+      "bay area"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(237, 239, 244)",
+    "h1": [
+      "Andrew\nDemarest"
+    ],
+    "h2": [
+      "Let’s build something that lasts."
+    ],
+    "nav": [
+      "ANDREW DEMAREST",
+      "About",
+      "Stack",
+      "Experience",
+      "Work",
+      "Contact",
+      "Get in touch"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "Sora, \"Sora Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 7070,
+    "status": 200,
+    "ms": 2028,
+    "error": ""
+  },
+  {
+    "name": "Ethan Lanting",
+    "role": "Developer, Designer, And Creator",
+    "url": "https://ethanlanting.dev/#home",
+    "finalUrl": "https://ethanlanting.dev/#home",
+    "title": "Ethan Lanting | Software Engineer & Product Builder",
+    "description": "Hi, I'm Ethan Lanting, a software engineer building polished products people actually use, from full-stack apps to real-world tools used by millions.",
+    "lang": "en",
+    "us": 5,
+    "usEvidence": [
+      "austin",
+      "texas",
+      "schema US",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(14, 14, 16)",
+    "fg": "rgb(156, 156, 156)",
+    "h1": [
+      "Hi, I'm Ethan!"
+    ],
+    "h2": [
+      "Get in touch with me"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Contact"
+    ],
+    "fonts": [
+      "Manrope, \"Manrope Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "blog",
+      "now",
+      "uses",
+      "booking",
+      "resume"
+    ],
+    "imgs": 11,
+    "videos": 0,
+    "height": 2715,
+    "status": 200,
+    "ms": 3536,
+    "error": ""
+  },
+  {
+    "name": "Vivek Choudhary",
+    "role": "Full Stack Engineer | AI Engineer",
+    "url": "https://vivekportfoliopersonal.vercel.app",
+    "finalUrl": "https://vivekportfoliopersonal.vercel.app/",
+    "title": "Vivek Choudhary - Full Stack Software Engineer & AI Engineer",
+    "description": "Full Stack Software Engineer specializing in AI/ML with 2+ years at Volkswagen. Expert in React, Vue.js, Python, RAG, LLMs, and building scalable enterprise solutions.",
+    "lang": "en",
+    "us": 5,
+    "usEvidence": [
+      "usa",
+      "boston",
+      "massachusetts",
+      "+1 phone"
+    ],
+    "light": false,
+    "bg": "rgb(5, 8, 15)",
+    "fg": "rgb(248, 250, 252)",
+    "h1": [
+      "Hello, I'm"
+    ],
+    "h2": [
+      "About Me",
+      "Create Reliable",
+      "Solutions for your Business",
+      "Professional Journey",
+      "Featured Projects",
+      "Technical Expertise",
+      "My Blogs and Writing",
+      "Get In Touch"
+    ],
+    "nav": [
+      "About",
+      "Service",
+      "Experience",
+      "Projects",
+      "Skills",
+      "Blog",
+      "Contact Me"
+    ],
+    "fonts": [
+      "Inter, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "blog",
+      "booking",
+      "resume"
+    ],
+    "imgs": 6,
+    "videos": 0,
+    "height": 10126,
+    "status": 200,
+    "ms": 2239,
+    "error": ""
+  },
+  {
+    "name": "Sezer",
+    "role": "Machine Learning/Robotics Engineer, Photography Amateur",
+    "url": "https://www.imsezer.com",
+    "finalUrl": "https://www.imsezer.com/",
+    "title": "M. I. Sezer — Software Engineer",
+    "description": "Software engineer at Walmart building camera and RFID product tracking for Scan & Go. Previously shipped real-time edge inference at CurvePoint and led a GenAI team at HubX.",
+    "lang": "en",
+    "us": 5,
+    "usEvidence": [
+      "new york",
+      "texas",
+      "schema US",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(250, 250, 250)",
+    "fg": "rgb(23, 23, 23)",
+    "h1": [
+      "I build production ML systems on top of edge, cloud and robotics"
+    ],
+    "h2": [
+      "RAWATTA: faster multi-view 3D transformers, no retraining",
+      "Where the systems shipped",
+      "Selected work",
+      "Contact"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Projects",
+      "Blog",
+      "Packages",
+      "Get in touch",
+      "Home",
+      "About",
+      "Projects",
+      "Blog",
+      "Packages",
+      "Home",
+      "About",
+      "Projects"
+    ],
+    "fonts": [
+      "Geist, \"Geist Fallback\", system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "caseStudy",
+      "blog"
+    ],
+    "imgs": 3,
+    "videos": 0,
+    "height": 2955,
+    "status": 200,
+    "ms": 2482,
+    "error": ""
+  },
+  {
+    "name": "Leroy Rosales",
+    "role": "",
+    "url": "https://leroyrosales.com",
+    "finalUrl": "https://leroyrosales.com/",
+    "title": "Leroy Rosales | Full Stack Developer",
+    "description": "Front-end engineer in Austin, Texas. Portfolio, skills, and selected client work across WordPress, Craft CMS, and modern web stacks.",
+    "lang": "en",
+    "us": 5,
+    "usEvidence": [
+      "austin",
+      "texas",
+      "schema US",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "👨🏾‍💻 Leroy Rosales"
+    ],
+    "h2": [
+      "Client work",
+      "Fun experiments",
+      "Skills",
+      "People I like"
+    ],
+    "nav": [
+      "Skills",
+      "Work",
+      "Experiments",
+      "Personal",
+      "Back to top"
+    ],
+    "fonts": [
+      "Inter, ui-sans-serif, system-ui, sans-serif",
+      "\"Space Grotesk\", ui-sans-serif, sans-serif"
+    ],
+    "features": [
+      "work",
+      "resume"
+    ],
+    "imgs": 39,
+    "videos": 0,
+    "height": 13888,
+    "status": 200,
+    "ms": 2432,
+    "error": ""
+  },
+  {
+    "name": "Elliot Négrel-Jerzy",
+    "role": "",
+    "url": "https://bsodium.fr",
+    "finalUrl": "https://bsodium.fr/",
+    "title": "Elliot Négrel-Jerzy · Design engineer",
+    "description": "Design engineer in Warsaw. Data visualisation, geospatial and cartography interfaces, design systems, computer graphics.",
+    "lang": "en",
+    "us": 5,
+    "usEvidence": [
+      "united states",
+      "new york",
+      "houston",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(10, 10, 10)",
+    "h1": [
+      "Elliot Négrel-Jerzy"
+    ],
+    "h2": [],
+    "nav": [
+      "Software",
+      "Articles",
+      "Artworks",
+      "Poetry",
+      "Photography",
+      "Career",
+      "Atar",
+      "Chinguetti",
+      "Terjit",
+      "Choum",
+      "Dakhlet Nouadhibou",
+      "Nouadhibou",
+      "Méderdra",
+      "Nouakchott"
+    ],
+    "fonts": [
+      "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "blog"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 2592,
+    "error": ""
+  },
+  {
+    "name": "Aali WordPress",
+    "role": "WordPress WooCommerce Developer",
+    "url": "https://ali-wordpress-developer.com",
+    "finalUrl": "https://www.ali-wordpress-developer.com/",
+    "title": "Ali Saleem — Custom WordPress & WooCommerce Developer",
+    "description": "I build custom plugins, WooCommerce functionality, API integrations and AI-powered WordPress solutions when off-the-shelf plugins aren't enough. Delivering fast, secure and scalable WordPress solutions since 2013.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "boston",
+      "schema US",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "lab(3.70425 -0.554547 -1.24425)",
+    "fg": "lab(95.3666 -0.659436 -1.32238)",
+    "h1": [
+      "Hi, I'm Ali Saleem.\nI build WordPress that off-the-shelf plugins can't."
+    ],
+    "h2": [
+      "Your WordPress\ndevelopment expert",
+      "Custom WordPress\nengineering, end to end",
+      "The tools behind every build",
+      "Projects that solved real problems",
+      "Four steps, no surprises",
+      "What I'm actually responsible for",
+      "Brands & organizations I've built for",
+      "A decade building on WordPress"
+    ],
+    "nav": [
+      "alisaleem252",
+      "About",
+      "Services",
+      "Stack",
+      "Work",
+      "Process",
+      "Clients",
+      "Experience",
+      "Contact",
+      "Start a project",
+      "About",
+      "Services",
+      "Stack",
+      "Work"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "\"Space Grotesk\", \"Space Grotesk Fallback\", ui-sans-serif, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "clients",
+      "uses",
+      "booking",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 6,
+    "videos": 0,
+    "height": 23045,
+    "status": 200,
+    "ms": 2733,
+    "error": ""
+  },
+  {
+    "name": "Asad Amad Sheikh",
+    "role": "Full Stack Engineer | Startup MVPs",
+    "url": "https://asadamadsh.me",
+    "finalUrl": "https://asadamadsh.me/",
+    "title": "Asad Amad Sheikh, Full Stack Engineer for Startups",
+    "description": "Full stack engineer for startups. Web apps, AI features and payment systems, from first schema to production. Shipped ParchiVisa, a live AI SaaS, alone in six weeks.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "usa",
+      "new york",
+      "san francisco",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(7, 8, 11)",
+    "fg": "rgb(243, 244, 248)",
+    "h1": [
+      "Ibuildtheproduct.\nYoubuildthecompany."
+    ],
+    "h2": [
+      "What I can build for you.",
+      "Five products. Honest labels.",
+      "No surprises. Just shipping.",
+      "Remote, without the lag.",
+      "How exposed is your product?",
+      "Before you ask.",
+      "Have something to build?"
+    ],
+    "nav": [
+      "Asad Amad Sheikh",
+      "Work",
+      "Services",
+      "Process",
+      "About",
+      "Notes",
+      "Book a call",
+      "Work",
+      "Services",
+      "Free security check",
+      "About",
+      "Notes",
+      "GitHub",
+      "LinkedIn"
+    ],
+    "fonts": [
+      "\"Instrument Sans\", \"Instrument Sans Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "\"Bricolage Grotesque\", \"Bricolage Grotesque Fallback\", \"Instrument Sans\", \"Instrument Sans Fallback\", ui-sans-serif, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "blog",
+      "faq",
+      "booking",
+      "resume"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 10867,
+    "status": 200,
+    "ms": 2412,
+    "error": ""
+  },
+  {
+    "name": "Carlos Gutierrez",
+    "role": "Senior Full Stack Engineer | Python, Typescript, Distributed Systems",
+    "url": "https://cargdev.io",
+    "finalUrl": "https://cargdev.io/",
+    "title": "Carlos Gutierrez - Portfolio",
+    "description": "Portfolio website",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "u.s.",
+      "atlanta",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(1, 1, 10)",
+    "fg": "rgb(240, 240, 240)",
+    "h1": [
+      "Carlos Gutierrez",
+      "Get In Touch"
+    ],
+    "h2": [
+      "Skills",
+      "Certifications",
+      "Testimonials",
+      "Experience",
+      "Projects",
+      "Publications & Research"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Work",
+      "Contact",
+      "Blog"
+    ],
+    "fonts": [
+      "Lato, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "testimonials",
+      "blog",
+      "resume"
+    ],
+    "imgs": 50,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 3922,
+    "error": ""
+  },
+  {
+    "name": "Brittany Chiang",
+    "role": "",
+    "url": "https://brittanychiang.com",
+    "finalUrl": "https://brittanychiang.com/",
+    "title": "Brittany Chiang",
+    "description": "Brittany Chiang is a software engineer who builds accessible, inclusive products and digital experiences for the web.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "u.s.",
+      "nyc",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(15, 23, 42)",
+    "fg": "rgb(148, 163, 184)",
+    "h1": [
+      "Brittany Chiang"
+    ],
+    "h2": [
+      "Frontend Engineer",
+      "ABOUT",
+      "EXPERIENCE",
+      "PROJECTS",
+      "WRITING"
+    ],
+    "nav": [
+      "Brittany Chiang",
+      "ABOUT",
+      "EXPERIENCE",
+      "PROJECTS",
+      "GitHub",
+      "LinkedIn",
+      "CodePen",
+      "Instagram",
+      "Goodreads"
+    ],
+    "fonts": [
+      "Times",
+      "__inter_20b187, __inter_Fallback_20b187, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "clients",
+      "blog",
+      "now",
+      "darkToggle"
+    ],
+    "imgs": 9,
+    "videos": 0,
+    "height": 3865,
+    "status": 200,
+    "ms": 2143,
+    "error": ""
+  },
+  {
+    "name": "Hasnat Amir",
+    "role": "Full Stack Developer | Node.js/React.js/Next.js/Typescript",
+    "url": "https://hasnatdev.com",
+    "finalUrl": "https://hasnatdev.com/",
+    "title": "Hasnat Amir | Lead Full-Stack AI Engineer",
+    "description": "Hasnat Amir is a lead full-stack engineer building agentic AI, SaaS platforms and production-ready products. Explore selected work and get in touch.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "usa",
+      "new york",
+      "florida",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(243, 240, 236)",
+    "fg": "rgb(30, 35, 46)",
+    "h1": [
+      "Ideas into systems.\nSystems into products."
+    ],
+    "h2": [
+      "Projects",
+      "Experience",
+      "Skills",
+      "Let's work together."
+    ],
+    "nav": [
+      "HOME",
+      "PROJECTS",
+      "EXPERIENCE",
+      "SKILLS",
+      "CONTACT"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\""
+    ],
+    "features": [
+      "work",
+      "services",
+      "clients",
+      "now",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 13,
+    "videos": 0,
+    "height": 7497,
+    "status": 200,
+    "ms": 2455,
+    "error": ""
+  },
+  {
+    "name": "John Ryan Cottam",
+    "role": "",
+    "url": "https://johnryancottam.com",
+    "finalUrl": "https://johnryancottam.com/",
+    "title": "John Ryan Cottam · Director of Engineering · Engineering leader who still ships",
+    "description": "Engineering leader who still ships",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "san francisco",
+      "colorado",
+      "schema US"
+    ],
+    "light": true,
+    "bg": "oklch(0.274 0.006 286.033)",
+    "fg": "oklch(0.871 0.006 286.286)",
+    "h1": [
+      "I build things that work.\nThen I ship them."
+    ],
+    "h2": [
+      "LATEST NOTES",
+      "WHAT PEOPLE SAY",
+      "EXPERIENCE",
+      "Notes"
+    ],
+    "nav": [
+      "John Ryan Cottam",
+      "Notes",
+      "Skills",
+      "Contact",
+      "About",
+      "Notes",
+      "Skills",
+      "Contact",
+      "Privacy"
+    ],
+    "fonts": [
+      "\"Noto Serif-e6064c02f142a4c1\", \"Noto Serif-e6064c02f142a4c1 fallback: Arial\", sans-serif",
+      "Oxanium-b50486c382039d3d, \"Oxanium-b50486c382039d3d fallback: Arial\", \"Oxanium-b50486c382039d3d fallback: Arial Bold\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "now"
+    ],
+    "imgs": 17,
+    "videos": 0,
+    "height": 2655,
+    "status": 200,
+    "ms": 2367,
+    "error": ""
+  },
+  {
+    "name": "Akshay Santhoshkumar",
+    "role": "Full Stack 3D Software Developer",
+    "url": "https://akshaysanthoshkumar.vercel.app",
+    "finalUrl": "https://akshaysanthoshkumar.vercel.app/",
+    "title": "Akshay Santhoshkumar | Full-Stack Agentic AI Developer",
+    "description": "Full-stack Agentic AI developer specializing in Agentic AI and Distributed Systems. Explore my portfolio showcasing innovative projects and immersive web applications.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "+1 phone",
+      "schema US",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(10, 10, 10)",
+    "fg": "rgb(167, 167, 167)",
+    "h1": [
+      "W\nE\nL\nC\nO\nM\nE\nT\nO\nM\nY\nP\nO\nR\nT\nF\nO\nL\nI\nO\n!",
+      "ABOUT ME",
+      "Akshay\nSanthoshkumar"
+    ],
+    "h2": [
+      "Hackerrank",
+      "Github",
+      "Leetcode",
+      "Portfolio",
+      "CodeForces",
+      "LinkedIn",
+      "I \ndon't \njust \nbuild \nwebsites. \nI \nbuild \nexperiences \nfront \nto \nback, \nWell \nain't \nthis \nsite \na \nliving \nproof."
+    ],
+    "nav": [
+      "Resume"
+    ],
+    "fonts": [
+      "aeonik, \"aeonik Fallback\", system-ui, -apple-system, \"Segoe UI\", arial",
+      "\"Compressa VF\"",
+      "aeonik"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "now",
+      "resume"
+    ],
+    "imgs": 59,
+    "videos": 2,
+    "height": 15098,
+    "status": 200,
+    "ms": 3809,
+    "error": ""
+  },
+  {
+    "name": "Aries Chang",
+    "role": "Software Engineer",
+    "url": "https://ariesjchang.com",
+    "finalUrl": "https://ariesjchang.com/",
+    "title": "Aries Chang - Software Engineer Building Scalable Systems",
+    "description": "I build performant systems that elevate user experience and product scalability. I'm also actively exploring how AI can power the next generation of products.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "united states",
+      "dallas",
+      "texas"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Aries Chang",
+      "Aries Chang"
+    ],
+    "h2": [
+      "Software Engineer Building Scalable Systems",
+      "Software Engineer Building Scalable Systems",
+      "About me",
+      "Work experience",
+      "Selected projects"
+    ],
+    "nav": [],
+    "fonts": [
+      "__Inter_e8ce0c, __Inter_Fallback_e8ce0c"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "testimonials",
+      "resume"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 1817,
+    "status": 200,
+    "ms": 2335,
+    "error": ""
+  },
+  {
+    "name": "Bhavani Ravi",
+    "role": "",
+    "url": "http://bhavaniravi.com",
+    "finalUrl": "https://bhavaniravi.com/",
+    "title": "Bhavani Ravi | Founder of flowexperts.ai",
+    "description": "Bhavani Ravi is the founder of flowexperts.ai. Speaking, teaching, writing and building AI & data platforms.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "u.s.",
+      "seattle",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(250, 248, 243)",
+    "fg": "rgb(28, 27, 23)",
+    "h1": [
+      "Bhavani Ravi"
+    ],
+    "h2": [
+      "A short timeline",
+      "Latest videos",
+      "Latest posts"
+    ],
+    "nav": [
+      "Bhavani Ravi",
+      "Work with me",
+      "Start here",
+      "Speaker Profile",
+      "DataTalks.Club 2026",
+      "Airflow Summit Seattle 🇺🇸 2025",
+      "Devfest Chennai 🇮🇳 2024",
+      "Pycon India 🇮🇳 2024",
+      "Pycon India 🇮🇳 2023",
+      "Pycon Australia 🇦🇺 2023",
+      "Berlin Buzzwords 🇩🇪 2023",
+      "Pycon Sweden 🇸🇪🌐 2020",
+      "Rasa L3 AI Conference 🌐 2020",
+      "WomenWhoCode Connect 🌐 2020"
+    ],
+    "fonts": [
+      "ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "Fraunces, Georgia, Cambria, \"Times New Roman\", serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "speaking",
+      "newsletter"
+    ],
+    "imgs": 4,
+    "videos": 0,
+    "height": 2981,
+    "status": 200,
+    "ms": 3336,
+    "error": ""
+  },
+  {
+    "name": "Derek Chen",
+    "role": "",
+    "url": "https://www.derekchen.dev",
+    "finalUrl": "https://www.derekchen.dev/",
+    "title": "Derek Chen",
+    "description": "Portfolio of Derek Chen, featuring software engineering internships, open-source work, and high-impact computer science projects.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "austin",
+      "dallas",
+      "texas",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(23, 23, 23)",
+    "fg": "rgb(248, 250, 252)",
+    "h1": [
+      "Derek",
+      "Derek Chen",
+      "Derek Chen"
+    ],
+    "h2": [
+      "Featured Projects",
+      "UT Registration Plus\n↗",
+      "Guests\n↗",
+      "AccounTech\n↗",
+      "UT Austin Distribution Viewer\n↗",
+      "Pear Desktop (formerly YouTube Music Desktop)\n↗",
+      "Trove: The Lost & Found App\n↗",
+      "Last Stand: Sci-Fi Crossover (Star Wars)\n↗"
+    ],
+    "nav": [],
+    "fonts": [
+      "figtree, \"figtree Fallback\", Arial, Helvetica, sans-serif",
+      "minecraftia, \"minecraftia Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "now",
+      "booking",
+      "resume"
+    ],
+    "imgs": 16,
+    "videos": 0,
+    "height": 6355,
+    "status": 200,
+    "ms": 2487,
+    "error": ""
+  },
+  {
+    "name": "Devanshu Chicholikar",
+    "role": "Software Engineer | Full Stack & AI",
+    "url": "https://devanshuchicholikar.com",
+    "finalUrl": "https://www.devanshuchicholikar.com/",
+    "title": "Devanshu Chicholikar | Software Engineer, AI Engineer, Forward Deployed Engineer",
+    "description": "Software engineer, AI engineer and forward deployed engineer in Boston who ships AI to production end to end: MCP servers, RAG, LLM-as-a-judge evals and voice agents. Built OpenCodeIntel, a code-search platform for AI coding agents, and Overhear, a QA analyst for voice agents.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "boston",
+      "schema US",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(245, 245, 247)",
+    "h1": [
+      "Devanshu Chicholikar, Software Engineer, AI Engineer and Forward Deployed Engineer (MCP servers, RAG, evals, voice agents)"
+    ],
+    "h2": [
+      "Projects",
+      "Writing",
+      "Experience",
+      "Skills",
+      "Contact"
+    ],
+    "nav": [
+      "About",
+      "Projects",
+      "Resume",
+      "Writing"
+    ],
+    "fonts": [
+      "Geist, \"Geist Fallback\", -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "blog",
+      "uses"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 2452,
+    "error": ""
+  },
+  {
+    "name": "Joel Johnson",
+    "role": "Full Stack Developer, Software Engineer",
+    "url": "https://www.joelcjohnson.me",
+    "finalUrl": "https://www.joelcjohnson.me/",
+    "title": "Joel C Johnson | Software Engineer & Data Analyst",
+    "description": "Portfolio of Joel C Johnson — Software Engineering student at Drexel University specializing in web development, data analytics, Power BI dashboards, and AI/ML solutions.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "pennsylvania",
+      "schema US",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(247, 241, 232)",
+    "fg": "rgb(29, 23, 20)",
+    "h1": [
+      "Joel C Johnson"
+    ],
+    "h2": [
+      "What I Create",
+      "Skills & Expertise",
+      "Tech Stack",
+      "Featured work, without the gallery noise.",
+      "Let's Build Something Amazing"
+    ],
+    "nav": [
+      "Home\nJJ\nJOEL JOHNSON\nCEO, Fullstack & AI",
+      "Home",
+      "About",
+      "Contact Me",
+      "Home",
+      "Portfolio",
+      "Dashboards",
+      "About",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Space Grotesk\", sans-serif",
+      "Syne, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "now",
+      "resume"
+    ],
+    "imgs": 21,
+    "videos": 0,
+    "height": 6132,
+    "status": 200,
+    "ms": 2619,
+    "error": ""
+  },
+  {
+    "name": "Michael King",
+    "role": "Frontend Developer",
+    "url": "https://www.mikeking.dev",
+    "finalUrl": "https://www.mikeking.dev/",
+    "title": "Michael King - Frontend Developer | React & TypeScript",
+    "description": "Michael King - Frontend Developer with 20 years of mechanical precision, now building pixel-perfect web experiences with React, TypeScript, and modern web technologies.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "boston",
+      "massachusetts",
+      "schema US"
+    ],
+    "light": true,
+    "bg": "rgb(242, 240, 237)",
+    "fg": "rgb(13, 13, 13)",
+    "h1": [
+      "Two Wheels,\nOne Code."
+    ],
+    "h2": [
+      "The Mechanic's Code",
+      "The Toolbox",
+      "The Build Journal",
+      "Experience",
+      "Education & Certifications",
+      "Contact Me"
+    ],
+    "nav": [],
+    "fonts": [
+      "Inter, system-ui, sans-serif",
+      "\"Playfair Display\", Georgia, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "uses"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 6537,
+    "status": 200,
+    "ms": 2508,
+    "error": ""
+  },
+  {
+    "name": "Eduardo Calvo López",
+    "role": "AI Design Engineer | UI Engineering, Design Systems",
+    "url": "https://educalvolopez.com",
+    "finalUrl": "https://educalvolopez.com/en",
+    "title": "Eduardo Calvo López | AI design engineer",
+    "description": "AI design engineer in Madrid. Portfolio, UI engineering, and writing on design systems, Git workflows, and building with agents.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "united states",
+      "los angeles",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "lab(98.26 0 0)",
+    "fg": "oklab(0.268999 -0.00000260025 0.00000627339 / 0.7)",
+    "h1": [
+      "Eduardo Calvo López"
+    ],
+    "h2": [
+      "Projects\nProjects",
+      "Experience\nExperience",
+      "Lab\nLab",
+      "Latest\nLatest\n articles\narticles"
+    ],
+    "nav": [
+      "Home",
+      "About",
+      "Blog",
+      "Projects",
+      "Stack",
+      "Español",
+      "Español"
+    ],
+    "fonts": [
+      "GeistSans, \"GeistSans Fallback\", sans-serif",
+      "GeistSerifRegular, \"GeistSerifRegular Fallback\", \"Times New Roman\", Times, serif, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "darkToggle"
+    ],
+    "imgs": 45,
+    "videos": 12,
+    "height": 2905,
+    "status": 200,
+    "ms": 3847,
+    "error": ""
+  },
+  {
+    "name": "Atishay Kasliwal",
+    "role": "Software Engineer | AI/ML & Distributed Systems",
+    "url": "https://atishaykasliwal.com",
+    "finalUrl": "https://atishaykasliwal.com/",
+    "title": "Atishay Kasliwal - Software & AI Engineer, New York",
+    "description": "Atishay Kasliwal is a software and AI engineer in New York building distributed systems, LLM products and the interfaces on top of them. Now building Atriveo.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "new york",
+      "new york, ny",
+      "schema US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(239, 239, 236)",
+    "h1": [
+      "ATISHAY KASLIWAL"
+    ],
+    "h2": [
+      "GitHub",
+      "SELECTED WORK\n/ Live and open source",
+      "EXPERIENCE\n/ Work and education",
+      "OPEN SOURCE\n/ Volunteer",
+      "PHOTOGRAPHY\n/\nOpen link ↗",
+      "Atishay Kasliwal"
+    ],
+    "nav": [
+      "Encode / httpx\n                  Reviewed · Encode · httpx #3865\n                \n                6h agoNov 29, 9:06 PM",
+      "Encode / httpx\n                  Replied · Encode · httpx #3865\n                \n                6h agoNov 29, 9:06 PM",
+      "feat: let mocks raise configured errors\n                  Merged · Intuit · stunt-double #99\n                \n                14h agoNov 29, 1:06 PM",
+      "Return early for empty strings in levenshtein_myers_ascii\n                  Merged · umap #1360\n                \n                1d agoNov 28, 11:30 PM",
+      "Atriveo / atriveo-app\n                  Pushed\n                \n                1d agoNov 28, 10:04 PM",
+      "dayjs\n                  Reviewed · dayjs #3384\n                \n                1d agoNov 28, 7:47 PM",
+      "date-fns / date-fns\n                  Reviewed · date-fns · date-fns #4500\n                \n                1d agoNov 28, 7:46 PM",
+      "Charm / lipgloss\n                  Reviewed · Charm · lipgloss #794\n                \n                1d agoNov 28, 7:45 PM",
+      "zerolog\n                  Reviewed · zerolog #837\n                \n                1d agoNov 28, 7:43 PM",
+      "sktime / sktime\n                  Reviewed · sktime · sktime #12010\n                \n                1d agoNov 28, 7:42 PM",
+      "llm\n                  Reviewed · llm #1949\n                \n                1d agoNov 28, 7:41 PM",
+      "Hugging Face / datasets\n                  Reviewed · Hugging Face · datasets #9175\n                \n                1d agoNov 28, 7:40 PM",
+      "Hugging Face / evaluate\n                  Reviewed · Hugging Face · evaluate #895\n                \n                1d agoNov 28, 7:39 PM",
+      "⚡️ Lightning AI  / torchmetrics\n                  Reviewed · ⚡️ Lightning AI  · torchmetrics #3674\n                \n                1d agoNov 28, 7:38 PM"
+    ],
+    "fonts": [
+      "\"Geist Variable\", \"Helvetica Neue\", Arial, sans-serif",
+      "\"Geist Mono Variable\", ui-monospace, Menlo, monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "resume"
+    ],
+    "imgs": 468,
+    "videos": 0,
+    "height": 3600,
+    "status": 200,
+    "ms": 4270,
+    "error": ""
+  },
+  {
+    "name": "Sohan Bhat",
+    "role": "Machine Learning | Web Apps | Robotics",
+    "url": "https://sohanbhat.me",
+    "finalUrl": "https://sohanbhat.me/",
+    "title": "Sohan Bhat",
+    "description": "I'm Sohan Bhat, a 15-year-old in Frisco, Texas. I do machine learning research and build agent tools and FRC robots.",
+    "lang": "en",
+    "us": 4,
+    "usEvidence": [
+      "texas",
+      "schema US",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(233, 227, 214)",
+    "fg": "rgb(38, 33, 27)",
+    "h1": [
+      "Sohan Bhat"
+    ],
+    "h2": [
+      "Write-ups",
+      "Certificates",
+      "Projects",
+      "Robotics"
+    ],
+    "nav": [
+      "Projects",
+      "Write-ups",
+      "Robotics",
+      "Honors",
+      "sohanrambhat@gmail.com",
+      "CV"
+    ],
+    "fonts": [
+      "\"Source Sans 3\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "resume"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 2208,
+    "status": 200,
+    "ms": 2416,
+    "error": ""
+  },
+  {
+    "name": "Vivek Patel",
+    "role": "",
+    "url": "http://vivek9patel.com",
+    "finalUrl": "https://www.vivek9patel.com/",
+    "title": "Vivek Patel",
+    "description": "Vivek's portfolio: open-source projects, experience, and software engineering work.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Hey, I'm Vivek."
+    ],
+    "h2": [
+      "Open source people use",
+      "Experience",
+      "Writing",
+      "What Colleagues Have to Say",
+      "#socialwall"
+    ],
+    "nav": [
+      "About",
+      "Projects",
+      "Experience",
+      "Writing",
+      "Testimonials",
+      "#socialwall"
+    ],
+    "fonts": [
+      "Inter, sans-serif, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "testimonials",
+      "blog",
+      "now",
+      "uses",
+      "darkToggle"
+    ],
+    "imgs": 14,
+    "videos": 0,
+    "height": 5103,
+    "status": 200,
+    "ms": 4489,
+    "error": ""
+  },
+  {
+    "name": "Aryan Raj",
+    "role": "Machine Learning Engineer",
+    "url": "https://www.aryanraj.cv",
+    "finalUrl": "https://www.aryanraj.cv/",
+    "title": "Aryan Raj - Machine Learning Engineer & Backend Developer",
+    "description": "Portfolio of Aryan Raj - ML Engineer & Backend Developer specializing in AI solutions, LLMs, computer vision, and scalable web applications. SRM graduate with internships at HyperVerge, Emendo AI, and IIT Madras. Published researcher in RAG systems.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "usa",
+      "california",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(10, 10, 11)",
+    "fg": "rgb(250, 250, 250)",
+    "h1": [
+      "Aryan Raj."
+    ],
+    "h2": [
+      "Building AI solutions that matter",
+      "Let's talk.",
+      "Work",
+      "Education",
+      "Projects",
+      "Writing",
+      "Engineering",
+      "Get in touch"
+    ],
+    "nav": [
+      "Aryan Raj.",
+      "About",
+      "Work",
+      "Projects",
+      "Writing",
+      "Contact"
+    ],
+    "fonts": [
+      "Manrope, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "blog",
+      "now",
+      "booking",
+      "resume"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 8104,
+    "status": 200,
+    "ms": 2802,
+    "error": ""
+  },
+  {
+    "name": "Calzye",
+    "role": "AI-Powered Calculator Developer",
+    "url": "https://calzye.com",
+    "finalUrl": "https://calzye.com/",
+    "title": "Calzye | Free Online Calculator App — EMI, Tax, BMI & More",
+    "description": "Free online calculators for EMI, income tax, SIP, mortgage, BMI, and unit conversion — each shows its formula and sources. No sign-up, fully private.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(57, 60, 65)",
+    "h1": [
+      "CALZYE"
+    ],
+    "h2": [
+      "All Calculators",
+      "Frequently Asked Questions",
+      "What should we build next?"
+    ],
+    "nav": [
+      "CALZYE",
+      "Blog",
+      "About",
+      "Contact",
+      "FAQ",
+      "Privacy Policy",
+      "Terms & Conditions",
+      "Blog",
+      "About",
+      "Contact",
+      "FAQ",
+      "Privacy Policy",
+      "Terms & Conditions",
+      "Suggest a calculator"
+    ],
+    "fonts": [
+      "Outfit, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "blog",
+      "faq",
+      "booking",
+      "darkToggle"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 8216,
+    "status": 200,
+    "ms": 2763,
+    "error": ""
+  },
+  {
+    "name": "Chicago It Systems",
+    "role": "",
+    "url": "https://www.chicagoitsystems.com",
+    "finalUrl": "https://www.chicagoitsystems.com/",
+    "title": "Chicago IT Systems, S.L. – Yes, we code",
+    "description": "",
+    "lang": "en-US",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "chicago"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(85, 85, 85)",
+    "h1": [
+      "Chicago IT Systems, S.L."
+    ],
+    "h2": [
+      "YES, WE CODE",
+      "Join the conversation"
+    ],
+    "nav": [
+      "CHICAGO IT SYSTEMS, S.L.",
+      "EVOLVED IDEAS SPAIN",
+      "PANEL DE PATROCINADORES",
+      "PRIVACY POLICY AND TERMS OF USE",
+      "TECNOTERTULIA"
+    ],
+    "fonts": [
+      "Roboto",
+      "yesteryear",
+      "\"Roboto Condensed\"",
+      "\"Roboto Slab\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "now",
+      "uses",
+      "darkToggle"
+    ],
+    "imgs": 2,
+    "videos": 0,
+    "height": 2440,
+    "status": 200,
+    "ms": 3499,
+    "error": ""
+  },
+  {
+    "name": "Jason Cameron",
+    "role": "Repo",
+    "url": "https://jsn.cam",
+    "finalUrl": "https://jasoncameron.dev/",
+    "title": "Jason Cameron",
+    "description": "Jason Cameron - Shipping from San Francisco, California. I like occasionally building cool shit",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "san francisco",
+      "san francisco, ca",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(76, 79, 105)",
+    "h1": [
+      "Hey! I'm \nJason\nJason 'JSON' Cameron"
+    ],
+    "h2": [
+      "Featured Projects",
+      "Dashboard / Highlights"
+    ],
+    "nav": [
+      "~",
+      "About",
+      "Posts",
+      "Projects",
+      "Pics",
+      "About",
+      "Posts",
+      "Projects",
+      "Pics",
+      "Resume",
+      "Tutorials",
+      "Notes",
+      "Terminal"
+    ],
+    "fonts": [
+      "\"JetBrains Mono\", monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "now",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 7,
+    "videos": 0,
+    "height": 1896,
+    "status": 200,
+    "ms": 4228,
+    "error": ""
+  },
+  {
+    "name": "Antonio Ranivoarison",
+    "role": "Full Stack Developer & Aspiring AI / Ml Engineer",
+    "url": "https://tsioryantonio.vercel.app",
+    "finalUrl": "https://antoniornv.com/",
+    "title": "Antonio Ranivoarison — Fullstack Developer",
+    "description": "Fullstack developer based in Antananarivo, Madagascar. I turn bold ideas into products people want to use, from first sketch to production.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "oklch(1 0 180)",
+    "fg": "oklch(0.145 0 180)",
+    "h1": [
+      "Antonio Ranivoarison\nFullstack developer and DevOps enthusiast"
+    ],
+    "h2": [
+      "Projects",
+      "Work",
+      "Writing",
+      "Elsewhere",
+      "Visitors",
+      "Say hello",
+      "Newsletter"
+    ],
+    "nav": [
+      "Privacy",
+      "Terms",
+      "Legal notice"
+    ],
+    "fonts": [
+      "geistSans, \"geistSans Fallback\"",
+      "geistSans, \"geistSans Fallback\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "services",
+      "blog",
+      "now",
+      "newsletter",
+      "booking",
+      "resume"
+    ],
+    "imgs": 33,
+    "videos": 0,
+    "height": 3426,
+    "status": 200,
+    "ms": 3434,
+    "error": ""
+  },
+  {
+    "name": "Dustin VanKrimpen",
+    "role": "Full Stack Web Developer | Platform | Backend",
+    "url": "https://dustinvk.com",
+    "finalUrl": "https://dustinvk.com/",
+    "title": "Dustin VanKrimpen — Software Engineer",
+    "description": "Dustin VanKrimpen — software engineer in Grand Rapids, MI. Multi-tenant SaaS, serverless patterns, databases, and authentication. Portfolio, resume, and Undefined Behavior dev blog.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(26, 26, 34)",
+    "fg": "rgb(240, 234, 220)",
+    "h1": [
+      "DUSTIN/VANKRIMPEN"
+    ],
+    "h2": [
+      "Who I am, briefly.",
+      "Where I've worked.",
+      "What I've built.",
+      "Where I studied.",
+      "What I work with."
+    ],
+    "nav": [
+      "DUSTIN/VANKRIMPEN",
+      "WORK",
+      "CONTACT",
+      "RESUME"
+    ],
+    "fonts": [
+      "Barlow, sans-serif",
+      "\"Bebas Neue\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "clients",
+      "now",
+      "resume"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 5090,
+    "status": 200,
+    "ms": 3037,
+    "error": ""
+  },
+  {
+    "name": "Frances Coronel",
+    "role": "",
+    "url": "https://francescoronel.com",
+    "finalUrl": "https://francescoronel.com/",
+    "title": "Frances Coronel",
+    "description": "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team. She writes and speaks about how companies adopt agentic AI across the whole software lifecycle, for engineers and everyone else.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "texas",
+      "silicon valley",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(249, 245, 243)",
+    "fg": "rgb(37, 49, 55)",
+    "h1": [
+      "Hi, I'm Frances! 👋🏽"
+    ],
+    "h2": [
+      "Building With AI Agents 🤖",
+      "AI is fertilizer. I help teams learn to prune. 🌳",
+      "🦄 The Unicorn Engineer ✨",
+      "Experience 💼",
+      "Featured Projects ⭐",
+      "Impact at a Glance 📊",
+      "Let’s Connect 👋🏽"
+    ],
+    "nav": [
+      "Frances Coronel",
+      "Writing",
+      "Speaking",
+      "Work",
+      "About",
+      "Work With Me",
+      "Essays",
+      "Speaking",
+      "Invite Me",
+      "Work",
+      "About",
+      "All Posts",
+      "Work With Me",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Latina Essential\", \"Latina Essential Fallback\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "uses",
+      "speaking",
+      "newsletter"
+    ],
+    "imgs": 23,
+    "videos": 0,
+    "height": 7435,
+    "status": 200,
+    "ms": 3659,
+    "error": ""
+  },
+  {
+    "name": "Prakhar Patel",
+    "role": "Full Stack Developer | Technical Lead",
+    "url": "https://prakharpatel.vercel.app",
+    "finalUrl": "https://prakharpatel.vercel.app/",
+    "title": "Prakhar Patel - Senior Software Engineer",
+    "description": "Portfolio of Prakhar Patel, Senior Software Engineer specializing in React and TypeScript",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "texas"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(10, 10, 10)",
+    "h1": [
+      "Prakhar Patel"
+    ],
+    "h2": [
+      "About Me",
+      "Projects",
+      "Skills & Expertise",
+      "Work Experience",
+      "Awards & Certifications",
+      "Recommendations",
+      "Contact Me"
+    ],
+    "nav": [],
+    "fonts": [
+      "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "testimonials",
+      "clients",
+      "now",
+      "booking"
+    ],
+    "imgs": 14,
+    "videos": 0,
+    "height": 9215,
+    "status": 200,
+    "ms": 1980,
+    "error": ""
+  },
+  {
+    "name": "Asmaa Abdul-Amin",
+    "role": "Software Engineering Student | Full Stack Developer",
+    "url": "https://asmaa.dev",
+    "finalUrl": "https://asmaa.dev/",
+    "title": "Asmaa Abdul-Amin | Software Engineer and Creator of BLKPVNTHR.OS",
+    "description": "Software engineer and creator of BLKPVNTHR.OS — decision intelligence infrastructure that connects data, evidence, analytical engines, and workflows into systems designed to support traceable, data-backed decisions.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "washington, d.c.",
+      "+1 phone",
+      "US phone format"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(33, 37, 41)",
+    "h1": [
+      "DEFINED BY DETAIL"
+    ],
+    "h2": [
+      "Case studies",
+      "Build an intelligent system for your organization",
+      "Experience",
+      "Education",
+      "Back story",
+      "Let's connect",
+      "SITE",
+      "LEGAL"
+    ],
+    "nav": [
+      "ASMAA ABDUL-AMIN",
+      "Home",
+      "BLKPVNTHR.OS",
+      "Case Studies",
+      "Experience",
+      "Services",
+      "About",
+      "Contact"
+    ],
+    "fonts": [
+      "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "-apple-system, \"system-ui\", \"Segoe UI\", Helvetica, Arial, sans-serif",
+      "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "uses"
+    ],
+    "imgs": 1,
+    "videos": 4,
+    "height": 6472,
+    "status": 200,
+    "ms": 2515,
+    "error": ""
+  },
+  {
+    "name": "Brandon Mitchell",
+    "role": "Full Stack Developer",
+    "url": "https://juncie.com",
+    "finalUrl": "https://juncie.com/",
+    "title": "Arizona Websites & Workplace Automations | Juncie",
+    "description": "Work directly with Brandon Mitchell at Juncie Studios for custom websites, online stores, and automations. Based in Mesa, serving Scottsdale and Arizona.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "florida",
+      "schema US"
+    ],
+    "light": false,
+    "bg": "rgb(8, 7, 15)",
+    "fg": "rgb(236, 236, 236)",
+    "h1": [
+      "Websites that\npull their weight."
+    ],
+    "h2": [
+      "How can we\nhelp you today?",
+      "Selected work.",
+      "Good on the surface.\nSmart underneath.",
+      "Hey, I’m Brandon.",
+      "Your next project.\nYour starting point.",
+      "Looking for a web designer in Scottsdale?",
+      "Good work starts\nwith a conversation.",
+      "First, a little about you."
+    ],
+    "nav": [
+      "JUNCIE STUDIOS",
+      "Work",
+      "Blog",
+      "About",
+      "Contact",
+      "Start a project",
+      "Website Development\nPages that load quickly and lead to a call",
+      "Web Design\nSites that look sharp and get calls",
+      "WordPress\nUpdate your site without a developer",
+      "Custom Web Apps\nCustom tools when templates fall short",
+      "SEO\nGet found — and know what worked",
+      "Business Automation\nLeads that hit your phone, not limbo",
+      "E-Commerce\nStores and checkouts that take the money",
+      "View all services"
+    ],
+    "fonts": [
+      "Montserrat, \"Montserrat Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "booking"
+    ],
+    "imgs": 40,
+    "videos": 5,
+    "height": 8027,
+    "status": 200,
+    "ms": 2532,
+    "error": ""
+  },
+  {
+    "name": "Indra Mahkota",
+    "role": "Mobile Developer",
+    "url": "https://indramahkota.info",
+    "finalUrl": "https://www.indramahkota.info/",
+    "title": "Indra Mahkota (Software Engineer)",
+    "description": "Mobile and web development with Kotlin Multiplatform, Spring Boot, Ktor, Next.js, and React.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "lab(3.04708 -0.167005 -0.5806)",
+    "fg": "lab(95.3586 -0.223041 -0.716782)",
+    "h1": [
+      "Indra Mahkota\nI build mobile applications and web systems."
+    ],
+    "h2": [
+      "Projects and contributions.",
+      "Where I have worked.",
+      "What I work with.",
+      "Notes from the blog.",
+      "Let's work together."
+    ],
+    "nav": [
+      "Projects",
+      "Experience",
+      "Blog",
+      "Contact",
+      "ID",
+      "ID",
+      "Projects",
+      "Experience",
+      "Blog",
+      "Contact",
+      "Tools",
+      "Writing",
+      "GitHub",
+      "LinkedIn"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"SF Pro Display\", \"Segoe UI\", system-ui, Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "caseStudy",
+      "clients",
+      "blog"
+    ],
+    "imgs": 6,
+    "videos": 0,
+    "height": 6348,
+    "status": 200,
+    "ms": 5758,
+    "error": ""
+  },
+  {
+    "name": "Muhammad Faheem Iqbal Faheem506Pk",
+    "role": "Frontend Developer | Mern Stack Developer | Iot Enthusiast",
+    "url": "https://faheem506pk.vercel.app",
+    "finalUrl": "https://faheem506pk.vercel.app/",
+    "title": "Muhammad Faheem Iqbal — Full Stack Developer",
+    "description": "Full Stack Developer with over 2 years of professional experience across teams in 3 countries (Pakistan, Austria and the United States), promoted to Software Engineer within 11 months. I build production web platforms with React.js, Next.js, TypeScript, Node.js and Python, and currently work on TabTake, an all-in-one restaurant management system. I write unit and end-to-end tests, automate testing and deployment with CI/CD, and use AI coding agents and LLM APIs to build AI tools and work faster. Passionate about IoT: my smart home project was featured by 3 national media outlets.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "lab(98.2516 -0.0501573 -0.758076)",
+    "fg": "lab(5.20939 -0.0192598 -4.45533)",
+    "h1": [
+      "Hi, I'm Muhammad Faheem Iqbal"
+    ],
+    "h2": [
+      "<Dev> Full Stack Developer />",
+      "Technologies I build with",
+      "Technical Expertise",
+      "Experience",
+      "Get In Touch"
+    ],
+    "nav": [
+      "About",
+      "Skills",
+      "Experience",
+      "Projects",
+      "Blog",
+      "Achievements",
+      "Contact"
+    ],
+    "fonts": [
+      "figtree, \"figtree Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "sora, \"sora Fallback\"",
+      "sora, \"sora Fallback\", \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 2,
+    "videos": 0,
+    "height": 6954,
+    "status": 200,
+    "ms": 3135,
+    "error": ""
+  },
+  {
+    "name": "Nathan Watkins",
+    "role": "Full Stack Engineer",
+    "url": "https://portfolio.n8builds.dev",
+    "finalUrl": "https://portfolio.n8builds.dev/",
+    "title": "Nathan Watkins | Full-Stack Developer",
+    "description": "Nathan Watkins, full-stack developer in Los Angeles. AI apps, recommenders and client sites, built with React, Next.js and AI.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "los angeles"
+    ],
+    "light": false,
+    "bg": "rgb(9, 9, 11)",
+    "fg": "rgb(250, 250, 250)",
+    "h1": [
+      "Hi, I'm Nathan"
+    ],
+    "h2": [
+      "About me",
+      "Have a project? Let's connect!",
+      "Building for the AI-native web",
+      "Where I've built",
+      "Let's build something together"
+    ],
+    "nav": [
+      "Resume\n(opens in a new tab)",
+      "About",
+      "Projects",
+      "Experience",
+      "Contact",
+      "Projects",
+      "Stack",
+      "About me",
+      "Resume\n(opens in a new tab)",
+      "n8builds.dev\n(opens in a new tab)",
+      "techforpros.com\n(opens in a new tab)",
+      "Build log\n(opens in a new tab)",
+      "Source code\n(opens in a new tab)"
+    ],
+    "fonts": [
+      "inter, \"inter Fallback\", system-ui, arial",
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "now",
+      "uses",
+      "booking",
+      "resume"
+    ],
+    "imgs": 38,
+    "videos": 0,
+    "height": 7358,
+    "status": 200,
+    "ms": 5084,
+    "error": ""
+  },
+  {
+    "name": "Phat Tran Tan",
+    "role": "Software Engineer | Frontend Developer",
+    "url": "https://portfolio-ttp.vercel.app",
+    "finalUrl": "https://portfolio-ttp.vercel.app/",
+    "title": "Tran Tan Phat - Frontend Developer",
+    "description": "Hi, I'm Phat – a frontend developer with passion for modern web. Specializing in React, Next.js, and TypeScript.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "I'm Tran Tan Phat|"
+    ],
+    "h2": [
+      "About",
+      "Skills",
+      "Projects",
+      "Contact"
+    ],
+    "nav": [
+      "About",
+      "Skills",
+      "Projects",
+      "Contact"
+    ],
+    "fonts": [
+      "Inter, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "now",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 73,
+    "videos": 0,
+    "height": 7576,
+    "status": 200,
+    "ms": 2325,
+    "error": ""
+  },
+  {
+    "name": "Vikas Ukani",
+    "role": "",
+    "url": "https://vikas-ukani.github.io",
+    "finalUrl": "https://vikas-ukani.github.io/",
+    "title": "Vikas Ukani - Portfolio Website",
+    "description": "Vikas Ukani is a highly skilled Full-Stack Developer from India with extensive experience in web development. Learn more about his background, skills, and archivements on this page.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "los angeles",
+      "california",
+      "los angeles, ca"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(90, 90, 90)",
+    "h1": [
+      "Vikas Ukani",
+      "Vikas Ukani",
+      "Hey, I'm"
+    ],
+    "h2": [
+      "Front End"
+    ],
+    "nav": [
+      "Vikas Ukani",
+      "Home",
+      "About",
+      "Skills",
+      "Services",
+      "Vikas Ukani",
+      "Projects",
+      "Blogs",
+      "Testimonial",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Open Sans\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "testimonials",
+      "now",
+      "resume"
+    ],
+    "imgs": 26,
+    "videos": 0,
+    "height": 7738,
+    "status": 200,
+    "ms": 2450,
+    "error": ""
+  },
+  {
+    "name": "Jeff Cardinal",
+    "role": "Software Engineer | Designer",
+    "url": "https://jeffcardinal.com",
+    "finalUrl": "https://jeffcardinal.com/",
+    "title": "Jeff Cardinal Portfolio",
+    "description": "Jeff Cardinal's art and code portfolio website, coded in React, Next.js, Tailwind, and 3JS.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "chicago",
+      "brooklyn"
+    ],
+    "light": true,
+    "bg": "rgb(214, 219, 220)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [],
+    "h2": [],
+    "nav": [],
+    "fonts": [
+      "Inter, \"Inter Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "caseStudy",
+      "now",
+      "resume"
+    ],
+    "imgs": 49,
+    "videos": 10,
+    "height": 2526,
+    "status": 200,
+    "ms": 2466,
+    "error": ""
+  },
+  {
+    "name": "Kaveen Kumarasinghe",
+    "role": "Software Engineer | Money Movement & AI",
+    "url": "https://kaveenk.com",
+    "finalUrl": "https://kaveenk.com/",
+    "title": "Kaveen Kumarasinghe | Software Engineer",
+    "description": "Kaveen Kumarasinghe is a software engineer in Seattle, working at Stripe, previously part-time at OpenAI, and building open-source tools and AI experiments.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "usa",
+      "seattle",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(215, 251, 232)",
+    "h1": [
+      "Kaveen Kumarasinghe"
+    ],
+    "h2": [
+      "Experience",
+      "Start a session",
+      "Writing & projects.",
+      "Made by visitors."
+    ],
+    "nav": [
+      "system\n:\n~/coolthings\n$ cool things",
+      "✦coolthings",
+      "system\n:\n~/auth\n$ authenticity",
+      "system:~/auth$ authenticity",
+      "projects",
+      "experience",
+      "contact",
+      "~/blog\n↗",
+      "Field notes",
+      "Gallery",
+      "Service status"
+    ],
+    "fonts": [
+      "\"JetBrains Mono\", \"Fira Code\", \"SF Mono\", Menlo, monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 7,
+    "videos": 0,
+    "height": 4369,
+    "status": 200,
+    "ms": 2625,
+    "error": ""
+  },
+  {
+    "name": "Kritan Shrestha",
+    "role": "Full Stack Developer",
+    "url": "https://dev-kritan.github.io/portfolio/",
+    "finalUrl": "http://kritanshrestha.com.np/",
+    "title": "Kritan | Full Stack Developer & 3D Web Creator",
+    "description": "Portfolio of Kritan, a Full Stack Developer specializing in responsive systems, React, Node.js, and interactive 3D WebGL experiences.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "san francisco",
+      "silicon valley"
+    ],
+    "light": false,
+    "bg": "oklch(0.129 0.042 264.695)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Hi, I'm Kritan Shrestha"
+    ],
+    "h2": [
+      "About Me & Engineering Profile",
+      "Featured Engineering Projects",
+      "Get In Touch"
+    ],
+    "nav": [
+      "Kritan Shrestha",
+      "Home",
+      "About",
+      "Experience",
+      "Skills",
+      "Projects",
+      "Contact"
+    ],
+    "fonts": [
+      "Inter, \"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 6796,
+    "status": 200,
+    "ms": 6939,
+    "error": ""
+  },
+  {
+    "name": "Nikhil Yadav",
+    "role": "Software Developer & Designer",
+    "url": "https://niksoriginals.in",
+    "finalUrl": "https://niksoriginals.in/",
+    "title": "Nikhil Yadav - Developer, Freelancer & Problem Solver",
+    "description": "Full-Stack Developer specializing in Next.js, React, TypeScript, and Sanity CMS. I build fast, accessible web apps and help founders ship products that users love.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "san francisco",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(250, 250, 250)",
+    "h1": [
+      "Code that feels designed.\nEngineering that actually ships."
+    ],
+    "h2": [
+      "Hello, I'm Nikhil Yadav\na Full Stack Developer",
+      "FROM THE DESKThoughts & writings",
+      "KNOW ABOUT ME\n\nFull-Stack Developer and a little bit of everything",
+      "TESTIMONIALS\n\nWord on the street about me",
+      "MY SITE\n\nExplore, experiment && say hello"
+    ],
+    "nav": [],
+    "fonts": [
+      "Outfit, \"Outfit Fallback\", ui-sans-serif, system-ui, sans-serif, ui-sans-serif, system-ui, sans-serif",
+      "\"Instrument Serif\", \"Instrument Serif Fallback\", ui-serif, Georgia, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "uses",
+      "booking"
+    ],
+    "imgs": 174,
+    "videos": 0,
+    "height": 5001,
+    "status": 200,
+    "ms": 3774,
+    "error": ""
+  },
+  {
+    "name": "Pruthviraj Mundargi",
+    "role": "",
+    "url": "https://pruthviraj-guddu.github.io",
+    "finalUrl": "https://pruthviraj-guddu.github.io/",
+    "title": "Pruthviraj Mundargi",
+    "description": "",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "philadelphia"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgba(0, 0, 0, 0.8)",
+    "h1": [
+      "Pruthviraj Mundargi",
+      "Hi,",
+      "I′M Pruthviraj"
+    ],
+    "h2": [
+      "Software Developer 😊",
+      "About Me",
+      "Pruthviraj",
+      "Master of Science in computer Science, 2024",
+      "Bachelor of Technology in Computer Science and Engineering, 2020",
+      "Diploma in Computer Science and Engineering, 2017",
+      "Jain Institute of Technology",
+      "BLive"
+    ],
+    "nav": [],
+    "fonts": [
+      "Poppins, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "blog",
+      "resume"
+    ],
+    "imgs": 13,
+    "videos": 0,
+    "height": 10376,
+    "status": 200,
+    "ms": 2438,
+    "error": ""
+  },
+  {
+    "name": "Ronny Coste",
+    "role": "",
+    "url": "https://ronnycoste.com",
+    "finalUrl": "https://ron.nyc/",
+    "title": "Ronny Coste — Solutions Engineer & Creative Developer",
+    "description": "Ronny Coste — Solutions Engineer at Datadog and creative developer in NYC. Film photography, open-source projects, and essays on technology and craft.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "nyc",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Engineer by trade,\nphotographer by obsession."
+    ],
+    "h2": [
+      "LATEST PROJECTS",
+      "LATEST WRITING"
+    ],
+    "nav": [
+      "Ronny Coste",
+      "Instagram",
+      "Twitter",
+      "GitHub",
+      "LinkedIn",
+      "Blog",
+      "Projects",
+      "Timeline",
+      "Now",
+      "Gallery\n/gallery",
+      "Blog\n/blog",
+      "Projects\n/projects",
+      "Cinema\n↗\n(opens in a new tab)",
+      "/now"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "uses"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 1499,
+    "status": 200,
+    "ms": 2355,
+    "error": ""
+  },
+  {
+    "name": "Shivy Patel",
+    "role": "Full Stack Developer",
+    "url": "https://shivypatel.com",
+    "finalUrl": "https://shivypatel.com/",
+    "title": "Shivam Patel - Software Engineer",
+    "description": "A beautiful portfolio showcasing my work as a software engineer.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "san francisco",
+      "boston",
+      "massachusetts"
+    ],
+    "light": true,
+    "bg": "oklch(0.12964 0.02739 261.707)",
+    "fg": "oklch(0.985 0.002 247.839)",
+    "h1": [],
+    "h2": [
+      "Say hello. 👋"
+    ],
+    "nav": [],
+    "fonts": [
+      "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif, Helvetica"
+    ],
+    "features": [
+      "work",
+      "about",
+      "clients",
+      "blog",
+      "darkToggle"
+    ],
+    "imgs": 209,
+    "videos": 4,
+    "height": 5847,
+    "status": 200,
+    "ms": 2164,
+    "error": ""
+  },
+  {
+    "name": "Sree Godavarthi",
+    "role": "",
+    "url": "http://sreegodavarthi.github.io",
+    "finalUrl": "https://sreegodavarthi.github.io/",
+    "title": "Sree Godavarthi - Software Engineer",
+    "description": "Sree Godavarthi - Software Engineer | Welcome to my page!",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "colorado",
+      "new york, ny"
+    ],
+    "light": true,
+    "bg": "rgb(245, 245, 245)",
+    "fg": "rgb(97, 97, 97)",
+    "h1": [],
+    "h2": [
+      "Sree Godavarthi"
+    ],
+    "nav": [
+      "HOME",
+      "ABOUT",
+      "EXPERIENCE",
+      "SKILLS",
+      "EDUCATION",
+      "PORTFOLIO",
+      "TECH STUFF",
+      "INTEREST",
+      "CONTACT"
+    ],
+    "fonts": [
+      "Roboto, sans-serif",
+      "Raleway, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "resume"
+    ],
+    "imgs": 19,
+    "videos": 0,
+    "height": 5767,
+    "status": 200,
+    "ms": 4070,
+    "error": ""
+  },
+  {
+    "name": "Victor Vento",
+    "role": "Software Developer | .NET and JavaScript",
+    "url": "https://victorvento.net",
+    "finalUrl": "https://victorvento.net/#/",
+    "title": "Victor Vento | Software Developer",
+    "description": "Victor Vento — Software Developer. Building clean and efficient digital experiences.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "florida"
+    ],
+    "light": false,
+    "bg": "rgb(5, 5, 5)",
+    "fg": "rgb(232, 232, 232)",
+    "h1": [
+      "VICTOR VENTO"
+    ],
+    "h2": [
+      "Welcome to my corner of the internet!"
+    ],
+    "nav": [
+      "home",
+      "experience",
+      "projects",
+      "skills",
+      "travel",
+      "cool links",
+      "contact"
+    ],
+    "fonts": [
+      "Verdana, Tahoma, Geneva, sans-serif",
+      "\"Press Start 2P\", \"Courier New\", monospace",
+      "\"Jersey 10\", \"Press Start 2P\", monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "now",
+      "resume"
+    ],
+    "imgs": 42,
+    "videos": 0,
+    "height": 2937,
+    "status": 200,
+    "ms": 3574,
+    "error": ""
+  },
+  {
+    "name": "Avi Aggarwal",
+    "role": "Founder of hypjam | AI tools and MCP servers",
+    "url": "https://avi-aggarwal.com",
+    "finalUrl": "https://avi-aggarwal.com/",
+    "title": "Avi Aggarwal | Founder of hypjam, a UGC agency in London",
+    "description": "Avi Aggarwal is a founder in London. He runs hypjam, a UGC agency, co-founded Yummers and built dare-mcp-server. Book a call with him anytime.",
+    "lang": "en-GB",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "new york"
+    ],
+    "light": false,
+    "bg": "lab(98.26 0 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Avi Aggarwal"
+    ],
+    "h2": [
+      "Work",
+      "Projects",
+      "Education",
+      "Writing",
+      "Volunteering",
+      "Awards",
+      "Connect",
+      "That's pretty much everything."
+    ],
+    "nav": [
+      "Book a call",
+      "Work",
+      "Projects",
+      "Education",
+      "Writing",
+      "Volunteering",
+      "Follow",
+      "Book a call",
+      "Avi Aggarwal"
+    ],
+    "fonts": [
+      "Menlo, Monaco, \"Courier New\", monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "booking"
+    ],
+    "imgs": 44,
+    "videos": 0,
+    "height": 4506,
+    "status": 200,
+    "ms": 2129,
+    "error": ""
+  },
+  {
+    "name": "Bohdan Khvorostovskyi",
+    "role": "",
+    "url": "https://khvorostovskyi.com",
+    "finalUrl": "https://khvorostovskyi.com/",
+    "title": "Bohdan Khvorostovskyi | Home | Portfolio | Web developer | Programming | Design | Khvorostovskyi.com",
+    "description": "Bohdan Khvorostovskyi's web portfolio",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "new york, ny",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      ">",
+      "Bohdan Khvorostovskyi",
+      ">Portfolio"
+    ],
+    "h2": [
+      ">",
+      "Full Stack Web Developer",
+      "khvorostovskyi.com"
+    ],
+    "nav": [
+      "HOME",
+      "ABOUT",
+      "PORTFOLIO"
+    ],
+    "fonts": [
+      "Rubik, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "booking",
+      "resume"
+    ],
+    "imgs": 35,
+    "videos": 0,
+    "height": 7300,
+    "status": 200,
+    "ms": 2983,
+    "error": ""
+  },
+  {
+    "name": "Cleo Balaranjith",
+    "role": "SITE bearly wOrKs DONT OPEN it🐺✌️🪫 | brainde*d developer",
+    "url": "https://cleof.us",
+    "finalUrl": "https://www.cleof.us/",
+    "title": "Cleo Balaranjith's Website",
+    "description": "Portfolio of Cleo Balaranjith, a high school senior building practical projects and messing around with tech.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "seattle",
+      ".us domain"
+    ],
+    "light": false,
+    "bg": "rgb(24, 24, 27)",
+    "fg": "rgb(212, 212, 212)",
+    "h1": [
+      "Cleo Balaranjith"
+    ],
+    "h2": [
+      "Projects",
+      "By the numbers"
+    ],
+    "nav": [
+      "home",
+      "about",
+      "projects",
+      "articles",
+      "ai"
+    ],
+    "fonts": [
+      "\"Google Sans\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+      "\"Instrument Serif\", Georgia, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "resume"
+    ],
+    "imgs": 9,
+    "videos": 0,
+    "height": 2261,
+    "status": 200,
+    "ms": 2907,
+    "error": ""
+  },
+  {
+    "name": "Kyson",
+    "role": "",
+    "url": "https://kyson.dev",
+    "finalUrl": "https://kyson.dev/",
+    "title": "Kyson Weng | Portfolio",
+    "description": "Kyson Weng is a fullstack developer and Stony Brook computer science student learning web development and machine learning.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "new york",
+      "brooklyn",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(18, 18, 18)",
+    "fg": "rgb(244, 244, 241)",
+    "h1": [
+      "Kyson\n \nWeng"
+    ],
+    "h2": [
+      "About me",
+      "Selected work (4)",
+      "Skills",
+      "From the people I've worked with",
+      "Ask my AI",
+      "Education",
+      "Let's build something together"
+    ],
+    "nav": [
+      "About",
+      "Work",
+      "Skills",
+      "Ask my AI"
+    ],
+    "fonts": [
+      "Geist, \"Geist Fallback\", system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now"
+    ],
+    "imgs": 5,
+    "videos": 0,
+    "height": 8673,
+    "status": 200,
+    "ms": 2727,
+    "error": ""
+  },
+  {
+    "name": "Saswata Dutta",
+    "role": "",
+    "url": "https://saztech.org",
+    "finalUrl": "https://saztech.org/",
+    "title": "Saswata Dutta — Portfolio",
+    "description": "Software Developer specializing in blockchain, web3, and full-stack development. Experience with AWS, TypeScript, React, and scalable systems.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "+1 phone",
+      "US phone format",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(15, 15, 15)",
+    "fg": "rgb(255, 255, 255)",
+    "h1": [
+      "Saswata Dutta"
+    ],
+    "h2": [
+      "Experience",
+      "Skills",
+      "Projects",
+      "Achievements",
+      "Contact"
+    ],
+    "nav": [
+      "SD"
+    ],
+    "fonts": [
+      "\"Courier New\", Monaco, Menlo, monospace, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Noto Sans\", Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+      "\"Courier New\", monospace"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now"
+    ],
+    "imgs": 7,
+    "videos": 0,
+    "height": 6574,
+    "status": 200,
+    "ms": 2452,
+    "error": ""
+  },
+  {
+    "name": "Austin Serb",
+    "role": "Full Stack Developer",
+    "url": "https://www.austinserb.com",
+    "finalUrl": "https://www.austinserb.com/",
+    "title": "Austin Serb - Web Developer Portfolio",
+    "description": "Explore the web developer portfolio of Austin Serb, a full-stack engineer building fast, modern web applications. See what a professional coding portfolio looks like, featuring projects in React, Next.js, and a custom-built React-Zero-UI library.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "usa",
+      "seattle",
+      "austin"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Austin Serb\nPortfolio"
+    ],
+    "h2": [
+      "Latest Projects",
+      "About\nAustin Serb",
+      "Austin Serb",
+      "Engineering\nToolkit",
+      "Austin Serb",
+      "Lets \nbuild\ncreate\ndesign\nmake\n\nincredible work together.",
+      "Austin Serb"
+    ],
+    "nav": [
+      "Austin Serb",
+      "Projects",
+      "About",
+      "Contact",
+      "Projects",
+      "About",
+      "Contact"
+    ],
+    "fonts": [
+      "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "switzer, \"switzer Fallback\", helvetica, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "caseStudy"
+    ],
+    "imgs": 8,
+    "videos": 0,
+    "height": 4503,
+    "status": 200,
+    "ms": 2192,
+    "error": ""
+  },
+  {
+    "name": "Karunika",
+    "role": "",
+    "url": "https://karunika.work",
+    "finalUrl": "https://karunika.work/",
+    "title": "Karunika.work | Fullstack Developer",
+    "description": "I am an experienced Full Stack Engineer, with a strong history of building, delivering, and maintaining robust industrial applications. I thrive in collaborative environments, where I excel at empowering team members to perform at their best. With a keen eye for detail, I’m dedicated to ensuring every product I work on is meticulously crafted and of the highest quality. My passion for precision and teamwork drives me to create solutions that not only meet, but exceed expectations.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.a",
+      "u.s."
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "About me",
+      "Work Experience",
+      "Education"
+    ],
+    "h2": [
+      "Fullstack Developer"
+    ],
+    "nav": [
+      "About",
+      "Experience",
+      "Education",
+      "Skills",
+      "Blogs",
+      "Contact"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "process"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 5400,
+    "status": 200,
+    "ms": 2960,
+    "error": ""
+  },
+  {
+    "name": "Nisarg Patel",
+    "role": "",
+    "url": "https://nisarg.io",
+    "finalUrl": "https://nisarg.com/",
+    "title": "Nisarg Patel",
+    "description": "",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "san francisco",
+      "san diego",
+      "california"
+    ],
+    "light": false,
+    "bg": "color(display-p3 0.988 0.984 0.988)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Nisarg Patel"
+    ],
+    "h2": [],
+    "nav": [],
+    "fonts": [
+      "Karla, \"Karla Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "now"
+    ],
+    "imgs": 8,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 2562,
+    "error": ""
+  },
+  {
+    "name": "Siddharth Chattoraj",
+    "role": "Full Stack Developer | Production Designer",
+    "url": "https://siddharthchattoraj.com",
+    "finalUrl": "https://siddharthchattoraj.com/",
+    "title": "Siddharth Chattoraj · Home",
+    "description": "",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "united states",
+      "california"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(255, 255, 255)",
+    "h1": [
+      "Siddharth Chattoraj"
+    ],
+    "h2": [],
+    "nav": [
+      "Siddharth Chattoraj",
+      "Home",
+      "Projection Design",
+      "Lighting Design",
+      "Creative Technology",
+      "Contact"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "resume"
+    ],
+    "imgs": 15,
+    "videos": 0,
+    "height": 3414,
+    "status": 200,
+    "ms": 2392,
+    "error": ""
+  },
+  {
+    "name": "Jai Li",
+    "role": "Software Engineer",
+    "url": "https://lijw07.github.io/portfolio",
+    "finalUrl": "https://lijw07.github.io/portfolio/",
+    "title": "Jai Li | Software Engineer & Game Designer",
+    "description": "Portfolio of Jai Li, software engineer and game designer. Java & Spring Boot systems, automation tools, and Unity & Godot games you can play in the browser.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "u.s.",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "oklch(0.958 0.012 250)",
+    "fg": "oklch(0.2 0.01 250)",
+    "h1": [
+      "JAI LI"
+    ],
+    "h2": [
+      "EXPERIENCE",
+      "PROJECTS",
+      "SKILLS",
+      "EDUCATION",
+      "GET IN TOUCH"
+    ],
+    "nav": [
+      "EXPERIENCE",
+      "PROJECTS",
+      "SKILLS",
+      "EDUCATION",
+      "CONTACT"
+    ],
+    "fonts": [
+      "Barlow, system-ui, sans-serif",
+      "\"Barlow Condensed\", system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "blog"
+    ],
+    "imgs": 6,
+    "videos": 0,
+    "height": 4779,
+    "status": 200,
+    "ms": 2886,
+    "error": ""
+  },
+  {
+    "name": "Shrestha Mishra",
+    "role": "Software Engineer | CS @ University Of Texas At Austin",
+    "url": "https://shresthamishra.vercel.app",
+    "finalUrl": "https://shresthamishra.vercel.app/",
+    "title": "Shrestha Mishra",
+    "description": "CS & Math at UT Austin. Seeking internships in software engineering, backend & infrastructure, and AI/ML.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "austin",
+      "texas",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "lab(100 0 0)",
+    "fg": "lab(2.75381 0 0)",
+    "h1": [
+      "Hi, I’m Shrestha"
+    ],
+    "h2": [
+      "About",
+      "Work Experience",
+      "Education",
+      "Skills",
+      "Projects",
+      "Say hello"
+    ],
+    "nav": [],
+    "fonts": [
+      "Geist, \"Geist Fallback\""
+    ],
+    "features": [
+      "work",
+      "about"
+    ],
+    "imgs": 15,
+    "videos": 3,
+    "height": 4533,
+    "status": 200,
+    "ms": 2269,
+    "error": ""
+  },
+  {
+    "name": "Oliver Newth",
+    "role": "AI Product Leader | Google Trust & Safety",
+    "url": "https://n3wth.com",
+    "finalUrl": "https://n3wth.com/",
+    "title": "Oliver Newth — AI Product Lead at Google",
+    "description": "AI product lead at Google. Previously at Covariant, Meta, and Microsoft. Independent AI projects and large-scale light art.",
+    "lang": "en",
+    "us": 3,
+    "usEvidence": [
+      "schema US",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(8, 9, 11)",
+    "fg": "rgb(242, 243, 245)",
+    "h1": [
+      "Oliver Newth"
+    ],
+    "h2": [],
+    "nav": [
+      "Oliver Newth",
+      "Art",
+      "Work",
+      "Projects",
+      "Thinking",
+      "Library",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Suisse Intl\", system-ui, -apple-system, sans-serif"
+    ],
+    "features": [
+      "work"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 3386,
+    "error": ""
+  },
+  {
+    "name": "Leandro Qazuor Asrilevich",
+    "role": "Full Stack Developer (Frontend-Focused)",
+    "url": "https://qazuor.com",
+    "finalUrl": "https://qazuor.com/en#projects",
+    "title": "Leandro Asrilevich - Full-Stack Developer | Modern Web Solutions | qazuor.com - Full Stack Developer",
+    "description": "Creating fast, beautiful, and accessible web applications with cutting-edge tools and best practices",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(242, 245, 247)",
+    "fg": "rgb(8, 15, 23)",
+    "h1": [
+      "Leandro Asrilevich"
+    ],
+    "h2": [
+      "About Me",
+      "Skills",
+      "Featured Projects",
+      "What I Can Do For You",
+      "Latest Articles",
+      "What People Say",
+      "Frequently Asked Questions",
+      "Get In Touch"
+    ],
+    "nav": [
+      "About",
+      "Skills",
+      "Projects",
+      "Services",
+      "Blog",
+      "Testimonials",
+      "FAQ",
+      "Contact",
+      "View Projects",
+      "Get in Touch"
+    ],
+    "fonts": [
+      "Inter, system-ui, -apple-system, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "testimonials",
+      "clients",
+      "blog",
+      "now",
+      "faq",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 64,
+    "videos": 0,
+    "height": 16524,
+    "status": 200,
+    "ms": 3264,
+    "error": ""
+  },
+  {
+    "name": "Baqir Naqvi",
+    "role": "Senior Full Stack Engineer | SaaS, Payments & AI",
+    "url": "https://www.baqirnaqvi.dev",
+    "finalUrl": "https://www.baqirnaqvi.dev/",
+    "title": "Baqir Naqvi | Stripe Connect, Next.js SaaS & AI Agents",
+    "description": "Baqir Naqvi builds AI sales agents, Stripe Connect marketplaces, and Next.js SaaS. Top Rated on Fiverr. Book a discovery call.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "united states"
+    ],
+    "light": true,
+    "bg": "rgb(250, 247, 241)",
+    "fg": "rgb(34, 30, 26)",
+    "h1": [
+      "AI sales agents, marketplace payouts, and Next.js SaaS for founders who need it live."
+    ],
+    "h2": [
+      "Two questions. A real starting price.",
+      "In their words",
+      "Recent work",
+      "See how an assistant handles a lead",
+      "Selected work",
+      "What I do",
+      "Field notes",
+      "How I work"
+    ],
+    "nav": [
+      "Baqir Naqvi",
+      "PROJECTS",
+      "SERVICES",
+      "REVIEWS",
+      "WRITING",
+      "Book a discovery call",
+      "PROJECTS",
+      "SERVICES",
+      "REVIEWS",
+      "WRITING",
+      "GITHUB",
+      "LINKEDIN",
+      "X (TWITTER)",
+      "FIVERR"
+    ],
+    "fonts": [
+      "\"Work Sans\", \"Work Sans Fallback\", \"Work Sans\", sans-serif",
+      "Spectral, \"Spectral Fallback\", Spectral, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "blog",
+      "now",
+      "uses",
+      "faq",
+      "booking"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 11957,
+    "status": 200,
+    "ms": 3340,
+    "error": ""
+  },
+  {
+    "name": "Muhammad Adnan",
+    "role": "Full Stack Developer | MERN, Nextjs, Nestjs",
+    "url": "https://portfolio-orpin-nu-27.vercel.app",
+    "finalUrl": "https://portfolio-orpin-nu-27.vercel.app/",
+    "title": "Muhammad Adnan | AI Speed-to-Lead & AI Visibility for Real Estate and Mortgage Teams",
+    "description": "AI Speed-to-Lead & AI Visibility for real estate and mortgage teams in the US, Canada and Australia: answer every lead in 60 seconds and get recommended by ChatGPT. Full-stack engineer (Next.js, Node, AI) and founder of Future Frame.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "chicago",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(244, 239, 227)",
+    "fg": "rgb(23, 20, 15)",
+    "h1": [
+      "Muhammad\nAdnan"
+    ],
+    "h2": [
+      "What I build for you",
+      "Case Studies",
+      "Process",
+      "About",
+      "Experience",
+      "Tech Stack",
+      "Currently",
+      "Slow lead response, invisible to AI search, or a product to build?"
+    ],
+    "nav": [
+      "BOOK A CALL"
+    ],
+    "fonts": [
+      "__Newsreader_276dcf, ui-serif, Georgia, serif",
+      "__Bricolage_Grotesque_1243c3, __Bricolage_Grotesque_Fallback_1243c3, ui-sans-serif, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "clients",
+      "now",
+      "faq",
+      "booking",
+      "darkToggle"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 13408,
+    "status": 200,
+    "ms": 2068,
+    "error": ""
+  },
+  {
+    "name": "Shahmeer Rizwan",
+    "role": "Software Engineer",
+    "url": "https://shahmeerrizwan.com",
+    "finalUrl": "https://shahmeerrizwan.com/",
+    "title": "Full-Stack Web & Mobile App Developer for Startups",
+    "description": "I build fast Next.js websites, React Native apps, and custom software for startups that need clean execution, strong UX, and measurable growth.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "florida",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(245, 245, 245)",
+    "h1": [
+      "Turning bold ideas into digital reality"
+    ],
+    "h2": [
+      "Location",
+      "Follow me",
+      "Trusted by founders and growing businesses worldwide",
+      "Featured work",
+      "Trusted by ambitious businesses worldwide",
+      "Services\n-\nEnd-to-end digital solutions designed to move your business forward.",
+      "Pricing\n-\nTransparent pricing for every project",
+      "Core Values\n-\nPrinciples that define every project"
+    ],
+    "nav": [
+      "Shahmeer Rizwan",
+      "Contact me",
+      "Shahmeer Rizwan",
+      "Contact me",
+      "My Work",
+      "About Me",
+      "Services",
+      "My Process",
+      "Blogs",
+      "Pricing",
+      "FAQ",
+      "Contact",
+      "Web Development",
+      "Mobile Apps"
+    ],
+    "fonts": [
+      "\"Mona Sans\", ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "clients",
+      "blog",
+      "faq",
+      "booking"
+    ],
+    "imgs": 14,
+    "videos": 0,
+    "height": 9130,
+    "status": 200,
+    "ms": 7865,
+    "error": ""
+  },
+  {
+    "name": "Aditya Seth",
+    "role": "Software Developer & DevOps Architect",
+    "url": "https://adityaseth.in",
+    "finalUrl": "https://adityaseth.in/",
+    "title": "Aditya Seth - Software Engineer, Cloud Architect & AI Researcher",
+    "description": "Aditya Seth - Software Engineer II (L3), Data & AI at Red Hat, IBM, cloud architect, and former Research Engineer at IIT Roorkee. Google ACE, Azure & Oracle certified. Explore projects in distributed systems, ML/AI, and cloud infrastructure.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "california",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(244, 242, 238)",
+    "fg": "rgb(20, 20, 20)",
+    "h1": [
+      "Software Engineer II (L3), Data & AI"
+    ],
+    "h2": [
+      "A software engineer from Kolkata, based in Pune.",
+      "One commit moved everything.",
+      "Systems built to carry real load.",
+      "SELECT * FROM career.",
+      "Skills, and what links them.",
+      "The route, and the receipt.",
+      "Eight cloud certifications.",
+      "The Chancellor's Gold Medal."
+    ],
+    "nav": [
+      "Aditya Seth\n/",
+      "About",
+      "Work",
+      "Skills",
+      "Experience",
+      "Awards",
+      "People",
+      "Hobbies",
+      "Summary",
+      "Contact",
+      "Blog"
+    ],
+    "fonts": [
+      "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "testimonials",
+      "blog",
+      "speaking"
+    ],
+    "imgs": 332,
+    "videos": 0,
+    "height": 17017,
+    "status": 200,
+    "ms": 2246,
+    "error": ""
+  },
+  {
+    "name": "Ahmad Awais",
+    "role": "",
+    "url": "https://ahmadawais.com",
+    "finalUrl": "https://ahmadawais.com/",
+    "title": "Ahmad Awais - Founder & CEO of Command Code | Google Developers Advisory Board (gDAB) founding member",
+    "description": "Ahmad Awais, Founder & CEO of Command Code, the most used coding agent for open models. NASA Ingenuity code contributor, 6× GitHub Star, gDAB founding member.",
+    "lang": "en-US",
+    "us": 2,
+    "usEvidence": [
+      "san francisco",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Ahmad Awais"
+    ],
+    "h2": [
+      "Ahmad Awais",
+      "OPEN SOURCE",
+      "WORKED WITH",
+      "KEYNOTES & TALKS",
+      "The Full Stack of Terminals Explained: Terminal, Shell, TTY, Console, POSIX, ANSI Escapes, PTYs, Raw/Canonical Modes",
+      "things i’m proud of, I believe, and some more!",
+      "Coding agents are getting scary good at things that are not even related to code",
+      "Improve Developer Experience: The /home shortcut"
+    ],
+    "nav": [
+      "Ahmad Awais",
+      "ABOUT",
+      "TALKS",
+      "NEWSLETTER",
+      "USES",
+      "COURSES",
+      "CONTACT",
+      "Courses & books\n217K+ developers taught",
+      "Keynotes & talks\n160+ talks",
+      "Newsletter\nThe Developer Takeaway",
+      "Uses\nMy software & hardware",
+      "Press & bio\nMedia kit, awards",
+      "Contact\nBest way to reach me",
+      "2"
+    ],
+    "fonts": [
+      "Oxygen, Arial, sans-serif",
+      "\"Varela Round\", Arial, sans-serif",
+      "Montserrat, Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "uses",
+      "speaking",
+      "newsletter",
+      "darkToggle"
+    ],
+    "imgs": 54,
+    "videos": 0,
+    "height": 24006,
+    "status": 200,
+    "ms": 2325,
+    "error": ""
+  },
+  {
+    "name": "Gabriel Tekombo",
+    "role": "",
+    "url": "https://gabrielthecode.com",
+    "finalUrl": "https://gabrielthecode.com/",
+    "title": "Gabriel Tekombo · Senior Android Engineer",
+    "description": "Kotlin-first mobile engineer building products since 2018: native Android, iOS via Kotlin Multiplatform. Jetpack Compose, Clean Architecture. BlaBlaCar, WHO, Pictet, Welltech.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "new york",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(20, 22, 28)",
+    "h1": [
+      "I turn ideas\nand average apps\ninto outstanding\nmobile products."
+    ],
+    "h2": [
+      "Identity",
+      "Case studies,\nnot screenshots.",
+      "Career, as a\nLogcat stream.",
+      "Building for\nthe long run.",
+      "Story",
+      "Let's make your app\noutstanding\n."
+    ],
+    "nav": [
+      "gabriel.thecode",
+      "Work",
+      "Experience",
+      "Stack",
+      "Contact",
+      "available_for_projects ↗",
+      "Work",
+      "Experience",
+      "Stack",
+      "Contact",
+      "GitHub ↗",
+      "LinkedIn ↗",
+      "Medium ↗",
+      "X ↗"
+    ],
+    "fonts": [
+      "Figtree, system-ui, -apple-system, sans-serif",
+      "\"Clash Display\", Figtree, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "caseStudy",
+      "now",
+      "uses",
+      "speaking"
+    ],
+    "imgs": 57,
+    "videos": 0,
+    "height": 13046,
+    "status": 200,
+    "ms": 2608,
+    "error": ""
+  },
+  {
+    "name": "Rahul Mehta",
+    "role": "",
+    "url": "https://rahulmehta.dev",
+    "finalUrl": "https://rahulmehta.dev/#/",
+    "title": "Rahul Mehta",
+    "description": "",
+    "lang": "",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "florida"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(33, 37, 41)",
+    "h1": [],
+    "h2": [
+      "About me",
+      "Education",
+      "Experience",
+      "Skills",
+      "Projects",
+      "Let's get in touch!"
+    ],
+    "nav": [],
+    "fonts": [
+      "Tajawal, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "blog",
+      "uses",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 7987,
+    "status": 200,
+    "ms": 3353,
+    "error": ""
+  },
+  {
+    "name": "Seif Osman",
+    "role": "IT Store Technology Engineer | Full Stack & Security",
+    "url": "https://seifosman.com",
+    "finalUrl": "https://seifosman.com/",
+    "title": "Seif Osman — Full-Stack & Applied AI Engineer",
+    "description": "Seif Osman — Full-Stack & Applied AI Engineer. Specified, directed and launched a production AI phone receptionist and booking platform (live Oct 2026); five years in retail store technology on an 890-store fleet; B.S. Computer Science, CUNY 2026.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "nyc",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(5, 7, 14)",
+    "fg": "rgb(242, 240, 248)",
+    "h1": [
+      "Seif\n \nOsman\n— Full-Stack & Applied AI Engineer"
+    ],
+    "h2": [
+      "Five years on the first-call line for 890 stores. Then I started shipping software of my own.",
+      "Things I've shipped.",
+      "890 stores, one network",
+      "Ring me up",
+      "AI-assisted, evidence-gated",
+      "Career, version-controlled",
+      "Flagship — AI Receptionist",
+      "Tools of the trade"
+    ],
+    "nav": [
+      "SO",
+      "seifosman53@gmail.com",
+      "About",
+      "Work",
+      "Demo",
+      "Notes",
+      "Contact",
+      "GitHub ↗",
+      "View work\n→",
+      "Resume\n↗",
+      "Contact",
+      "SURFACE",
+      "ABOUT",
+      "WORK"
+    ],
+    "fonts": [
+      "\"Space Grotesk\", system-ui, sans-serif",
+      "\"Bricolage Grotesque\", Sora, system-ui, sans-serif",
+      "Sora, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "caseStudy",
+      "blog",
+      "now",
+      "speaking",
+      "resume"
+    ],
+    "imgs": 40,
+    "videos": 5,
+    "height": 22621,
+    "status": 200,
+    "ms": 4502,
+    "error": ""
+  },
+  {
+    "name": "Seth Hall",
+    "role": "",
+    "url": "https://sethhallcreative.com",
+    "finalUrl": "https://sethhallcreative.com/",
+    "title": "Seth Hall Creative",
+    "description": "The online portfolio of Seth Hall, a web developer and creative producer.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "united states"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(15, 23, 42)",
+    "h1": [
+      "Hello, my name is Seth"
+    ],
+    "h2": [
+      "Technical",
+      "Relational",
+      "Collaborative",
+      "Organizational",
+      "Interested in working together?",
+      "Interested in working together?"
+    ],
+    "nav": [
+      "Seth",
+      "Home",
+      "Web",
+      "Creative",
+      "About",
+      "GitHub",
+      "LinkedIn",
+      "Download CV",
+      "Developer",
+      "Creative",
+      "Digital Nomad"
+    ],
+    "fonts": [
+      "\"Public Sans\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "Rubik, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "now",
+      "speaking",
+      "newsletter",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 11,
+    "videos": 0,
+    "height": 7373,
+    "status": 200,
+    "ms": 3140,
+    "error": ""
+  },
+  {
+    "name": "Usman Ghias",
+    "role": "Senior Odoo Technical Developer | Full Stack & Flutter",
+    "url": "https://usman.codcrafters.org",
+    "finalUrl": "https://www.usmanghias.co.uk/",
+    "title": "Usman Ghias | Odoo Expert | 6+ Years Full Stack & Mobile",
+    "description": "Usman Ghias is a Senior Odoo & ERP Solutions Architect and Functional Consultant with 6+ years of experience, 95+ Odoo builds, 185+ shipped projects across 25+ countries, and 17+ published apps on the official Odoo Apps Store.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(249, 248, 252)",
+    "fg": "rgb(21, 20, 36)",
+    "h1": [
+      "Usman Ghias"
+    ],
+    "h2": [
+      "I build software\nbusinesses actually\nrun on.",
+      "What I build\nand deliver.",
+      "Featured Applications",
+      "46 Commercial Odoo ERP Addons",
+      "Tools I work with.",
+      "Where I've done the work",
+      "Systems Foundation & Applied Research",
+      "Systems built for real operations"
+    ],
+    "nav": [
+      "Usman\nGhias",
+      "About",
+      "Services",
+      "Products",
+      "Work",
+      "Experience",
+      "Research",
+      "Process",
+      "Reviews",
+      "Contact",
+      "CODCrafters",
+      "Clivora"
+    ],
+    "fonts": [
+      "Manrope, Inter, system-ui, sans-serif, Manrope, Inter, system-ui, sans-serif",
+      "\"Source Serif 4\", Georgia, serif, \"Source Serif 4\", Georgia, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "clients",
+      "blog",
+      "uses",
+      "booking"
+    ],
+    "imgs": 7,
+    "videos": 0,
+    "height": 20660,
+    "status": 200,
+    "ms": 2908,
+    "error": ""
+  },
+  {
+    "name": "Jason Flatford",
+    "role": "Product & Engineering Leader",
+    "url": "https://jasonflatford.com",
+    "finalUrl": "https://www.jasonflatford.com/",
+    "title": "Jason Flatford - Fractional CTO",
+    "description": "Fractional CTO for companies with nobody owning their technology. Start with a $350 evaluation and plan; every price is on the page.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "north carolina",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(250, 251, 253)",
+    "fg": "rgb(26, 33, 51)",
+    "h1": [
+      "When nobody can make the call"
+    ],
+    "h2": [
+      "What you are probably worried about",
+      "How it works, and what it costs",
+      "Where I have done this",
+      "What you have when I leave",
+      "Who is taking the seat",
+      "Tell me what is stuck"
+    ],
+    "nav": [
+      "Jason Flatford\nFRACTIONAL CTO",
+      "Work",
+      "Evaluation",
+      "About",
+      "Contact",
+      "Book 30 minutes\n(opens Google Calendar in a new tab)",
+      "Work",
+      "Evaluation",
+      "About",
+      "Contact",
+      "Start the evaluation",
+      "Book 30 minutes\n(opens Google Calendar in a new tab)",
+      "Running a company\nwith nobody owning the technology",
+      "Investing in one\nand need to know what you are looking at"
+    ],
+    "fonts": [
+      "\"Public Sans\", \"Public Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "clients",
+      "blog",
+      "now",
+      "uses",
+      "booking"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 8418,
+    "status": 200,
+    "ms": 2688,
+    "error": ""
+  },
+  {
+    "name": "Michaell Lynn",
+    "role": "",
+    "url": "https://www.mlynn.org",
+    "finalUrl": "https://mlynn.org/",
+    "title": "Michael Lynn — Engineer at SpaceXAI, Developer Advocate & Advisor",
+    "description": "Engineer at SpaceXAI (x.ai). I build with AI and modern data platforms — talks, open-source projects, writing, and hands-on workshops from 15+ years in tech.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "new york",
+      "dallas"
+    ],
+    "light": true,
+    "bg": "rgb(239, 238, 232)",
+    "fg": "rgb(19, 21, 18)",
+    "h1": [
+      "Michael\nLynn\nI help people build with data & AI."
+    ],
+    "h2": [
+      "StillPoint",
+      "Turning hard problems into things people can build with.",
+      "28 projects and 16 essays since 2015.",
+      "Recent talks",
+      "Have something to build or discuss?"
+    ],
+    "nav": [
+      "Michael Lynn",
+      "Projects",
+      "Writing",
+      "Speaking",
+      "Podcasts",
+      "Consulting",
+      "About",
+      "Book a call",
+      "All projects",
+      "Diagram generator",
+      "MongoDB introspector",
+      "Open source",
+      "All posts",
+      "RSS feed"
+    ],
+    "fonts": [
+      "\"Familjen Grotesk\", \"Familjen Grotesk Fallback\", \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "blog",
+      "now",
+      "speaking",
+      "booking"
+    ],
+    "imgs": 106,
+    "videos": 1,
+    "height": 6120,
+    "status": 200,
+    "ms": 2428,
+    "error": ""
+  },
+  {
+    "name": "Nick Gray",
+    "role": "",
+    "url": "https://nickgray.net",
+    "finalUrl": "https://nickgray.net/",
+    "title": "Nick Gray: The personal home page of Nick Gray",
+    "description": "I'm Nick Gray, founder of Museum Hack and author of The 2-Hour Cocktail Party. Join my newsletter for tips, hacks, and hosting advice.",
+    "lang": "en-US",
+    "us": 2,
+    "usEvidence": [
+      "nyc",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Nick Gray"
+    ],
+    "h2": [
+      "​",
+      "GET MY BEST BOOKS, GADGETS, TRAVEL STORIES & LIFE HACKS!"
+    ],
+    "nav": [
+      "ABOUT",
+      "NEWSLETTER",
+      "CONTACT",
+      "BLOG",
+      "BOOK"
+    ],
+    "fonts": [
+      "Georgia",
+      "\"League Spartan\"",
+      "Roboto"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "uses",
+      "newsletter",
+      "booking"
+    ],
+    "imgs": 3,
+    "videos": 0,
+    "height": 1531,
+    "status": 200,
+    "ms": 3098,
+    "error": ""
+  },
+  {
+    "name": "Parth Sharma",
+    "role": "Full Stack & Ui/Ux Designer • Founder @ Rune",
+    "url": "https://parthh.in",
+    "finalUrl": "https://parthh.in/",
+    "title": "Parth Sharma - Developer, Freelancer & Founder; Problem Solver",
+    "description": "Full-Stack Developer, Freelancer, Software Engineer, and Problem Solver. Passionate about building innovative products and web apps that deliver exceptional user experiences.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(237, 237, 237)",
+    "h1": [
+      "PARTH",
+      "Parth Sharma"
+    ],
+    "h2": [
+      "Interfaces\nyou can feel.",
+      "VENTURE",
+      "SHOWCASE",
+      "MY SKILLSET\n\nThe Magic Behind",
+      "A QUICK GLANCE\n\nBuilding the bridge between ideas and experiences",
+      "The Voices Behind",
+      "BEHIND THE CURTAINS\n\nDecoding logic && the lyrics",
+      "Last Played"
+    ],
+    "nav": [
+      "Home\nHome",
+      "About\nAbout",
+      "Work\nWork",
+      "Blogs\nBlogs",
+      "Book a Call"
+    ],
+    "fonts": [
+      "Outfit, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "NyghtSerif, \"NyghtSerif Fallback\", serif",
+      "Outfit, Outfit-Regular, sans-serif",
+      "\"Clash Display\", sans-serif, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "blog",
+      "now",
+      "uses",
+      "booking"
+    ],
+    "imgs": 176,
+    "videos": 0,
+    "height": 9843,
+    "status": 200,
+    "ms": 3126,
+    "error": ""
+  },
+  {
+    "name": "Yechiel Kalmenson",
+    "role": "",
+    "url": "https://yechiel.me",
+    "finalUrl": "https://yechiel.me/",
+    "title": "Index - Yechiel Kalmenson",
+    "description": "Senior Software Engineer, Ruby community leader, and educator bridging traditional scholarship with modern technology. Read about code, ethics, and the art of teaching through technology.",
+    "lang": "",
+    "us": 2,
+    "usEvidence": [
+      "brooklyn",
+      "new jersey"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(40, 40, 40)",
+    "h1": [
+      "About | Talks | Contact | Blog | Resume",
+      "Yechiel Kalmenson"
+    ],
+    "h2": [
+      "Senior Software Engineer at Rise8",
+      "Blogger at Rabbi On Rails",
+      "Editor and curator at Torah && Tech"
+    ],
+    "nav": [
+      "Talks",
+      "Contact",
+      "Blog",
+      "Engineering Resume (PDF)",
+      "Educator / Writer Resume (PDF)"
+    ],
+    "fonts": [
+      "GothamPro, Helvetica, Arial, sans-serif",
+      "GothamPro-Light, Helvetica, Arial, sans-serif",
+      "GothamPro-Medium, Helvetica, Arial, sans-serif"
+    ],
+    "features": [
+      "about",
+      "services",
+      "blog",
+      "now",
+      "speaking",
+      "newsletter",
+      "resume"
+    ],
+    "imgs": 4,
+    "videos": 0,
+    "height": 2214,
+    "status": 200,
+    "ms": 4112,
+    "error": ""
+  },
+  {
+    "name": "Advait Nair",
+    "role": "Full Stack Engineer",
+    "url": "https://advaitnair.org",
+    "finalUrl": "https://advaitnair.org/",
+    "title": "Advait Nair - Personal Portfolio",
+    "description": "My name is Advait. I am an A-level student passionate in computer science, aerospace engineering and software development.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "united states"
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(255, 255, 255)",
+    "h1": [
+      "Advait Nair",
+      "Advait Nair",
+      "My Projects"
+    ],
+    "h2": [
+      "person\nAbout Me",
+      "code\nExperience with tools",
+      "patient_list\nExperience with clients"
+    ],
+    "nav": [],
+    "fonts": [
+      "Inter, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "now"
+    ],
+    "imgs": 26,
+    "videos": 0,
+    "height": 7142,
+    "status": 200,
+    "ms": 2876,
+    "error": ""
+  },
+  {
+    "name": "Ali Haider",
+    "role": "Senior Full Stack Developer | WordPress, WooCommerce, React, Next.js",
+    "url": "https://alihaiderdev.netlify.app",
+    "finalUrl": "https://alihaiderdev.netlify.app/",
+    "title": "Ali Haider — WordPress & Full Stack Developer",
+    "description": "Ali Haider is a Senior Full Stack & WordPress Developer (6+ years) building WordPress, WooCommerce, Shopify and React websites. Founder of Digitrix.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "chicago"
+    ],
+    "light": false,
+    "bg": "rgb(5, 5, 5)",
+    "fg": "rgb(250, 247, 242)",
+    "h1": [
+      "ALI\nHAIDER  ."
+    ],
+    "h2": [
+      "Developer who ships premium,\nnot just code.",
+      "Skills & Expertise",
+      "WordPress, Web & AI Services",
+      "Experience & Education",
+      "Portfolio — 50 Projects",
+      "What Clients Say",
+      "Beyond Client Work",
+      "Latest Articles"
+    ],
+    "nav": [
+      "ALI.HAIDER\nFOUNDER — DIGITRIX",
+      "Home",
+      "About",
+      "Skills",
+      "Services\n▾",
+      "Experience",
+      "Portfolio",
+      "Blog",
+      "Ventures",
+      "Hire Me →",
+      "Home",
+      "About",
+      "Skills",
+      "Services"
+    ],
+    "fonts": [
+      "\"Plus Jakarta Sans\", system-ui, sans-serif",
+      "Sora, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog",
+      "uses"
+    ],
+    "imgs": 133,
+    "videos": 0,
+    "height": 12147,
+    "status": 200,
+    "ms": 2763,
+    "error": ""
+  },
+  {
+    "name": "Himavanth Kumar Perni",
+    "role": "Full Stack Developer",
+    "url": "http://himavanth-kumar-perni-portfolio.vercel.app",
+    "finalUrl": "https://himavanth-kumar-perni-portfolio.vercel.app/",
+    "title": "Himavanth Kumar Perni - Full-Stack Developer",
+    "description": "Portfolio website of Himavanth Kumar Perni, a Full-Stack Developer",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "+1 phone",
+      "US phone format"
+    ],
+    "light": false,
+    "bg": "rgb(17, 24, 39)",
+    "fg": "rgb(243, 244, 246)",
+    "h1": [
+      "Hi, I'm Himavanth Kumar Perni",
+      "Free Unlimited 📁 Converter"
+    ],
+    "h2": [
+      "About Me",
+      "Projects",
+      "Experience",
+      "Certificates",
+      "Listen To My Playlist🎶🎶",
+      "Contact Me"
+    ],
+    "nav": [
+      "HKP",
+      "About",
+      "Projects",
+      "Experience",
+      "Certificates",
+      "Contact"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "testimonials",
+      "darkToggle"
+    ],
+    "imgs": 15,
+    "videos": 0,
+    "height": 7618,
+    "status": 200,
+    "ms": 2251,
+    "error": ""
+  },
+  {
+    "name": "Martin Barker",
+    "role": "",
+    "url": "https://martinbarker.me",
+    "finalUrl": "https://martinbarker.me/",
+    "title": "Martin Barker — Software Engineer, Vinyl Archivist",
+    "description": "Seattle-based full-stack engineer, vinyl archivist and open-source contributor. Builds music digitization tools, Discogs utilities, and web apps for preserving and sharing music.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "seattle",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Martin Barker"
+    ],
+    "h2": [
+      "About Me",
+      "Details",
+      "Education",
+      "Careers"
+    ],
+    "nav": [
+      "Home",
+      "RenderTune",
+      "tagger.site",
+      "Listogs",
+      "RipTag",
+      "Trawl",
+      "Bandcamp Poster",
+      "Discogs Theme Generator",
+      "Resume",
+      "Email",
+      "Github",
+      "LinkedIn",
+      "Refresh color effect by Mike Bespalov",
+      "Privacy Policy"
+    ],
+    "fonts": [
+      "Times",
+      "Poppins, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "uses",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 4,
+    "videos": 0,
+    "height": 5146,
+    "status": 200,
+    "ms": 4276,
+    "error": ""
+  },
+  {
+    "name": "Patrick Hyatt",
+    "role": "",
+    "url": "https://www.patrickhyatt.com",
+    "finalUrl": "https://www.patrickhyatt.com/",
+    "title": "Patrick's Blog",
+    "description": "Patrick Hyatt's site. I am a developer, traveler, PJ lover, and video gamer.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "san diego",
+      "north carolina"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(26, 26, 26)",
+    "h1": [],
+    "h2": [
+      "Seven Years Later",
+      "where have you been",
+      "Oh, hey there",
+      "Left coast to right coast",
+      "Life costs",
+      "Nothing in life is free",
+      "Broadcasting on Twitch with OBS",
+      "Setup"
+    ],
+    "nav": [],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "blog",
+      "now",
+      "uses"
+    ],
+    "imgs": 17,
+    "videos": 0,
+    "height": 27137,
+    "status": 200,
+    "ms": 2408,
+    "error": ""
+  },
+  {
+    "name": "Achyut Katiyar",
+    "role": "Full Stack Developer| UI/UX Desginer",
+    "url": "https://www.achyutkatiyar.com",
+    "finalUrl": "https://www.achyutkatiyar.com/",
+    "title": "Achyut Katiyar | Software Engineer",
+    "description": "Achyut Katiyar — AI engineer in Boston building agents and LLM applications. MS Computer Science at Northeastern, software engineering co-op at Maven Realty, Co-Chair of MIT Bitcoin Expo 2026.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "boston",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "lab(98.7933 0.602275 -1.77876)",
+    "fg": "lab(2.48443 3.66828 -9.57832)",
+    "h1": [
+      "Hi, I'm Achyut Katiyar"
+    ],
+    "h2": [
+      "AI Engineer",
+      "Agents & LLM Systems",
+      "Full Stack Engineer",
+      "Featured Projects",
+      "Technical Skills",
+      "Achievements",
+      "Recommendations"
+    ],
+    "nav": [
+      "Achyut Katiyar",
+      "Home",
+      "About",
+      "Experience",
+      "Projects",
+      "Blog",
+      "Contact"
+    ],
+    "fonts": [
+      "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 12,
+    "videos": 0,
+    "height": 5096,
+    "status": 200,
+    "ms": 2154,
+    "error": ""
+  },
+  {
+    "name": "Ahmed Tokyo",
+    "role": "Senior Software Engineer | Ai",
+    "url": "https://ahmedtokyo.com",
+    "finalUrl": "https://www.ahmedtokyo.com/",
+    "title": "Ahmed Tokyo | CTO @ Plural.com",
+    "description": "Ahmed Tokyo. CTO @ Plural.com. With a strong background in software engineering, technical leadership, and product innovation, I excel at turning complex challenges into scalable, high-impact solutions—always staying ahead by leveraging the latest technologies and best practices.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "california",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "AHMED TOKYO"
+    ],
+    "h2": [],
+    "nav": [
+      "A-TOKYO",
+      "ABOUT",
+      "PROJECTS",
+      "PRODUCTS",
+      "ACADEMIA",
+      "BLOG"
+    ],
+    "fonts": [
+      "Roboto, \"Roboto Fallback\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "booking",
+      "resume"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 1422,
+    "status": 200,
+    "ms": 4698,
+    "error": ""
+  },
+  {
+    "name": "Arjad Gohar",
+    "role": "Full Stack Developer",
+    "url": "https://arjad-portfolio.netlify.app",
+    "finalUrl": "https://arjad-portfolio.netlify.app/",
+    "title": "Arjad Gohar | Full Stack & AI Developer",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "u.s."
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(33, 37, 41)",
+    "h1": [
+      "Arjad Gohar",
+      "Industries",
+      "What I Do"
+    ],
+    "h2": [
+      "Agentic AI & Full Stack Developer"
+    ],
+    "nav": [],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "Outfit, Inter, sans-serif",
+      "Inter, sans-serif",
+      "Helvetica, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "clients",
+      "blog"
+    ],
+    "imgs": 47,
+    "videos": 1,
+    "height": 6415,
+    "status": 200,
+    "ms": 6635,
+    "error": ""
+  },
+  {
+    "name": "Gene Dai",
+    "role": "Product builder | Co-Founder & CPO, Metix AI",
+    "url": "https://genedai.md",
+    "finalUrl": "https://genedai.md/",
+    "title": "Gene Dai — Product Builder | Co-Founder & CPO @ Metix AI",
+    "description": "Gene Dai is Co-Founder & CPO of Metix AI, an AI-native hiring platform. Previously led products at BOSS Zhipin, Liepin, and Zuoyebang.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "new york",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(242, 241, 237)",
+    "fg": "rgb(38, 37, 30)",
+    "h1": [
+      "Gene Dai"
+    ],
+    "h2": [
+      "About",
+      "Journey",
+      "Projects",
+      "Writing",
+      "Connect"
+    ],
+    "nav": [
+      "Gene Dai",
+      "About",
+      "Journey",
+      "Projects",
+      "Writing",
+      "Connect",
+      "中文",
+      "hi@genedai.me"
+    ],
+    "fonts": [
+      "Inter, system-ui, -apple-system, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "resume"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 4161,
+    "status": 200,
+    "ms": 3536,
+    "error": ""
+  },
+  {
+    "name": "Harsh Banka",
+    "role": "Ai/Ml & Software Engineer",
+    "url": "https://harshbanka.tech",
+    "finalUrl": "https://harshbanka.tech/",
+    "title": "Harsh Kumar Banka · AI/ML Engineer & Full Stack Developer",
+    "description": "Harsh Kumar Banka, AI/ML engineer and full stack developer. I build AI agents and the production systems behind them. A portfolio told as a Japanese handscroll, from dawn to night.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "california"
+    ],
+    "light": true,
+    "bg": "rgb(241, 227, 219)",
+    "fg": "rgb(29, 27, 25)",
+    "h1": [
+      "Harsh\nKumar Banka"
+    ],
+    "h2": [
+      "Let's talk."
+    ],
+    "nav": [
+      "HB\nHarsh Kumar Banka",
+      "Resume\n↗",
+      "Contact"
+    ],
+    "fonts": [
+      "\"Inter Tight\", system-ui, sans-serif",
+      "\"Shippori Mincho B1\", \"Shippori Mincho\", Georgia, serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "now",
+      "resume"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 9963,
+    "status": 200,
+    "ms": 4298,
+    "error": ""
+  },
+  {
+    "name": "Malay Patra",
+    "role": "Full Stack Developer",
+    "url": "https://malaypatrav2.vercel.app",
+    "finalUrl": "https://malaypatrav2.vercel.app/",
+    "title": "Malay Patra - Full Stack Web Developer",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "united states"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(26, 30, 35)",
+    "h1": [
+      "FULLSTACK",
+      "DEVELOPER &",
+      "AGENTIC AI"
+    ],
+    "h2": [
+      "About",
+      "Skills",
+      "Work Experience",
+      "Reviews",
+      "Education",
+      "Projects",
+      "Contact"
+    ],
+    "nav": [],
+    "fonts": [
+      "\"Space Grotesk\", serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now",
+      "resume"
+    ],
+    "imgs": 64,
+    "videos": 0,
+    "height": 6981,
+    "status": 200,
+    "ms": 2242,
+    "error": ""
+  },
+  {
+    "name": "Noor Rehman",
+    "role": "Data Scientist | AI Engineer | Freelancer",
+    "url": "https://www.noorrehman.me",
+    "finalUrl": "https://www.noorrehman.me/",
+    "title": "Noor Rehman — Data Scientist | AI/ML Engineer",
+    "description": "Noor Rehman is a Data Scientist and AI Engineer specializing in Machine Learning, Deep Learning, Computer Vision, NLP, LLMs, and Full-Stack AI Development. Explore projects, research, experience, and contact information.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "chicago",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "NOOR\nREHMAN"
+    ],
+    "h2": [
+      "Data Scientist",
+      "Where I've worked",
+      "Things I've built",
+      "Technical expertise",
+      "Where I studied",
+      "High Achiever Awards",
+      "Let's build something intelligent together."
+    ],
+    "nav": [
+      "Experience [3y+]",
+      "Work [12]",
+      "Skills",
+      "Education [3]",
+      "Contact"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "process",
+      "clients",
+      "blog",
+      "resume"
+    ],
+    "imgs": 24,
+    "videos": 0,
+    "height": 8189,
+    "status": 200,
+    "ms": 2375,
+    "error": ""
+  },
+  {
+    "name": "Shawn Kurtnelle Lewis",
+    "role": "Augmented Software Engineer | Systems Architect",
+    "url": "https://shawnklewis.com",
+    "finalUrl": "https://shawnklewis.com/",
+    "title": "Shawn Kurtnelle Lewis — Augmented Software Engineer · KBlazor",
+    "description": "Shawn Kurtnelle Lewis — augmented software engineer and systems architect based in Trinidad & Tobago. Author of KBlazor. I build both sides of the fiber optic: the .NET applications that run the business and the embedded systems that run the machines. Shipping production software since 2003.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "nyc",
+      "florida"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "oklch(0.2 0.018 70)",
+    "h1": [
+      "Software for the real world."
+    ],
+    "h2": [
+      "Hardware came first.",
+      "Every layer. Same engineer.",
+      "One dataset. Three views. Zero config.",
+      "Make the OS think a real pen is drawing.",
+      "Things I've shipped into production.",
+      "What I reach for.",
+      "Six ways to attract my attention.",
+      "The long version."
+    ],
+    "nav": [
+      "SKL\n/\nAugmented Software Engineer",
+      "01\nTop",
+      "02\nStack",
+      "03\nKBlazor",
+      "04\nSyntheticPen",
+      "05\nProjects",
+      "06\nSkills",
+      "07\nAbout",
+      "08\nContact",
+      "LT\nLight"
+    ],
+    "fonts": [
+      "\"Bricolage Grotesque\", \"Inter Tight\", system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "process",
+      "blog",
+      "booking"
+    ],
+    "imgs": 3,
+    "videos": 1,
+    "height": 11969,
+    "status": 200,
+    "ms": 3107,
+    "error": ""
+  },
+  {
+    "name": "Vineet Saraf",
+    "role": "",
+    "url": "https://coastalvinny.dev",
+    "finalUrl": "https://coastalvinny.dev/",
+    "title": "Welcome!",
+    "description": "My personal webpage, showcasing my skills, projects, and experiences.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "u.s."
+    ],
+    "light": false,
+    "bg": "rgb(0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Vineet Saraf",
+      "School",
+      "Work"
+    ],
+    "h2": [
+      "About",
+      "School",
+      "Work",
+      "Projects",
+      "Georgia Institute of Technology",
+      "Clemson University",
+      "Software Engineering Intern",
+      "Arccos Golf - University Senior Design Capstone Program"
+    ],
+    "nav": [],
+    "fonts": [
+      "Times",
+      "Rajdhani, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "process",
+      "now"
+    ],
+    "imgs": 34,
+    "videos": 2,
+    "height": 900,
+    "status": 200,
+    "ms": 2430,
+    "error": ""
+  },
+  {
+    "name": "Aditya Chauhan",
+    "role": "Full Stack Developer",
+    "url": "https://aditya-chauhan.vercel.app",
+    "finalUrl": "https://aditya-chauhan.vercel.app/",
+    "title": "Aditya Chauhan Portfolio",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "u.s."
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgba(255, 255, 255, 0.95)",
+    "h1": [
+      "ADITYA CHAUHAN"
+    ],
+    "h2": [
+      "What I'm doing",
+      "About me",
+      "About Me",
+      "Projects",
+      "Experience",
+      "My Skills",
+      "Resume",
+      "Contact Me"
+    ],
+    "nav": [],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"SF Pro Text\", \"Helvetica Neue\", Arial, sans-serif",
+      "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "resume",
+      "darkToggle"
+    ],
+    "imgs": 9,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 2295,
+    "error": ""
+  },
+  {
+    "name": "Alexandre Trotel",
+    "role": "",
+    "url": "https://www.alexandretrotel.org",
+    "finalUrl": "https://www.alexandretrotel.org/",
+    "title": "Alexandre Trotel | Founder & Engineer",
+    "description": "Alexandre Trotel, founder and engineer. Previously co-founder and CTO of Radion and Mindify.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "houston",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(253, 253, 252)",
+    "fg": "rgb(17, 17, 17)",
+    "h1": [
+      "Alexandre Trotel"
+    ],
+    "h2": [
+      "Work",
+      "Projects",
+      "Hobbies",
+      "Writing"
+    ],
+    "nav": [
+      "GitHub",
+      "LinkedIn",
+      "X",
+      "Instagram",
+      "Resume"
+    ],
+    "fonts": [
+      "Allo, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "resume"
+    ],
+    "imgs": 0,
+    "videos": 0,
+    "height": 1340,
+    "status": 200,
+    "ms": 2295,
+    "error": ""
+  },
+  {
+    "name": "Devanshu Verma",
+    "role": "Frontend Developer",
+    "url": "https://www.devanshuverma.in",
+    "finalUrl": "https://www.devanshuverma.in/",
+    "title": "Devanshu Verma | React & Next.js Frontend Developer",
+    "description": "Frontend developer in Noida, India with 5+ years building fast, production web apps in React, Next.js and TypeScript. Open to freelance projects and full-time roles.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "california",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(238, 230, 214)",
+    "fg": "rgb(21, 18, 15)",
+    "h1": [
+      "DEVANSHU VERMA, FRONTEND DEVELOPER.\nI BUILD WEB APPS THAT FEEL\nINSTANT."
+    ],
+    "h2": [
+      "MEASURED IN YOUR BROWSER, JUST NOW.",
+      "BUILDING FOR THE WEB, OBSESSING OVER THE CRAFT.",
+      "PROJECTS",
+      "HAVE A WEB APP IN MIND?",
+      "WRITING",
+      "QUESTIONS"
+    ],
+    "nav": [
+      "DEVANSHU VERMA",
+      "ABOUT",
+      "WORK",
+      "CONTACT",
+      "BLOG",
+      "ASK MY AI",
+      "Home",
+      "Projects",
+      "Blog",
+      "CSS tips",
+      "Résumé",
+      "LinkedIn",
+      "GitHub",
+      "Email"
+    ],
+    "fonts": [
+      "Geist, \"Geist Fallback\", system-ui, sans-serif",
+      "\"League Gothic\", \"League Gothic Fallback\", \"League Gothic\", \"Arial Narrow\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now"
+    ],
+    "imgs": 12,
+    "videos": 0,
+    "height": 10166,
+    "status": 200,
+    "ms": 2416,
+    "error": ""
+  },
+  {
+    "name": "Leonardo Glorioso",
+    "role": "Full Stack Developer | React, TS, Astro, Node, UI/UX",
+    "url": "https://crllect.dev",
+    "finalUrl": "https://crllect.dev/",
+    "title": "crllect.dev",
+    "description": "Crllect's Portfolio",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "schema US"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(232, 234, 242)",
+    "h1": [
+      "Leonardo Glorioso"
+    ],
+    "h2": [
+      "About",
+      "Things I've built",
+      "What I work with",
+      "Experience",
+      "Recognition & activities",
+      "Let's build something good."
+    ],
+    "nav": [
+      "HOME",
+      "PROJECTS",
+      "CONTACT",
+      "GITHUB",
+      "#efeba8a",
+      "Home",
+      "Projects",
+      "Contact",
+      "GitHub",
+      "Email",
+      "Discord",
+      "Night Network",
+      "Night Network GitLab",
+      "Night Network GitHub"
+    ],
+    "fonts": [
+      "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "\"Space Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog",
+      "now"
+    ],
+    "imgs": 7,
+    "videos": 0,
+    "height": 5415,
+    "status": 200,
+    "ms": 2985,
+    "error": ""
+  },
+  {
+    "name": "Nickolas Diaz",
+    "role": "",
+    "url": "https://nickolasddiaz.github.io",
+    "finalUrl": "https://nickolasddiaz.github.io/",
+    "title": "Nickolas Diaz Website",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "florida"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [],
+    "h2": [
+      "Biography",
+      "Education",
+      "Projects",
+      "Certifications",
+      "Skills",
+      "Social Media"
+    ],
+    "nav": [],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "services",
+      "uses"
+    ],
+    "imgs": 9,
+    "videos": 0,
+    "height": 3522,
+    "status": 200,
+    "ms": 2302,
+    "error": ""
+  },
+  {
+    "name": "Othmaro Fallas",
+    "role": "Software Architect | Founder of Filaxy Labs, Inc.",
+    "url": "https://othmaro.dev",
+    "finalUrl": "https://othmaro.dev/",
+    "title": "Othmaro Fallas Rojas — Software Architect from Costa Rica",
+    "description": "Software architect with 28 years in IT. Founder of Filaxy Labs, Inc. — building Filaxy Files, Filaxy Finance, Filaxy Shop, Fallaox AutoTrade, Filaxy Memory AI, and TraderLoft from Costa Rica.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "usa",
+      "en_US"
+    ],
+    "light": false,
+    "bg": "rgb(0, 8, 20)",
+    "fg": "rgb(255, 255, 255)",
+    "h1": [
+      "Othmaro Fallas Rojas — Software Architect"
+    ],
+    "h2": [
+      "Two decades of code,\none architect.",
+      "One umbrella,\nsix products in market.",
+      "Thirteen products,\nforged in the open.",
+      "Thirteen products get the credit.\nFifteen interfaces made it possible.",
+      "The tools I think with,\nmapped as a constellation.",
+      "From first compile,\nto building in public.",
+      "Reach across the network,\nstraight to Costa Rica.",
+      "Thanks for reaching\nthe end of the signal."
+    ],
+    "nav": [],
+    "fonts": [
+      "Inter, system-ui, sans-serif",
+      "\"Space Grotesk\", system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "process",
+      "blog",
+      "resume"
+    ],
+    "imgs": 14,
+    "videos": 1,
+    "height": 17597,
+    "status": 200,
+    "ms": 4308,
+    "error": ""
+  },
+  {
+    "name": "Sujan Bhatta",
+    "role": "AI Product Engineer | LLM Systems & React Native",
+    "url": "https://sujanbhatta.tech",
+    "finalUrl": "https://www.sujanbhatta.tech/",
+    "title": "Sujan Bhatta | AI Systems & Full-Stack Engineer",
+    "description": "AI systems and full-stack engineer in Kathmandu. Agent runtimes, backend integrations, edge services, and production mobile products.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "los angeles",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(250, 249, 246)",
+    "fg": "rgb(36, 36, 32)",
+    "h1": [
+      "Sujan\nBhatta."
+    ],
+    "h2": [
+      "Network &\nrecognition.",
+      "Selected work / 06",
+      "Beyond\nthe screen.",
+      "Recent systems.",
+      "Earlier work",
+      "A little\nabout me.",
+      "Let’s make\nit happen.",
+      "Products & platforms."
+    ],
+    "nav": [
+      "sujan.",
+      "Home",
+      "Work",
+      "About",
+      "Contact",
+      "Let’s talk",
+      "Work",
+      "About",
+      "Contact",
+      "GitHub"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    ],
+    "features": [
+      "work",
+      "about",
+      "clients",
+      "speaking"
+    ],
+    "imgs": 80,
+    "videos": 0,
+    "height": 12444,
+    "status": 200,
+    "ms": 2938,
+    "error": ""
+  },
+  {
+    "name": "Andrew Woods",
+    "role": "",
+    "url": "https://andrewwoods.net",
+    "finalUrl": "https://andrewwoods.net/",
+    "title": "NYC PHP / Laravel Web Developer | Andrew Woods",
+    "description": "Software Developer, Consultant, Speaker",
+    "lang": "en-US",
+    "us": 2,
+    "usEvidence": [
+      "nyc",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(26, 26, 26)",
+    "h1": [],
+    "h2": [],
+    "nav": [
+      "ANDREW WOODS",
+      "HOME",
+      "PROJECTS",
+      "ARTICLES",
+      "JOURNAL",
+      "TUTORIALS",
+      "ABOUT"
+    ],
+    "fonts": [
+      "\"Fira Sans\", Inter, Verdana, Tahoma, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog"
+    ],
+    "imgs": 6,
+    "videos": 0,
+    "height": 1354,
+    "status": 200,
+    "ms": 3607,
+    "error": ""
+  },
+  {
+    "name": "Chethin Manage",
+    "role": "",
+    "url": "https://www.cmanage.dev",
+    "finalUrl": "https://cmanage.dev/",
+    "title": "Chethin Manage",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "san francisco",
+      "san francisco, ca"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(17, 19, 24)",
+    "h1": [
+      "Chethin Manage"
+    ],
+    "h2": [
+      "Publications",
+      "Experience",
+      "Co-ops",
+      "Education"
+    ],
+    "nav": [
+      "main",
+      "blog"
+    ],
+    "fonts": [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    ],
+    "features": [
+      "about",
+      "blog",
+      "now"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 1652,
+    "status": 200,
+    "ms": 2852,
+    "error": ""
+  },
+  {
+    "name": "Ethan Villalovoz",
+    "role": "Software Engineer | Robotics & AI Researcher",
+    "url": "https://ethanvillalovoz.com",
+    "finalUrl": "https://ethanvillalovoz.com/",
+    "title": "Ethan Villalovoz",
+    "description": "Ethan Villalovoz is a CS master's student at Georgia Tech interested in robots that understand people and the physical world, make decisions under uncertainty, and adapt through interaction.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "california",
+      "en_US"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(99, 99, 94)",
+    "h1": [
+      "Ethan Villalovoz"
+    ],
+    "h2": [
+      "Experience",
+      "Publications",
+      "Teaching"
+    ],
+    "nav": [
+      "CV",
+      "GitHub",
+      "Scholar",
+      "LinkedIn",
+      "Georgia Tech",
+      "Resume",
+      "PDF",
+      "arXiv",
+      "PDF"
+    ],
+    "fonts": [
+      "Inter, \"Inter Fallback\", Arial, sans-serif"
+    ],
+    "features": [
+      "process",
+      "uses",
+      "resume"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 2505,
+    "status": 200,
+    "ms": 2173,
+    "error": ""
+  },
+  {
+    "name": "Samarth Batra",
+    "role": "Software Developer",
+    "url": "https://batrasamarth.com",
+    "finalUrl": "https://batrasamarth.com/",
+    "title": "Samarth Batra | Windows 7 Resume",
+    "description": "Windows 7 inspired interactive resume for Samarth Batra.",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "new york",
+      "new york, ny"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(24, 35, 44)",
+    "h1": [
+      "Samarth Batra",
+      "Samarth Batra"
+    ],
+    "h2": [
+      "Experience"
+    ],
+    "nav": [
+      "GitHub",
+      "LinkedIn",
+      "Website"
+    ],
+    "fonts": [
+      "\"Segoe UI\", \"Trebuchet MS\", Arial, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services"
+    ],
+    "imgs": 1,
+    "videos": 0,
+    "height": 900,
+    "status": 200,
+    "ms": 3626,
+    "error": ""
+  },
+  {
+    "name": "Sameer Agarwal",
+    "role": "Computer Science Student | Software Intern",
+    "url": "https://www.elite-lord.com",
+    "finalUrl": "https://www.elite-lord.com/",
+    "title": "Sameer",
+    "description": "",
+    "lang": "",
+    "us": 2,
+    "usEvidence": [
+      "austin",
+      "texas"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Sameer.",
+      "Sameer.",
+      "Sameer Agarwal"
+    ],
+    "h2": [
+      "Computer Science Student at UT Austin",
+      "Personal Project, Windows Development with React, Tauri, and C++ DLL",
+      "Personal Project, Windows, Android, and Web Development with NextJS, NestJS, .NET, and Kotlin",
+      "Personal Project, Fullstack Development with NextJS, Prisma, and Supabase.",
+      "Hackathon Project, Web and Mobile development with NextJS, React Native, MongoDB, ElevenLabs and FastAPI",
+      "Hackathon Project. Website Development with Gemini API and Machine Learning",
+      "Hackathon Project. Game Development and UI design with Godot",
+      "Wolfram Project, Game Development"
+    ],
+    "nav": [],
+    "fonts": [
+      "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", system-ui, sans-serif, system-ui, sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "resume"
+    ],
+    "imgs": 10,
+    "videos": 0,
+    "height": 4422,
+    "status": 200,
+    "ms": 2279,
+    "error": ""
+  },
+  {
+    "name": "Stefan Bohacek",
+    "role": "",
+    "url": "https://fourtonfish.com",
+    "finalUrl": "https://stefanbohacek.com/",
+    "title": "About Me | Stefan Bohacek's Personal Website and Blog",
+    "description": "Hello 👋 My name is Stefan [stefn], and this site hosts my side projects and my personal blog. If you find any of my work useful, here’s how you can pay me back. Need to get in touch? See the contact page. And follow me on Mastodon! Stefan Bohacek has been working for years to...",
+    "lang": "en-US",
+    "us": 2,
+    "usEvidence": [
+      "new york",
+      "brooklyn"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 254)",
+    "fg": "rgb(66, 66, 66)",
+    "h1": [
+      "Hello 👋"
+    ],
+    "h2": [],
+    "nav": [
+      "ABOUT ME",
+      "PROJECTS",
+      "BLOG",
+      "CONTACT"
+    ],
+    "fonts": [
+      "\"Atkinson Hyperlegible Next\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "blog"
+    ],
+    "imgs": 13,
+    "videos": 0,
+    "height": 3045,
+    "status": 200,
+    "ms": 3933,
+    "error": ""
+  },
+  {
+    "name": "Trisha Darure",
+    "role": "Full Stack Engineer",
+    "url": "https://trishadar.github.io/Portfolio/#about",
+    "finalUrl": "https://trishadar.github.io/Portfolio/#about",
+    "title": "Trisha Darure | Portfolio",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "austin",
+      "texas"
+    ],
+    "light": true,
+    "bg": "rgb(255, 255, 255)",
+    "fg": "rgb(0, 0, 0)",
+    "h1": [
+      "Trisha Darure"
+    ],
+    "h2": [
+      "About Me",
+      "Experience",
+      "Honors",
+      "Technical Projects",
+      "Playable Games",
+      "Contact"
+    ],
+    "nav": [
+      "Trisha Darure",
+      "About",
+      "Experience",
+      "Projects",
+      "Contact",
+      "GitHub",
+      "See My Work",
+      "LinkedIn"
+    ],
+    "fonts": [
+      "Jost, sans-serif",
+      "\"Cormorant Garamond\", serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "services"
+    ],
+    "imgs": 0,
+    "videos": 2,
+    "height": 4708,
+    "status": 200,
+    "ms": 2513,
+    "error": ""
+  },
+  {
+    "name": "Vishnu Sharma",
+    "role": "",
+    "url": "https://vs-code-cloud.github.io",
+    "finalUrl": "https://vs-code-cloud.github.io/",
+    "title": "Vishnu Sharma | Programmer",
+    "description": "",
+    "lang": "en",
+    "us": 2,
+    "usEvidence": [
+      "austin",
+      "texas"
+    ],
+    "light": false,
+    "bg": "rgba(0, 0, 0, 0)",
+    "fg": "rgb(255, 255, 255)",
+    "h1": [
+      "My name is",
+      "College Stud",
+      "About Me"
+    ],
+    "h2": [],
+    "nav": [
+      "About Me",
+      "Experience",
+      "Skills",
+      "Resume",
+      "Contact Information"
+    ],
+    "fonts": [
+      "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+    ],
+    "features": [
+      "work",
+      "about",
+      "resume"
+    ],
+    "imgs": 16,
+    "videos": 0,
+    "height": 3371,
+    "status": 200,
+    "ms": 2406,
+    "error": ""
+  }
+]

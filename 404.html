@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>404 — محمد إحسان</title>
+  <meta name="theme-color" content="#f4f2ec" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=4.1" />
+</head>
+
+<body>
+  <div class="nav-wrapper">
+    <header class="site-header scrolled">
+      <div class="header-inner">
+        <a href="/" class="brand"><span class="brand-name">Ihsan<span class="dot">.</span></span></a>
+        <div class="nav-actions">
+          <a href="/" class="btn btn-dark btn-sm">
+            <span>الرئيسية</span>
+            <span class="icon" data-icon="arrow-up-right"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="notfound">
+    <div class="container">
+      <span class="kicker"><span class="dot"></span>404</span>
+      <h1 class="notfound-title">ضاعت الصفحة.</h1>
+      <p class="notfound-text">الرابط الذي تحاول الوصول إليه غير موجود — ربما تغيّر أو حُذف. لكن أعمالي كلها من هنا.</p>
+      <div class="notfound-actions">
+        <a href="/" class="btn btn-dark">العودة للرئيسية <span class="icon" data-icon="arrow-up-right"></span></a>
+        <a href="/#work" class="btn btn-ghost">استعرض الأعمال</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/icons.js?v=4.1"></script>
+</body>
+
+</html>

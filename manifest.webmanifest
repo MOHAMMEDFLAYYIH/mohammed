@@ -1,0 +1,12 @@
+{
+  "name": "Mohammed Ihsan — Portfolio",
+  "short_name": "Ihsan",
+  "description": "Flutter developer building mobile products from Baghdad.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#0a7d55",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

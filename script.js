@@ -84,6 +84,241 @@ if (langBtn) {
 const savedLang = localStorage.getItem('lang');
 if (savedLang) setLang(savedLang);
 
+/* ===== THEME ===== */
+function updateThemeIcon(theme) {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const icon = btn.querySelector('.icon');
+  if (icon && window.IhsanIcons) {
+    icon.innerHTML = window.IhsanIcons.oct(theme === 'dark' ? 'sun' : 'moon');
+  }
+  btn.setAttribute('aria-label', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
+  btn.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('theme', theme); } catch (e) { }
+  updateThemeIcon(theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a100d' : '#f4f2ec');
+}
+
+const initialTheme = document.documentElement.dataset.theme || 'light';
+applyTheme(initialTheme);
+
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+}
+
+/* ===== SCROLL PROGRESS ===== */
+const progressBar = document.getElementById('scrollProgress');
+function updateProgress() {
+  if (!progressBar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+  progressBar.style.transform = 'scaleX(' + value + ')';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+/* ===== LOCAL TIME (BAGHDAD) ===== */
+function updateLocalTime() {
+  const el = document.getElementById('localTime');
+  if (!el) return;
+  try {
+    el.textContent = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Baghdad',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(new Date());
+  } catch (e) { }
+}
+updateLocalTime();
+setInterval(updateLocalTime, 30000);
+
+/* ===== TOAST ===== */
+let toastTimer;
+function showToast(message) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+async function copyEmail() {
+  const email = 'mohammedihsanflayyih@gmail.com';
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = email;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) { }
+    ta.remove();
+  }
+  showToast(lang === 'ar' ? 'تم نسخ البريد الإلكتروني' : 'Email copied');
+}
+
+/* ===== COMMAND PALETTE ===== */
+const cmdk = document.getElementById('cmdk');
+const cmdkInput = document.getElementById('cmdkInput');
+const cmdkList = document.getElementById('cmdkList');
+const cmdkOpenBtn = document.getElementById('cmdkOpen');
+const cmdkItems = [...document.querySelectorAll('.cmdk-item')];
+let cmdkIndex = 0;
+
+function cmdkVisible() {
+  return cmdkItems.filter((item) => item.style.display !== 'none');
+}
+
+function setCmdkActive() {
+  const visible = cmdkVisible();
+  cmdkItems.forEach((item) => item.classList.remove('active'));
+  if (!visible.length) return;
+  cmdkIndex = (cmdkIndex + visible.length) % visible.length;
+  visible[cmdkIndex].classList.add('active');
+  visible[cmdkIndex].scrollIntoView({ block: 'nearest' });
+}
+
+function filterCmdk(query) {
+  const q = (query || '').trim().toLowerCase();
+  cmdkItems.forEach((item) => {
+    const label = item.querySelector('[data-ar][data-en]');
+    const hay = (
+      item.textContent + ' ' +
+      (label ? label.dataset.ar + ' ' + label.dataset.en : '')
+    ).toLowerCase();
+    const show = !q || hay.includes(q);
+    item.style.display = show ? '' : 'none';
+  });
+  const visible = cmdkVisible();
+  let empty = document.getElementById('cmdkEmpty');
+  if (!visible.length) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.id = 'cmdkEmpty';
+      empty.className = 'cmdk-empty';
+      empty.textContent = lang === 'ar' ? 'لا توجد نتائج' : 'No results';
+      cmdkList.appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+  cmdkIndex = 0;
+  setCmdkActive();
+}
+
+function openCmdk() {
+  if (!cmdk) return;
+  cmdk.classList.add('open');
+  cmdk.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (cmdkInput) cmdkInput.value = '';
+  filterCmdk('');
+  setTimeout(() => cmdkInput && cmdkInput.focus(), 40);
+}
+
+function closeCmdk() {
+  if (!cmdk) return;
+  cmdk.classList.remove('open');
+  cmdk.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function runCmd(cmd) {
+  const section = document.getElementById(cmd);
+  if (section) {
+    closeCmdk();
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (cmd === 'theme') {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    showToast(document.documentElement.dataset.theme === 'dark'
+      ? (lang === 'ar' ? 'الوضع الداكن' : 'Dark mode')
+      : (lang === 'ar' ? 'الوضع الفاتح' : 'Light mode'));
+  } else if (cmd === 'lang') {
+    setLang(lang === 'ar' ? 'en' : 'ar');
+  } else if (cmd === 'cv') {
+    const a = document.createElement('a');
+    a.href = 'MOHAMMED%20FLAYYIH.CV%20.docx';
+    a.download = 'Mohammed-Ihsan-CV.docx';
+    a.click();
+  } else if (cmd === 'resume') {
+    window.location.href = 'resume.html';
+    return;
+  } else if (cmd === 'email') {
+    copyEmail();
+  } else if (cmd === 'chat') {
+    closeCmdk();
+    document.getElementById('chatToggleBtn')?.click();
+    return;
+  }
+  closeCmdk();
+}
+
+if (cmdk) {
+  cmdkOpenBtn?.addEventListener('click', openCmdk);
+  cmdkInput?.addEventListener('input', () => filterCmdk(cmdkInput.value));
+  cmdk.addEventListener('click', (e) => {
+    if (e.target.hasAttribute('data-cmdk-close')) closeCmdk();
+  });
+  cmdkList?.addEventListener('click', (e) => {
+    const item = e.target.closest('.cmdk-item');
+    if (item) runCmd(item.dataset.cmd);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      cmdk.classList.contains('open') ? closeCmdk() : openCmdk();
+      return;
+    }
+    if (e.key === 'Escape' && cmdk.classList.contains('open')) {
+      closeCmdk();
+      return;
+    }
+    if (e.key === '/' && !typing && !cmdk.classList.contains('open')) {
+      e.preventDefault();
+      openCmdk();
+      return;
+    }
+    if (!cmdk.classList.contains('open')) return;
+    const visible = cmdkVisible();
+    if (!visible.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      cmdkIndex++;
+      setCmdkActive();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      cmdkIndex--;
+      setCmdkActive();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      visible[cmdkIndex]?.click();
+    }
+  });
+}
+
 /* ===== SMOOTH SCROLL ===== */
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', (e) => {
@@ -106,7 +341,10 @@ window.addEventListener('scroll', () => {
     if (window.scrollY >= s.offsetTop - 180) current = s.id;
   });
   navLinks.forEach((l) => {
-    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    const active = l.getAttribute('href') === '#' + current;
+    l.classList.toggle('active', active);
+    if (active) l.setAttribute('aria-current', 'page');
+    else l.removeAttribute('aria-current');
   });
 }, { passive: true });
 

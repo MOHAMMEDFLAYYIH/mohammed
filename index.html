@@ -9,14 +9,74 @@
   <meta name="description"
     content="محمد إحسان، مطور Flutter من بغداد. أصمم وأبني تطبيقات iOS و Android احترافية من الفكرة إلى النشر." />
   <meta name="theme-color" content="#f4f2ec" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="canonical" href="https://mohammed-ihsan-cv.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="محمد إحسان — مطور تطبيقات Flutter" />
+  <meta property="og:description"
+    content="مطور Flutter من بغداد. تطبيقات iOS و Android نظيفة وسريعة من الفكرة إلى النشر." />
+  <meta property="og:url" content="https://mohammed-ihsan-cv.pages.dev/" />
+  <meta property="og:image" content="https://mohammed-ihsan-cv.pages.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="محمد إحسان — مطور تطبيقات Flutter" />
+  <meta name="twitter:description"
+    content="مطور Flutter من بغداد. تطبيقات iOS و Android نظيفة وسريعة من الفكرة إلى النشر." />
+  <meta name="twitter:image" content="https://mohammed-ihsan-cv.pages.dev/og-image.png" />
+  <meta name="author" content="Mohammed Ihsan" />
+  <link rel="preload" as="image" href="profile-avatar.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Mohammed Ihsan Flayyih",
+        "alternateName": "محمد إحسان",
+        "jobTitle": "Flutter Developer",
+        "url": "https://mohammed-ihsan-cv.pages.dev/",
+        "image": "https://mohammed-ihsan-cv.pages.dev/profile-avatar.jpg",
+        "email": "mailto:mohammedihsanflayyih@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Baghdad",
+          "addressCountry": "IQ"
+        },
+        "sameAs": [
+          "https://github.com/MOHAMMEDFLAYYIH",
+          "https://www.linkedin.com/in/mohammed-flayyih-947045259/"
+        ],
+        "knowsAbout": ["Flutter", "Dart", "iOS", "Android", "Supabase", "Firebase", "Clean Architecture", "REST APIs"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Mohammed Ihsan — Portfolio",
+        "url": "https://mohammed-ihsan-cv.pages.dev/",
+        "inLanguage": ["ar", "en"]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4.0" />
+  <link rel="stylesheet" href="style.css?v=4.1" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
@@ -27,6 +87,9 @@
 </head>
 
 <body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ========== PRELOADER ========== -->
   <div id="preloader">
@@ -54,6 +117,12 @@
           <a href="#contact" class="nav-link" data-ar="تواصل" data-en="Contact">تواصل</a>
         </nav>
         <div class="nav-actions">
+          <button id="themeToggle" class="icon-btn theme-btn" aria-label="تبديل المظهر" title="Theme">
+            <span class="icon" data-icon="moon"></span>
+          </button>
+          <button id="cmdkOpen" class="icon-btn cmdk-btn" aria-label="بحث" title="Search (⌘K)">
+            <span class="icon" data-icon="search"></span><kbd>⌘K</kbd>
+          </button>
           <button id="langToggle" class="lang-btn" title="Switch Language">EN</button>
           <a href="#contact" class="btn btn-dark btn-sm nav-cta">
             <span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span>
@@ -80,7 +149,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main">
 
     <!-- ========== HERO ========== -->
     <section class="hero" id="top">
@@ -116,6 +185,10 @@
               <span data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</span>
             </a>
           </div>
+          <a href="resume.html" class="hero-resume h-anim">
+            <span data-ar="أو استعرض السيرة على الويب" data-en="Or view the web resume">أو استعرض السيرة على الويب</span>
+            <span class="icon" data-icon="arrow-right"></span>
+          </a>
 
           <div class="hero-stats h-anim">
             <div class="stat">
@@ -134,6 +207,16 @@
               <strong dir="ltr">12+</strong>
               <span data-ar="تقنية" data-en="Technologies">تقنية</span>
             </div>
+          </div>
+
+          <div class="hero-now h-anim">
+            <span class="now-dot"></span>
+            <span data-ar="أعمل حالياً على منتجات Flutter" data-en="Currently building Flutter products">أعمل حالياً على منتجات Flutter</span>
+            <span class="now-divider"></span>
+            <span data-ar="بغداد" data-en="Baghdad">بغداد</span>
+            <span class="now-divider"></span>
+            <span class="now-time"><span data-ar="الوقت المحلي" data-en="Local time">الوقت المحلي</span>
+              <b id="localTime" dir="ltr">--:--</b></span>
           </div>
         </div>
 
@@ -190,7 +273,7 @@
 
         <div class="work-grid">
 
-          <article class="work-card span-7" data-reveal style="--d:.05s">
+          <article id="project-mostar" class="work-card span-7" data-reveal style="--d:.05s">
             <div class="work-media">
               <img src="ecommerce_mockup.png?v=2" alt="Mostar app" loading="lazy" width="1024" height="1024" />
               <span class="work-index">01</span>
@@ -210,14 +293,14 @@
                 <span class="chip"><span class="icon brand" data-brand="supabase"></span>Supabase</span>
                 <span class="chip"><span class="icon" data-icon="layers"></span>Clean Arch</span>
               </div>
-              <a class="text-link" href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener">
-                <span data-ar="زيارة المشروع" data-en="View project">زيارة المشروع</span>
+              <a class="text-link" href="work/mostar.html">
+                <span data-ar="دراسة الحالة" data-en="Read case study">دراسة الحالة</span>
                 <span class="icon" data-icon="arrow-up-right"></span>
               </a>
             </div>
           </article>
 
-          <article class="work-card span-5" data-reveal style="--d:.1s">
+          <article id="project-newslingo" class="work-card span-5" data-reveal style="--d:.1s">
             <div class="work-media cover cover-news">
               <div class="cover-orb orb-a"></div>
               <div class="cover-orb orb-b"></div>
@@ -246,14 +329,14 @@
                 <span class="chip"><span class="icon brand" data-brand="hive"></span>Hive</span>
                 <span class="chip"><span class="icon" data-icon="layers"></span>BLoC</span>
               </div>
-              <a class="text-link" href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener">
-                <span data-ar="زيارة المشروع" data-en="View project">زيارة المشروع</span>
+              <a class="text-link" href="work/newslingo.html">
+                <span data-ar="دراسة الحالة" data-en="Read case study">دراسة الحالة</span>
                 <span class="icon" data-icon="arrow-up-right"></span>
               </a>
             </div>
           </article>
 
-          <article class="work-card span-5" data-reveal style="--d:.15s">
+          <article id="project-splitease" class="work-card span-5" data-reveal style="--d:.15s">
             <div class="work-media cover cover-split">
               <div class="cover-orb orb-a"></div>
               <div class="cover-orb orb-b"></div>
@@ -285,14 +368,14 @@
                 <span class="chip"><span class="icon brand" data-brand="hive"></span>Hive</span>
                 <span class="chip"><span class="icon" data-icon="layout-grid"></span>Bento UI</span>
               </div>
-              <a class="text-link" href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener">
-                <span data-ar="زيارة المشروع" data-en="View project">زيارة المشروع</span>
+              <a class="text-link" href="work/splitease.html">
+                <span data-ar="دراسة الحالة" data-en="Read case study">دراسة الحالة</span>
                 <span class="icon" data-icon="arrow-up-right"></span>
               </a>
             </div>
           </article>
 
-          <article class="work-card span-7" data-reveal style="--d:.2s">
+          <article id="project-meney" class="work-card span-7" data-reveal style="--d:.2s">
             <div class="work-media cover cover-meney">
               <div class="cover-orb orb-a"></div>
               <div class="cover-orb orb-b"></div>
@@ -324,8 +407,8 @@
                 <span class="chip"><span class="icon brand" data-brand="supabase"></span>Supabase</span>
                 <span class="chip"><span class="icon" data-icon="zap"></span>Realtime</span>
               </div>
-              <a class="text-link" href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener">
-                <span data-ar="زيارة المشروع" data-en="View project">زيارة المشروع</span>
+              <a class="text-link" href="work/meney.html">
+                <span data-ar="دراسة الحالة" data-en="Read case study">دراسة الحالة</span>
                 <span class="icon" data-icon="arrow-up-right"></span>
               </a>
             </div>
@@ -354,11 +437,11 @@
 
         <div class="about-main" data-reveal style="--d:.1s">
           <p class="about-text"
-            data-ar="أصمم وأطور تطبيقات جوال متكاملة تجمع بين الأداء العالي والتصميم الاحترافي، من الفكرة إلى الإطلاق — كل شيء يُبنى بأحدث التقنيات تحت سقف واحد. أعمل مع Flutter وDart، وأختار المعمارية والأدوات حسب المشكلة، لا حسب الموضة."
-            data-en="I design and build complete mobile apps that combine high performance with professional design, from concept to launch — everything built with modern tools under one roof. I work with Flutter and Dart, and choose architecture and tools by the problem, not by fashion.">
+            data-ar="أصمم وأطور تطبيقات جوال متكاملة تجمع بين الأداء العالي والتصميم الاحترافي، من الفكرة إلى الإطلاق — كل شيء يُبنى بأحدث التقنيات تحت سقف واحد. أعمل مع Flutter وDart، وأختار المعمارية والأدوات حسب المشكلة، لا حسب الموضة. وأدرس هندسة الحاسوب في الجامعة التكنولوجية ببغداد (تخرج متوقع 2027)."
+            data-en="I design and build complete mobile apps that combine high performance with professional design, from concept to launch — everything built with modern tools under one roof. I work with Flutter and Dart, and choose architecture and tools by the problem, not by fashion. I'm also a Computer Engineering student at the University of Technology, Baghdad (expected graduation 2027).">
             أصمم وأطور تطبيقات جوال متكاملة تجمع بين الأداء العالي والتصميم الاحترافي، من الفكرة إلى الإطلاق — كل شيء
             يُبنى بأحدث التقنيات تحت سقف واحد. أعمل مع Flutter وDart، وأختار المعمارية والأدوات حسب المشكلة، لا حسب
-            الموضة.
+            الموضة. وأدرس هندسة الحاسوب في الجامعة التكنولوجية ببغداد (تخرج متوقع 2027).
           </p>
 
           <div class="skills">
@@ -380,12 +463,14 @@
               </div>
             </div>
             <div class="skill-group">
-              <h4 data-ar="الخلفية" data-en="Backend">الخلفية</h4>
+              <h4 data-ar="الخلفية والأدوات" data-en="Backend & tools">الخلفية والأدوات</h4>
               <div class="chips">
                 <span class="chip"><span class="icon brand" data-brand="firebase"></span>Firebase</span>
                 <span class="chip"><span class="icon brand" data-brand="supabase"></span>Supabase</span>
                 <span class="chip"><span class="icon brand" data-brand="hive"></span>Hive</span>
                 <span class="chip"><span class="icon" data-icon="cloud"></span>REST APIs</span>
+                <span class="chip"><span class="icon brand" data-brand="git"></span>Git</span>
+                <span class="chip"><span class="icon" data-icon="terminal"></span>Postman</span>
               </div>
             </div>
             <div class="skill-group">
@@ -405,7 +490,7 @@
             </div>
             <div class="fact">
               <span data-ar="اللغات" data-en="Languages">اللغات</span>
-              <strong data-ar="العربية · الإنجليزية" data-en="Arabic · English">العربية · الإنجليزية</strong>
+              <strong data-ar="العربية · الإنجليزية · الألمانية (مبتدئ)" data-en="Arabic · English · German (learning)">العربية · الإنجليزية · الألمانية (مبتدئ)</strong>
             </div>
             <div class="fact">
               <span data-ar="الحالة" data-en="Status">الحالة</span>
@@ -626,6 +711,95 @@
       </div>
     </section>
 
+    <!-- ========== FAQ ========== -->
+    <section id="faq" class="section faq-section">
+      <div class="container faq-grid">
+        <div class="faq-side" data-reveal>
+          <span class="kicker"><span class="dot"></span><span data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</span></span>
+          <h2 class="section-title" data-ar="أسئلة تستحق إجابة." data-en="Good questions, answered.">أسئلة تستحق إجابة.</h2>
+          <p class="section-note"
+            data-ar="أهم الأسئلة التي يسألها العملاء قبل بدء المشروع — بصراحة وبدون مبالغة."
+            data-en="The questions clients ask before starting a project — answered honestly, without fluff.">
+            أهم الأسئلة التي يسألها العملاء قبل بدء المشروع — بصراحة وبدون مبالغة.
+          </p>
+          <a href="#contact" class="text-link">
+            <span data-ar="ما زال عندك سؤال؟" data-en="Still curious?">ما زال عندك سؤال؟</span>
+            <span class="icon" data-icon="arrow-up-right"></span>
+          </a>
+        </div>
+
+        <div class="faq-list" data-reveal style="--d:.1s">
+          <details class="faq-item">
+            <summary>
+              <span data-ar="كم يستغرق المشروع؟" data-en="How long does a project take?">كم يستغرق المشروع؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="يعتمد على النطاق. بعد جلسة قصيرة أفكك العمل إلى مراحل وأعطيك جدولاً واقعياً قبل البدء — عادةً من أسابيع قليلة لنسخة MVP إلى عدة أشهر لمنتج كامل."
+              data-en="It depends on scope. After a short call I break the work into milestones and give you a realistic plan before we start — from a few weeks for a focused MVP to several months for a full product.">
+              يعتمد على النطاق. بعد جلسة قصيرة أفكك العمل إلى مراحل وأعطيك جدولاً واقعياً قبل البدء — عادةً من أسابيع
+              قليلة لنسخة MVP إلى عدة أشهر لمنتج كامل.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-ar="كيف تحسب السعر؟" data-en="How do you price a project?">كيف تحسب السعر؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="سعر ثابت لنطاق واضح أو دفعات حسب المراحل. يعتمد على عدد الشاشات والتكاملات ومتطلبات المتاجر، وتستلم تقديراً مكتوباً قبل البدء."
+              data-en="Fixed scope or milestone-based. It depends on screens, integrations, and store requirements; you get a written estimate before we start.">
+              سعر ثابت لنطاق واضح أو دفعات حسب المراحل. يعتمد على عدد الشاشات والتكاملات ومتطلبات المتاجر، وتستلم
+              تقديراً مكتوباً قبل البدء.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-ar="تقدر تشتغل على كود موجود؟" data-en="Can you work with an existing codebase?">تقدر تشتغل على كود موجود؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="نعم. أبدأ بمراجعة الكود والمعمارية، ثم أقترح خطة تدريجية للتحسين بدون تعطيل المنتج."
+              data-en="Yes. I start with a code and architecture audit, then propose a step-by-step plan without disrupting the live product.">
+              نعم. أبدأ بمراجعة الكود والمعمارية، ثم أقترح خطة تدريجية للتحسين بدون تعطيل المنتج.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-ar="تتكفل بالنشر على المتاجر؟" data-en="Do you handle App Store and Google Play?">تتكفل بالنشر على المتاجر؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="نعم — الحسابات، الشهادات، ملفات التعريف، ASO، وإصلاح ملاحظات المراجعة."
+              data-en="Yes — accounts, certificates, listing, ASO, and fixing review feedback.">
+              نعم — الحسابات، الشهادات، ملفات التعريف، ASO، وإصلاح ملاحظات المراجعة.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-ar="توفر صيانة بعد الإطلاق؟" data-en="Do you offer maintenance after launch?">توفر صيانة بعد الإطلاق؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="نعم، دعم شهري أو حسب الإصدار، مع تحديثات ومتابعة للأعطال."
+              data-en="Yes — monthly support or per release, with updates and bug fixes.">
+              نعم، دعم شهري أو حسب الإصدار، مع تحديثات ومتابعة للأعطال.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-ar="كيف نبدأ؟" data-en="How do we start?">كيف نبدأ؟</span>
+              <span class="faq-icon" data-icon="plus"></span>
+            </summary>
+            <p data-ar="أرسل فكرة مختصرة عبر النموذج أو واتساب. أرد خلال 24 ساعة، وإذا كان مناسباً نحدد جلسة 30 دقيقة."
+              data-en="Send a short brief through the form or WhatsApp. I reply within 24 hours, and if it's a fit we book a 30-minute call.">
+              أرسل فكرة مختصرة عبر النموذج أو واتساب. أرد خلال 24 ساعة، وإذا كان مناسباً نحدد جلسة 30 دقيقة.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== CONTACT ========== -->
     <section id="contact" class="section contact-section">
       <div class="container">
@@ -709,7 +883,10 @@
         <a href="#about" data-ar="عني" data-en="About">عني</a>
         <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
         <a href="#certificates" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+        <a href="#faq" data-ar="أسئلة" data-en="FAQ">أسئلة</a>
+        <a href="resume.html" data-ar="السيرة" data-en="Resume">السيرة</a>
         <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+        <a href="#top" class="footer-top-link"><span data-ar="للأعلى" data-en="Back to top">للأعلى</span><span class="icon" data-icon="arrow-up"></span></a>
       </nav>
       <div class="footer-social">
         <a href="mailto:mohammedihsanflayyih@gmail.com" class="social-btn" aria-label="Email"><span class="icon" data-icon="mail"></span></a>
@@ -773,15 +950,44 @@
     </div>
   </div>
 
+  <!-- ========== COMMAND PALETTE ========== -->
+  <div id="cmdk" class="cmdk" role="dialog" aria-modal="true" aria-label="Command menu" aria-hidden="true">
+    <div class="cmdk-backdrop" data-cmdk-close></div>
+    <div class="cmdk-panel">
+      <div class="cmdk-search">
+        <span class="icon" data-icon="search"></span>
+        <input id="cmdkInput" type="text" placeholder="ابحث أو انتقل…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdkList">
+        <span class="cmdk-label">Navigate</span>
+        <button class="cmdk-item" data-cmd="work"><span class="icon" data-icon="layout-grid"></span><span data-ar="أعمالي" data-en="Work">أعمالي</span><kbd>G W</kbd></button>
+        <button class="cmdk-item" data-cmd="about"><span class="icon" data-icon="briefcase"></span><span data-ar="عني" data-en="About">عني</span></button>
+        <button class="cmdk-item" data-cmd="services"><span class="icon" data-icon="layers"></span><span data-ar="الخدمات" data-en="Services">الخدمات</span></button>
+        <button class="cmdk-item" data-cmd="process"><span class="icon" data-icon="git-branch"></span><span data-ar="المنهجية" data-en="Process">المنهجية</span></button>
+        <button class="cmdk-item" data-cmd="certificates"><span class="icon" data-icon="badge-check"></span><span data-ar="الشهادات" data-en="Certificates">الشهادات</span></button>
+        <button class="cmdk-item" data-cmd="faq"><span class="icon" data-icon="quote"></span><span data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</span></button>
+        <button class="cmdk-item" data-cmd="contact"><span class="icon" data-icon="mail"></span><span data-ar="تواصل" data-en="Contact">تواصل</span></button>
+        <span class="cmdk-label">Actions</span>
+        <button class="cmdk-item" data-cmd="theme"><span class="icon" data-icon="sun"></span><span data-ar="تبديل المظهر" data-en="Toggle theme">تبديل المظهر</span></button>
+        <button class="cmdk-item" data-cmd="lang"><span class="icon" data-icon="globe"></span><span data-ar="تغيير اللغة" data-en="Switch language">تغيير اللغة</span></button>
+        <button class="cmdk-item" data-cmd="cv"><span class="icon" data-icon="download"></span><span data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</span></button>
+        <button class="cmdk-item" data-cmd="resume"><span class="icon" data-icon="file-text"></span><span data-ar="عرض السيرة على الويب" data-en="View web resume">عرض السيرة على الويب</span></button>
+        <button class="cmdk-item" data-cmd="email"><span class="icon" data-icon="copy"></span><span data-ar="نسخ البريد الإلكتروني" data-en="Copy email">نسخ البريد الإلكتروني</span></button>
+        <button class="cmdk-item" data-cmd="chat"><span class="icon" data-icon="sparkles"></span><span data-ar="فتح المساعد" data-en="Open assistant">فتح المساعد</span></button>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== WHATSAPP ========== -->
   <a href="https://wa.me/9647755332607" target="_blank" rel="noopener" class="wa-float-btn"
     aria-label="تواصل عبر واتساب" title="تواصل عبر واتساب">
     <span class="icon brand" data-brand="whatsapp"></span>
   </a>
 
-  <script src="config.js?v=4.0"></script>
-  <script src="icons.js?v=4.0"></script>
-  <script src="script.js?v=4.0"></script>
+  <script src="config.js?v=4.1"></script>
+  <script src="icons.js?v=4.1"></script>
+  <script src="script.js?v=4.1"></script>
 </body>
 
 </html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewsLingo — Mohammed Ihsan</title>
+  <meta name="description" content="NewsLingo teaches English through real news articles for Arabic speakers, with a full RTL interface, offline-first Hive storage, and BLoC/Cubit." />
+  <meta name="theme-color" content="#f4f2ec" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="canonical" href="https://mohammed-ihsan-cv.pages.dev/work/newslingo.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="NewsLingo — Mohammed Ihsan" />
+  <meta property="og:description" content="NewsLingo teaches English through real news articles for Arabic speakers, with a full RTL interface, offline-first Hive storage, and BLoC/Cubit." />
+  <meta property="og:url" content="https://mohammed-ihsan-cv.pages.dev/work/newslingo.html" />
+  <meta property="og:image" content="https://mohammed-ihsan-cv.pages.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NewsLingo — Mohammed Ihsan" />
+  <meta name="twitter:description" content="NewsLingo teaches English through real news articles for Arabic speakers, with a full RTL interface, offline-first Hive storage, and BLoC/Cubit." />
+  <meta name="twitter:image" content="https://mohammed-ihsan-cv.pages.dev/og-image.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=4.1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "NewsLingo",
+    "description": "NewsLingo teaches English through real news articles for Arabic speakers, with a full RTL interface, offline-first Hive storage, and BLoC/Cubit.",
+    "url": "https://mohammed-ihsan-cv.pages.dev/work/newslingo.html",
+    "creator": {
+      "@type": "Person",
+      "name": "Mohammed Ihsan",
+      "url": "https://mohammed-ihsan-cv.pages.dev/"
+    },
+    "dateCreated": "2024",
+    "keywords": "Flutter · Hive"
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="case-nav">
+    <div class="container case-nav-inner">
+      <a href="../index.html" class="brand"><span class="brand-name">Ihsan<span class="dot">.</span></span></a>
+      <nav class="case-nav-links" aria-label="Case study">
+        <a href="../index.html#work" data-ar="أعمالي" data-en="Work">أعمالي</a>
+        <a href="../index.html#about" data-ar="عني" data-en="About">عني</a>
+        <a href="../index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      </nav>
+      <div class="case-nav-actions">
+        <button id="themeToggle" class="icon-btn theme-btn" aria-label="تبديل المظهر" title="Theme">
+          <span class="icon" data-icon="moon"></span>
+        </button>
+        <button id="langToggle" class="lang-btn" title="Switch Language">EN</button>
+        <a href="../index.html#contact" class="btn btn-dark btn-sm">
+          <span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span>
+          <span class="icon" data-icon="arrow-up-right"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <span class="kicker"><span class="dot"></span><span data-ar="تعليم · 2024" data-en="Education · 2024">تعليم · 2024</span></span>
+        <h1 class="case-title">NewsLingo <span class="case-title-ar"></span></h1>
+        <p class="case-tagline" data-ar="تعلّم الإنجليزية من الأخبار التي تقرأها أصلاً." data-en="Learn English from the news you already read.">تعلّم الإنجليزية من الأخبار التي تقرأها أصلاً.</p>
+        <div class="case-meta">
+          <div><span data-ar="السنة" data-en="Year">السنة</span><strong>2024</strong></div>
+          <div><span data-ar="الدور" data-en="Role">الدور</span><strong>Design + Flutter</strong></div>
+          <div><span data-ar="المنصة" data-en="Platform">المنصة</span><strong>iOS · Android</strong></div>
+          <div><span data-ar="التقنيات" data-en="Stack">التقنيات</span><strong>Flutter · Hive</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="case-cover" data-reveal>
+        <div class="work-media cover cover-news">
+          <div class="cover-orb orb-a"></div><div class="cover-orb orb-b"></div>
+          <div class="cover-ui news-ui"><span class="cover-label">Today's read</span><span class="news-line w-90"></span><span class="news-line w-70"></span><span class="news-line w-50"></span><span class="news-cta">Translate · ترجمة</span></div>
+          <span class="cover-word">NewsLingo</span>
+        </div>
+      </div>
+    </div>
+
+    <article class="case-body container">
+      <h2 data-ar="نظرة عامة" data-en="Overview">نظرة عامة</h2>
+      <p data-ar="NewsLingo يحوّل المقالات الإخبارية الحقيقية إلى دروس قصيرة لمتحدثي العربية. الواجهة عربية بالكامل، والمحتوى يعمل دون اتصال بعد التحميل." data-en="NewsLingo turns real news articles into short lessons for Arabic speakers. The interface is fully Arabic, and content keeps working offline after it is loaded.">NewsLingo يحوّل المقالات الإخبارية الحقيقية إلى دروس قصيرة لمتحدثي العربية. الواجهة عربية بالكامل، والمحتوى يعمل دون اتصال بعد التحميل.</p>
+
+      <h2 data-ar="المشكلة" data-en="The problem">المشكلة</h2>
+      <p data-ar="المتعلم العربي يحتاج سياقاً حقيقياً، لا جُملاً معزولة. كثير من التطبيقات عامة، مزدحمة، وتحتاج اتصالاً دائماً." data-en="Arabic learners need real context, not isolated sentences. Many apps are generic, cluttered, and require a permanent connection.">المتعلم العربي يحتاج سياقاً حقيقياً، لا جُملاً معزولة. كثير من التطبيقات عامة، مزدحمة، وتحتاج اتصالاً دائماً.</p>
+
+      <h2 data-ar="ما بنيته" data-en="What I built">ما بنيته</h2>
+      <div class="case-features">
+        <div class="case-feature">
+          <h3 data-ar="دروس من أخبار حقيقية" data-en="Real news lessons">دروس من أخبار حقيقية</h3>
+          <p data-ar="مفردات وسياق من مقالات حقيقية." data-en="Vocabulary and context from real articles.">مفردات وسياق من مقالات حقيقية.</p>
+        </div>
+        <div class="case-feature">
+          <h3 data-ar="واجهة عربية RTL" data-en="Full RTL Arabic UI">واجهة عربية RTL</h3>
+          <p data-ar="تصميم أصلي من اليمين لليسار، لا ترجمة لاحقة." data-en="An original right-to-left experience, not an afterthought.">تصميم أصلي من اليمين لليسار، لا ترجمة لاحقة.</p>
+        </div>
+        <div class="case-feature">
+          <h3 data-ar="يعمل دون اتصال" data-en="Offline-first">يعمل دون اتصال</h3>
+          <p data-ar="تخزين محلي عبر Hive بعد تحميل المقال." data-en="Local Hive storage after an article is loaded.">تخزين محلي عبر Hive بعد تحميل المقال.</p>
+        </div>
+        <div class="case-feature">
+          <h3 data-ar="حالة مستقرة" data-en="Stable state">حالة مستقرة</h3>
+          <p data-ar="إدارة حالة عبر BLoC/Cubit." data-en="State management with BLoC/Cubit.">إدارة حالة عبر BLoC/Cubit.</p>
+        </div>
+      </div>
+
+      <h2 data-ar="المعمارية والتقنيات" data-en="Architecture & stack">المعمارية والتقنيات</h2>
+      <p data-ar="Flutter وHive لتخزين البيانات محلياً، وBLoC/Cubit لإدارة الحالة، مع تدفق Offline-First يجعل التطبيق صالحاً للاستخدام في أي شبكة." data-en="Flutter and Hive for local storage, BLoC/Cubit for state, and an offline-first flow that keeps the app usable on any connection.">Flutter وHive لتخزين البيانات محلياً، وBLoC/Cubit لإدارة الحالة، مع تدفق Offline-First يجعل التطبيق صالحاً للاستخدام في أي شبكة.</p>
+
+      <h2 data-ar="النتيجة" data-en="Outcome">النتيجة</h2>
+      <p data-ar="تجربة تعلم تعمل دون اتصال وتحافظ على سياق عربي كامل — من أول كلمة لآخر تمرين." data-en="A learning experience that works offline and keeps a complete Arabic context — from the first word to the last exercise.">تجربة تعلم تعمل دون اتصال وتحافظ على سياق عربي كامل — من أول كلمة لآخر تمرين.</p>
+      <div class="case-quote" data-ar="أفضل درس هو الذي تشعر أنه جزء من حياتك اليومية، لا واجب إضافي." data-en="The best lesson feels like part of your day, not another chore.">“أفضل درس هو الذي تشعر أنه جزء من حياتك اليومية، لا واجب إضافي.”</div>
+
+      <div class="case-next">
+        <span data-ar="المشروع التالي" data-en="Next project">المشروع التالي</span>
+        <a href="splitease.html">SplitEase <span class="icon" data-icon="arrow-up-right"></span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="case-footer">
+    <div class="container case-footer-inner">
+      <span>© 2026 Mohammed Ihsan</span>
+      <a href="../index.html#work">← <span data-ar="كل الأعمال" data-en="All work">كل الأعمال</span></a>
+    </div>
+  </footer>
+
+  <script src="../config.js?v=4.1"></script>
+  <script src="../icons.js?v=4.1"></script>
+  <script src="../script.js?v=4.1"></script>
+</body>
+
+</html>
