@@ -1,158 +1,278 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 type NodeId = 'mobile' | 'api' | 'db' | 'web';
 
-interface NodeSpec {
+interface NodeMeta {
   id: NodeId;
-  label: string;
-  sub: { ar: string; en: string };
+  title: string;
+  telemetry: { ar: string; en: string };
   pos: [number, number, number];
-  labelOffsetY: number;
-  accentHex: number;
+  rot: [number, number, number];
   floatPhase: number;
 }
 
-interface EdgeSpec {
+interface BusRouteSpec {
   id: string;
   from: NodeId;
   to: NodeId;
-  arcOffset: [number, number, number];
+  lanes: number;
+  laneSpread: [number, number, number];
+  waypoints: Array<[number, number, number]>;
   primary: boolean;
-  packetCount: number;
   speed: number;
 }
 
 interface RuntimeNode {
-  spec: NodeSpec;
+  meta: NodeMeta;
   group: THREE.Group;
   hitMesh: THREE.Mesh;
-  glassMat: THREE.MeshPhysicalMaterial;
-  edgeMat: THREE.LineBasicMaterial;
-  coreMat: THREE.MeshStandardMaterial;
-  haloMesh: THREE.Mesh;
-  haloMat: THREE.MeshBasicMaterial;
-  innerSpin: THREE.Object3D;
-  labelEl: HTMLButtonElement;
+  chassisMats: THREE.MeshStandardMaterial[];
+  rimMats: THREE.MeshBasicMaterial[];
+  auraMat: THREE.MeshBasicMaterial;
+  screenMat: THREE.MeshPhysicalMaterial | null;
+  floatGlass: THREE.Object3D | null;
   basePos: THREE.Vector3;
-  curHighlight: number;
+  baseRot: THREE.Euler;
+  curFocus: number;
+  curLiftZ: number;
 }
 
-interface RuntimePacket {
-  mesh: THREE.Mesh;
-  mat: THREE.MeshBasicMaterial;
-  glowMesh: THREE.Mesh;
-  glowMat: THREE.MeshBasicMaterial;
-  t: number;
-  dir: 1 | -1;
-  speedMul: number;
+interface RuntimeFiber {
+  from: NodeId;
+  to: NodeId;
+  primary: boolean;
+  coreMat: THREE.ShaderMaterial;
+  bloomMat: THREE.ShaderMaterial;
+  curEnergy: number;
+  burst: number;
 }
 
-interface RuntimeEdge {
-  spec: EdgeSpec;
-  curve: THREE.CatmullRomCurve3;
-  tubeMat: THREE.MeshBasicMaterial;
-  coreLineMat: THREE.LineBasicMaterial;
-  packets: RuntimePacket[];
-  curHighlight: number;
-  burstBoost: number;
-}
-
-const NODE_SPECS: NodeSpec[] = [
+const NODE_METAS: NodeMeta[] = [
   {
     id: 'mobile',
-    label: 'Mobile App',
-    sub: { ar: 'Flutter · iOS & Android', en: 'Flutter · iOS & Android' },
-    pos: [-1.44, 0.72, 0.36],
-    labelOffsetY: -0.64,
-    accentHex: 0x0070f3,
+    title: 'MOBILE APP',
+    telemetry: {
+      ar: 'MOBILE APP ⇄ API ⇄ DB · تطبيقات Flutter بسرعة 120fps',
+      en: 'MOBILE APP ⇄ API ⇄ DB · Flutter iOS & Android · 120fps',
+    },
+    pos: [-1.84, 0.62, 0.36],
+    rot: [-0.12, 0.42, -0.04],
     floatPhase: 0.0,
   },
   {
     id: 'api',
-    label: 'API',
-    sub: { ar: 'REST · GraphQL · Auth', en: 'REST · GraphQL · Auth' },
-    pos: [0.0, 0.24, 0.82],
-    labelOffsetY: 0.72,
-    accentHex: 0x38bdf8,
-    floatPhase: 1.5,
-  },
-  {
-    id: 'db',
-    label: 'Database',
-    sub: { ar: 'Supabase · Hive Sync', en: 'Supabase · Hive Sync' },
-    pos: [0.04, -1.16, -0.32],
-    labelOffsetY: -0.62,
-    accentHex: 0x06b6d4,
-    floatPhase: 3.1,
+    title: 'API CORE',
+    telemetry: {
+      ar: 'API GATEWAY · موزع النظام المركزي (REST · GraphQL · Auth)',
+      en: 'API GATEWAY · Core System Router (REST · GraphQL · Auth)',
+    },
+    pos: [0.0, 0.16, 0.56],
+    rot: [-0.24, -0.22, 0.02],
+    floatPhase: 1.6,
   },
   {
     id: 'web',
-    label: 'Web',
-    sub: { ar: 'Edge App · Realtime', en: 'Edge App · Realtime' },
-    pos: [1.44, 0.68, -0.34],
-    labelOffsetY: -0.58,
-    accentHex: 0x6366f1,
-    floatPhase: 4.6,
+    title: 'WEB',
+    telemetry: {
+      ar: 'WEB CLIENT ⇄ API · لوحات تحكم وتطبيقات ويب متزامنة',
+      en: 'WEB CLIENT ⇄ API · Edge Web Apps & Realtime Dashboards',
+    },
+    pos: [1.86, 0.58, 0.22],
+    rot: [-0.14, -0.44, 0.03],
+    floatPhase: 3.1,
+  },
+  {
+    id: 'db',
+    title: 'DATABASE',
+    telemetry: {
+      ar: 'DATABASE CLUSTER · تخزين ومزامنة Supabase Postgres & Hive',
+      en: 'DATABASE CLUSTER · Supabase Postgres RLS & Hive Sync',
+    },
+    pos: [0.0, -1.34, 0.18],
+    rot: [0.34, 0.16, 0.0],
+    floatPhase: 4.7,
   },
 ];
 
-const EDGE_SPECS: EdgeSpec[] = [
-  // Primary system highway: Mobile App <-> API <-> Database <-> Web
-  { id: 'mobile-api', from: 'mobile', to: 'api', arcOffset: [-0.12, 0.24, 0.34], primary: true, packetCount: 3, speed: 0.44 },
-  { id: 'api-db', from: 'api', to: 'db', arcOffset: [0.22, -0.08, 0.28], primary: true, packetCount: 3, speed: 0.48 },
-  { id: 'web-api', from: 'web', to: 'api', arcOffset: [0.14, 0.22, 0.3], primary: true, packetCount: 3, speed: 0.42 },
-  // Secondary direct sync & realtime channels
-  { id: 'mobile-db', from: 'mobile', to: 'db', arcOffset: [-0.52, -0.38, -0.18], primary: false, packetCount: 2, speed: 0.34 },
-  { id: 'web-db', from: 'web', to: 'db', arcOffset: [0.52, -0.36, -0.26], primary: false, packetCount: 2, speed: 0.36 },
-  { id: 'mobile-web', from: 'mobile', to: 'web', arcOffset: [0.0, 0.54, -0.44], primary: false, packetCount: 2, speed: 0.3 },
+// Wide architectural waveguide bridges with clear visible runs between all 4 hardware modules
+const BUS_SPECS: BusRouteSpec[] = [
+  {
+    id: 'mobile-api',
+    from: 'mobile',
+    to: 'api',
+    lanes: 2,
+    laneSpread: [0, 0.09, 0],
+    waypoints: [
+      [-1.34, 0.52, 0.42],
+      [-0.92, 0.36, 0.54],
+      [-0.54, 0.22, 0.56],
+    ],
+    primary: true,
+    speed: 0.56,
+  },
+  {
+    id: 'web-api',
+    from: 'web',
+    to: 'api',
+    lanes: 2,
+    laneSpread: [0, 0.09, 0],
+    waypoints: [
+      [1.22, 0.48, 0.34],
+      [0.86, 0.34, 0.48],
+      [0.54, 0.22, 0.56],
+    ],
+    primary: true,
+    speed: 0.52,
+  },
+  {
+    id: 'api-db',
+    from: 'api',
+    to: 'db',
+    lanes: 3,
+    laneSpread: [0.11, 0, 0],
+    waypoints: [
+      [0.0, -0.32, 0.52],
+      [0.0, -0.68, 0.4],
+      [0.0, -0.98, 0.26],
+    ],
+    primary: true,
+    speed: 0.62,
+  },
+  {
+    id: 'mobile-db',
+    from: 'mobile',
+    to: 'db',
+    lanes: 1,
+    laneSpread: [0, 0, 0],
+    waypoints: [
+      [-1.78, -0.24, 0.24],
+      [-1.46, -1.06, 0.14],
+      [-0.72, -1.32, 0.18],
+    ],
+    primary: false,
+    speed: 0.44,
+  },
+  {
+    id: 'web-db',
+    from: 'web',
+    to: 'db',
+    lanes: 1,
+    laneSpread: [0, 0, 0],
+    waypoints: [
+      [1.78, -0.22, 0.16],
+      [1.46, -1.04, 0.1],
+      [0.72, -1.32, 0.18],
+    ],
+    primary: false,
+    speed: 0.46,
+  },
+  {
+    id: 'mobile-web',
+    from: 'mobile',
+    to: 'web',
+    lanes: 1,
+    laneSpread: [0, 0, 0],
+    waypoints: [
+      [-1.24, 1.24, 0.06],
+      [0.0, 1.48, -0.06],
+      [1.24, 1.22, 0.02],
+    ],
+    primary: false,
+    speed: 0.38,
+  },
 ];
 
-const PARTICLE_VERTEX_SHADER = /* glsl */ `
-  attribute float aScale;
-  attribute float aPhase;
-  uniform float uTime;
-  uniform float uPixelRatio;
-  varying float vAlpha;
+// Custom GLSL Photonic Optical Waveguide Shader (zero chunky capsules — pure liquid laser streaks!)
+const FIBER_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
 
   void main() {
-    vec3 pos = position;
-    pos.y += sin(uTime * 0.7 + aPhase) * 0.08;
-    pos.x += cos(uTime * 0.5 + aPhase * 1.2) * 0.06;
-
-    vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+    vUv = uv;
+    vNormal = normalize(normalMatrix * normal);
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vViewDir = normalize(-mvPos.xyz);
     gl_Position = projectionMatrix * mvPos;
-    gl_PointSize = aScale * uPixelRatio * (24.0 / -mvPos.z);
-    vAlpha = 0.45 + 0.55 * sin(uTime * 1.5 + aPhase * 2.0);
   }
 `;
 
-const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
-  uniform vec3 uColor;
-  uniform float uOpacity;
-  varying float vAlpha;
+const FIBER_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uTime;
+  uniform float uSpeed;
+  uniform float uDirection;
+  uniform float uPhase;
+  uniform float uEnergy;
+  uniform float uIsBloom;
+  uniform float uLightMode;
+  uniform vec3 uBaseColor;
+  uniform vec3 uPulseColor;
+  uniform vec3 uHotColor;
+
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
+
+  float packetWave(float x, float pos, float tailLen) {
+    float d = mod(pos - x + 1.0, 1.0);
+    float head = smoothstep(0.045, 0.0, d);
+    float tail = exp(-d / tailLen) * step(d, tailLen * 4.8);
+    return max(head * 1.15, tail * 0.96);
+  }
 
   void main() {
-    float d = length(gl_PointCoord - vec2(0.5));
-    if (d > 0.5) discard;
-    float soft = smoothstep(0.5, 0.06, d);
-    gl_FragColor = vec4(uColor, soft * soft * vAlpha * uOpacity);
+    float coord = uDirection > 0.0 ? vUv.x : (1.0 - vUv.x);
+    float speed = uSpeed * (0.78 + uEnergy * 0.95);
+    float p1 = fract(uTime * speed + uPhase);
+    float p2 = fract(uTime * speed + uPhase + 0.5);
+
+    float w1 = packetWave(coord, p1, 0.17 + uEnergy * 0.08);
+    float w2 = packetWave(coord, p2, 0.14 + uEnergy * 0.07);
+    float stream = clamp(w1 + w2 * 0.9, 0.0, 1.35);
+
+    float endFade = smoothstep(0.0, 0.05, vUv.x) * smoothstep(1.0, 0.95, vUv.x);
+    float radial = pow(max(0.0, abs(dot(vNormal, vViewDir))), 1.4);
+
+    if (uIsBloom > 0.5) {
+      // Soft volumetric outer optical laser aura around traveling packets
+      float bloomAlpha = stream * radial * (0.28 + uEnergy * 0.62) * endFade;
+      vec3 bloomCol = mix(uPulseColor, uHotColor, 0.35);
+      gl_FragColor = vec4(bloomCol, clamp(bloomAlpha, 0.0, 0.92));
+      return;
+    }
+
+    float rim = pow(1.0 - abs(dot(vNormal, vViewDir)), 1.5);
+    vec3 baseCol = uBaseColor * (0.72 + rim * 0.65);
+    vec3 glowCol = mix(uPulseColor, uHotColor, smoothstep(0.38, 0.96, stream));
+
+    vec3 finalCol = mix(baseCol, glowCol, clamp(stream * (0.68 + uEnergy * 0.65), 0.0, 1.0));
+    float baseAlpha = (0.22 + uEnergy * 0.36) * (0.65 + rim * 0.45);
+    float pulseAlpha = stream * (0.65 + uEnergy * 0.45);
+    float alpha = clamp(max(baseAlpha, pulseAlpha), 0.0, 1.0) * endFade;
+
+    if (uLightMode > 0.5) {
+      alpha = clamp(max(0.24 + uEnergy * 0.34, stream * (0.78 + uEnergy * 0.25)), 0.0, 1.0) * endFade;
+    }
+
+    gl_FragColor = vec4(finalCol, alpha);
   }
 `;
 
 /**
- * Interactive 3D Full-Stack Architecture Glass Network (Three.js)
- * Nodes: Mobile App <-> API <-> Database <-> Web
- * - Translucent frosted-glass architectural nodes with unique 3D inner glyphs
- * - Continuous bidirectional luminous data packets streaming along 3D fiber curves
- * - 3D pointer parallax + grab-to-orbit inertia
- * - Real Raycaster hover (and HUD pill hover) illuminating all connected routes & bursting packets
+ * High-Craft Industrial 3D System Architecture Sculpture
+ * (Linear / Apple Silicon / Vercel Hardware Aesthetic)
+ * - Precision beveled titanium & smoked-quartz modules (`RoundedBoxGeometry` + `RoomEnvironment` PBR)
+ * - High-DPI Retina OLED/Silicon etched surfaces (`CanvasTexture`) embedded directly in 3D geometry
+ * - Structured parallel optical waveguide buses with custom GLSL photonic comet-tail shaders
+ * - Raycaster node hover lifts module in Z, illuminates recessed hardware LEDs & connected buses
  */
 export class SystemNetwork3D {
   private container: HTMLElement;
   private wrap: HTMLDivElement;
   private glowBack: HTMLDivElement;
-  private labelLayer: HTMLDivElement;
-  private hintBadge: HTMLDivElement;
+  private statusPill: HTMLDivElement;
 
   private renderer: THREE.WebGLRenderer | null = null;
   private scene: THREE.Scene | null = null;
@@ -161,20 +281,18 @@ export class SystemNetwork3D {
   private envRenderTarget: THREE.WebGLRenderTarget | null = null;
 
   private rootGroup: THREE.Group | null = null;
-  private baseRingGroup: THREE.Group | null = null;
-  private baseRingMat: THREE.MeshBasicMaterial | null = null;
-  private particles: THREE.Points | null = null;
-  private particleMat: THREE.ShaderMaterial | null = null;
+  private backplaneMat: THREE.LineBasicMaterial | null = null;
 
   private nodes = new Map<NodeId, RuntimeNode>();
-  private edges: RuntimeEdge[] = [];
+  private fibers: RuntimeFiber[] = [];
   private hitMeshes: THREE.Mesh[] = [];
+  private generatedTextures: THREE.Texture[] = [];
+
   private raycaster = new THREE.Raycaster();
   private mouseNdc = new THREE.Vector2(-99, -99);
-  private projVec = new THREE.Vector3();
-  private packetAxis = new THREE.Vector3(0, 1, 0);
-  private tempTan = new THREE.Vector3();
-  private tempPos = new THREE.Vector3();
+  private isPointerOverCanvas = false;
+  private hoveredNodeId: NodeId | null = null;
+  private activeFocusMode = 0;
 
   private rafId: number | null = null;
   private isVisible = true;
@@ -183,12 +301,10 @@ export class SystemNetwork3D {
   private lastFrameTime = performance.now();
   private simTime = 0;
 
-  // Pointer parallax & drag orbit physics
   private pointerX = 0;
   private pointerY = 0;
   private curPointerX = 0;
   private curPointerY = 0;
-  private isPointerOverCanvas = false;
 
   private isDragging = false;
   private dragStartX = 0;
@@ -202,11 +318,6 @@ export class SystemNetwork3D {
   private scrollProgress = 0;
   private curScroll = 0;
   private introProgress = 0;
-
-  // Hover & capability focus state
-  private raycastHoveredId: NodeId | null = null;
-  private labelHoveredId: NodeId | null = null;
-  private activeFocusMode = 0;
 
   private resizeObserver: ResizeObserver;
   private intersectionObserver: IntersectionObserver;
@@ -223,25 +334,11 @@ export class SystemNetwork3D {
     this.glowBack.setAttribute('aria-hidden', 'true');
     this.wrap.appendChild(this.glowBack);
 
-    const pulseRing1 = document.createElement('div');
-    pulseRing1.className = 'v-core3d__radar v-core3d__radar--1';
-    pulseRing1.setAttribute('aria-hidden', 'true');
-    const pulseRing2 = document.createElement('div');
-    pulseRing2.className = 'v-core3d__radar v-core3d__radar--2';
-    pulseRing2.setAttribute('aria-hidden', 'true');
-    this.wrap.appendChild(pulseRing1);
-    this.wrap.appendChild(pulseRing2);
-
-    this.labelLayer = document.createElement('div');
-    this.labelLayer.className = 'v-net3d__labels';
-    this.wrap.appendChild(this.labelLayer);
-
-    const isAr = document.documentElement.lang === 'ar';
-    this.hintBadge = document.createElement('div');
-    this.hintBadge.className = 'v-core3d__hint mono';
-    this.hintBadge.setAttribute('aria-hidden', 'true');
-    this.hintBadge.textContent = isAr ? '3D · حرّك الماوس أو قف على عقدة' : '3D · HOVER NODE · DRAG TO ORBIT';
-    this.wrap.appendChild(this.hintBadge);
+    this.statusPill = document.createElement('div');
+    this.statusPill.className = 'v-core3d__hint v-net3d__telemetry mono';
+    this.statusPill.setAttribute('aria-hidden', 'true');
+    this.updateTelemetryText(null);
+    this.wrap.appendChild(this.statusPill);
 
     this.container.appendChild(this.wrap);
 
@@ -289,132 +386,785 @@ export class SystemNetwork3D {
     return document.documentElement.classList.contains('light-theme');
   }
 
-  private getEffectiveHoveredNode(): NodeId | null {
-    return this.labelHoveredId || this.raycastHoveredId;
+  private updateTelemetryText(nodeId: NodeId | null) {
+    const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    if (!nodeId) {
+      this.statusPill.textContent =
+        lang === 'ar'
+          ? 'MOBILE ⇄ API ⇄ DATABASE ⇄ WEB · قف على أي وحدة'
+          : 'MOBILE ⇄ API ⇄ DATABASE ⇄ WEB · HOVER MODULE';
+      this.statusPill.classList.remove('is-locked');
+      return;
+    }
+    const meta = NODE_METAS.find((m) => m.id === nodeId);
+    if (meta) {
+      this.statusPill.textContent = meta.telemetry[lang];
+      this.statusPill.classList.add('is-locked');
+    }
   }
 
-  private buildStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    pmrem.compileEquirectangularShader();
-    this.pmremGenerator = pmrem;
-
-    const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x060a14);
-
-    const panels: Array<{ pos: [number, number, number]; size: [number, number]; color: number }> = [
-      { pos: [-4, 7, 5], size: [14, 14], color: 0xffffff },
-      { pos: [7, 2, -3], size: [12, 5], color: 0x0088ff },
-      { pos: [-7, -2, -3], size: [10, 6], color: 0x38bdf8 },
-      { pos: [2, -7, 3], size: [10, 4], color: 0x6366f1 },
-    ];
-
-    panels.forEach((p) => {
-      const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(p.size[0], p.size[1]),
-        new THREE.MeshBasicMaterial({ color: p.color, side: THREE.DoubleSide }),
-      );
-      m.position.set(...p.pos);
-      m.lookAt(0, 0, 0);
-      envScene.add(m);
-    });
-
-    const rt = pmrem.fromScene(envScene, 0.04);
-    envScene.traverse((obj) => {
-      if ((obj as THREE.Mesh).geometry) (obj as THREE.Mesh).geometry.dispose();
-      const mat = (obj as THREE.Mesh).material;
-      if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
-      else if (mat) mat.dispose();
-    });
-    return rt;
+  private makeCanvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void): THREE.CanvasTexture {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d')!;
+    draw(ctx, w, h);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    this.generatedTextures.push(tex);
+    return tex;
   }
 
-  private createNodeGeometry(id: NodeId): {
-    shellGeo: THREE.BufferGeometry;
-    innerGroup: THREE.Group;
-    haloRadius: number;
-  } {
-    const innerGroup = new THREE.Group();
+  private createMobileScreenTexture(): THREE.CanvasTexture {
+    return this.makeCanvasTexture(512, 896, (ctx, w, h) => {
+      // Deep OLED glass black
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#090d16');
+      bg.addColorStop(1, '#04060b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
 
-    if (id === 'mobile') {
-      // Sleek vertical glass phone monolith
-      const shellGeo = new THREE.BoxGeometry(0.56, 0.88, 0.24);
-      // Inner illuminated phone screen frame + notch indicator
-      const screen = new THREE.Mesh(
-        new THREE.BoxGeometry(0.38, 0.66, 0.06),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 }),
-      );
-      const bar1 = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.06, 0.08),
-        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 }),
-      );
-      bar1.position.set(0, 0.14, 0.02);
-      const bar2 = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.14, 0.08),
-        new THREE.MeshBasicMaterial({ color: 0x0070f3, transparent: true, opacity: 0.85 }),
-      );
-      bar2.position.set(0, -0.06, 0.02);
-      innerGroup.add(screen, bar1, bar2);
-      return { shellGeo, innerGroup, haloRadius: 0.62 };
-    }
+      // Subtle inner glass hairline border
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
 
-    if (id === 'api') {
-      // Central precision hexagonal / octahedral glass routing hub
-      const shellGeo = new THREE.OctahedronGeometry(0.54, 0);
-      const nucleus = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.21, 0),
-        new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          emissive: 0x38bdf8,
-          emissiveIntensity: 1.5,
-          metalness: 0.4,
-          roughness: 0.15,
-        }),
-      );
-      const ringA = new THREE.Mesh(
-        new THREE.TorusGeometry(0.36, 0.015, 12, 64),
-        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.85 }),
-      );
-      const ringB = new THREE.Mesh(
-        new THREE.TorusGeometry(0.42, 0.012, 12, 64),
-        new THREE.MeshBasicMaterial({ color: 0x0070f3, transparent: true, opacity: 0.72 }),
-      );
-      ringB.rotation.x = Math.PI * 0.48;
-      innerGroup.add(nucleus, ringA, ringB);
-      return { shellGeo, innerGroup, haloRadius: 0.72 };
-    }
+      // Dynamic Island capsule
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 74, 42, 148, 32, 16);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-    if (id === 'db') {
-      // Stacked 3-tier crystalline database vault cylinder
-      const shellGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.68, 8);
-      const discMat = new THREE.MeshStandardMaterial({
-        color: 0x99f6e4,
-        emissive: 0x06b6d4,
-        emissiveIntensity: 1.0,
-        metalness: 0.75,
-        roughness: 0.2,
+      // Header label: MOBILE
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('FLUTTER · 120FPS', 48, 134);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 44px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('Mobile App', 48, 192);
+
+      // Glass metric card
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+      ctx.beginPath();
+      ctx.roundRect(44, 232, w - 88, 210, 24);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Telemetry waveform inside card
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const pts = [
+        [74, 382],
+        [135, 344],
+        [195, 362],
+        [262, 295],
+        [330, 318],
+        [395, 268],
+        [436, 282],
+      ];
+      pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.stroke();
+
+      // Subtle glow fill under curve
+      const waveGrad = ctx.createLinearGradient(0, 265, 0, 415);
+      waveGrad.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+      waveGrad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+      ctx.lineTo(436, 415);
+      ctx.lineTo(74, 415);
+      ctx.closePath();
+      ctx.fillStyle = waveGrad;
+      ctx.fill();
+
+      // Two lower clean bento rows
+      [476, 616].forEach((y, idx) => {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(44, y, w - 88, 112, 20);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = idx === 0 ? '#0070f3' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(88, y + 56, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 25px ui-monospace, Menlo, monospace';
+        ctx.fillText(idx === 0 ? 'BLoC · Clean Arch' : 'Hive Offline Sync', 120, y + 64);
       });
-      [-0.18, 0, 0.18].forEach((y) => {
-        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.075, 24), discMat);
-        disc.position.y = y;
-        innerGroup.add(disc);
+
+      // Bottom home indicator bar
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 78, h - 42, 156, 8, 4);
+      ctx.fill();
+    });
+  }
+
+  private createApiDieTexture(): THREE.CanvasTexture {
+    return this.makeCanvasTexture(768, 768, (ctx, w, h) => {
+      // Brushed dark silicon die surface
+      const bg = ctx.createRadialGradient(w * 0.35, h * 0.3, 40, w * 0.5, h * 0.5, w * 0.72);
+      bg.addColorStop(0, '#161f30');
+      bg.addColorStop(1, '#070a11');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle micro-circuit etched grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 2;
+      for (let i = 64; i < w; i += 64) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, h);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(w, i);
+        ctx.stroke();
+      }
+
+      // Precision corner registration brackets
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 5;
+      const m = 58;
+      const L = 46;
+      [
+        [m, m, 1, 1],
+        [w - m, m, -1, 1],
+        [m, h - m, 1, -1],
+        [w - m, h - m, -1, -1],
+      ].forEach(([x, y, sx, sy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y + sy * L);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + sx * L, y);
+        ctx.stroke();
       });
-      return { shellGeo, innerGroup, haloRadius: 0.62 };
+
+      // Center precision ring
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 235, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Crisp Silicon Die Typography: API
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 132px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('API', w / 2, h / 2 + 22);
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '600 30px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('EDGE · REST · RLS', w / 2, h / 2 + 96);
+
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+      ctx.font = '500 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('CORE ROUTER', w / 2, h / 2 - 118);
+    });
+  }
+
+  private createWebScreenTexture(): THREE.CanvasTexture {
+    return this.makeCanvasTexture(896, 576, (ctx, w, h) => {
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#0b101b');
+      bg.addColorStop(1, '#05070d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Browser top chrome bar
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, w, 76);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 76);
+      ctx.lineTo(w, 76);
+      ctx.stroke();
+
+      // Monochrome window dots
+      [44, 72, 100].forEach((x, i) => {
+        ctx.fillStyle = i === 0 ? '#64748b' : '#334155';
+        ctx.beginPath();
+        ctx.arc(x, 38, 8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // URL pill
+      ctx.fillStyle = '#060911';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 190, 18, 380, 40, 12);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.textAlign = 'center';
+      ctx.font = '600 21px ui-monospace, Menlo, monospace';
+      ctx.fillText('https://app.edge/realtime', w / 2, 45);
+
+      // Main Web Title + Bento Dashboard Grid
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 54px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('Web Platform', 52, 164);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 24px ui-monospace, Menlo, monospace';
+      ctx.fillText('EDGE SSR · REALTIME SYNC', 54, 206);
+
+      // Left bento chart panel
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.5)';
+      ctx.beginPath();
+      ctx.roundRect(52, 244, 490, 276, 20);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.stroke();
+
+      // Bar metrics inside left panel
+      const heights = [90, 135, 112, 175, 152, 205, 190];
+      heights.forEach((bh, i) => {
+        const bx = 92 + i * 62;
+        const by = 486 - bh;
+        ctx.fillStyle = i >= 5 ? '#38bdf8' : 'rgba(148, 163, 184, 0.35)';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 38, bh, 8);
+        ctx.fill();
+      });
+
+      // Right status panel
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(570, 244, 274, 276, 20);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 22px ui-monospace, Menlo, monospace';
+      ctx.fillText('LATENCY', 602, 304);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 58px ui-monospace, Menlo, monospace';
+      ctx.fillText('14ms', 602, 378);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 21px ui-monospace, Menlo, monospace';
+      ctx.fillText('● LIVE STREAM', 602, 444);
+    });
+  }
+
+  private createDbCapTexture(): THREE.CanvasTexture {
+    return this.makeCanvasTexture(768, 512, (ctx, w, h) => {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#111827');
+      bg.addColorStop(1, '#060911');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, w - 48, h - 48);
+
+      // Machined server vents on right
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.2)';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.roundRect(w - 170, 74 + i * 62, 108, 22, 6);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 28px ui-monospace, Menlo, monospace';
+      ctx.fillText('SUPABASE · HIVE', 64, 150);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 76px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('Database', 64, 252);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 28px ui-monospace, Menlo, monospace';
+      ctx.fillText('RLS · REPLICA · CACHE', 64, 326);
+    });
+  }
+
+  private buildMobileHardware(): Omit<RuntimeNode, 'meta' | 'basePos' | 'baseRot' | 'curFocus' | 'curLiftZ'> {
+    const group = new THREE.Group();
+    const chassisMats: THREE.MeshStandardMaterial[] = [];
+    const rimMats: THREE.MeshBasicMaterial[] = [];
+
+    // Beveled Space-Black Titanium iPhone Chassis
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color: 0x161a23,
+      metalness: 0.9,
+      roughness: 0.22,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 1.9,
+    });
+    chassisMats.push(bodyMat);
+
+    const body = new THREE.Mesh(new RoundedBoxGeometry(0.86, 1.44, 0.12, 5, 0.11), bodyMat);
+    group.add(body);
+
+    // Brushed metallic titanium bezel rim highlight
+    const bezelMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.95,
+      roughness: 0.18,
+      envMapIntensity: 2.1,
+    });
+    chassisMats.push(bezelMat);
+    const bezel = new THREE.Mesh(new RoundedBoxGeometry(0.885, 1.465, 0.08, 5, 0.115), bezelMat);
+    bezel.position.z = -0.005;
+    group.add(bezel);
+
+    // Luminous hover halo rim behind chassis
+    const auraMat = new THREE.MeshBasicMaterial({
+      color: 0x0070f3,
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const auraShell = new THREE.Mesh(new RoundedBoxGeometry(0.95, 1.53, 0.06, 4, 0.13), auraMat);
+    auraShell.position.z = -0.03;
+    group.add(auraShell);
+
+    // Side tactile buttons & optical transceiver port on right edge
+    const btnGeo = new RoundedBoxGeometry(0.025, 0.16, 0.035, 2, 0.008);
+    const btn1 = new THREE.Mesh(btnGeo, bezelMat);
+    btn1.position.set(-0.445, 0.28, 0);
+    const btn2 = new THREE.Mesh(btnGeo, bezelMat);
+    btn2.position.set(-0.445, 0.06, 0);
+    group.add(btn1, btn2);
+
+    // High-DPI OLED Display Surface
+    const screenTex = this.createMobileScreenTexture();
+    const screenMat = new THREE.MeshPhysicalMaterial({
+      map: screenTex,
+      emissiveMap: screenTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.78,
+      roughness: 0.06,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.6,
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 1.33), screenMat);
+    screen.position.z = 0.062;
+    group.add(screen);
+
+    // Extruded floating 3D holographic glass widget card hovering above phone screen (real multi-plane 3D parallax!)
+    const floatGlass = new THREE.Group();
+    const glassLayerMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.18,
+      roughness: 0.05,
+      metalness: 0.1,
+      clearcoat: 1.0,
+      envMapIntensity: 2.2,
+    });
+    const card3d = new THREE.Mesh(new RoundedBoxGeometry(0.64, 0.34, 0.022, 3, 0.04), glassLayerMat);
+    const cardRimMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 });
+    rimMats.push(cardRimMat);
+    const cardEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.64, 0.34, 0.024)), cardRimMat);
+    floatGlass.add(card3d, cardEdge);
+    floatGlass.position.set(0, 0.12, 0.125);
+    group.add(floatGlass);
+
+    // Subtle recessed glowing edge LED strip + side optical port
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+    rimMats.push(rimMat);
+    const ledBar = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.02), rimMat);
+    ledBar.position.set(0, -0.735, 0.02);
+    ledBar.rotation.x = Math.PI / 2;
+    const portSocket = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.22, 0.05, 2, 0.012), rimMat);
+    portSocket.position.set(0.44, -0.04, 0);
+    group.add(ledBar, portSocket);
+
+    const hitMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.18, 1.72, 0.55),
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    hitMesh.userData.nodeId = 'mobile';
+    group.add(hitMesh);
+    this.hitMeshes.push(hitMesh);
+
+    return { group, hitMesh, chassisMats, rimMats, auraMat, screenMat, floatGlass };
+  }
+
+  private buildApiSiliconHardware(): Omit<RuntimeNode, 'meta' | 'basePos' | 'baseRot' | 'curFocus' | 'curLiftZ'> {
+    const group = new THREE.Group();
+    const chassisMats: THREE.MeshStandardMaterial[] = [];
+    const rimMats: THREE.MeshBasicMaterial[] = [];
+
+    // 1. Anodized dark-titanium BGA substrate carrier
+    const subMat = new THREE.MeshPhysicalMaterial({
+      color: 0x121722,
+      metalness: 0.88,
+      roughness: 0.25,
+      clearcoat: 0.5,
+      envMapIntensity: 1.85,
+    });
+    chassisMats.push(subMat);
+    const substrate = new THREE.Mesh(new RoundedBoxGeometry(1.06, 1.06, 0.13, 5, 0.08), subMat);
+    group.add(substrate);
+
+    const auraMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.12,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const auraShell = new THREE.Mesh(new RoundedBoxGeometry(1.18, 1.18, 0.07, 4, 0.1), auraMat);
+    auraShell.position.z = -0.04;
+    group.add(auraShell);
+
+    // 2. Machined silver heat-spreader frame
+    const spreaderMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      metalness: 0.96,
+      roughness: 0.16,
+      envMapIntensity: 2.2,
+    });
+    chassisMats.push(spreaderMat);
+    const spreader = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.92, 0.15, 5, 0.07), spreaderMat);
+    spreader.position.z = 0.016;
+    group.add(spreader);
+
+    // 3. Instanced metallic micro-pins along all 4 sides of the processor package
+    const pinGeo = new THREE.BoxGeometry(0.032, 0.016, 0.022);
+    const pinCount = 32;
+    const pins = new THREE.InstancedMesh(pinGeo, spreaderMat, pinCount);
+    const dummy = new THREE.Object3D();
+    let idx = 0;
+    for (let side = 0; side < 4; side++) {
+      for (let i = 0; i < 8; i++) {
+        const offset = -0.34 + (i / 7) * 0.68;
+        if (side === 0) {
+          dummy.position.set(offset, 0.54, 0);
+          dummy.rotation.set(0, 0, Math.PI / 2);
+        } else if (side === 1) {
+          dummy.position.set(offset, -0.54, 0);
+          dummy.rotation.set(0, 0, Math.PI / 2);
+        } else if (side === 2) {
+          dummy.position.set(0.54, offset, 0);
+          dummy.rotation.set(0, 0, 0);
+        } else {
+          dummy.position.set(-0.54, offset, 0);
+          dummy.rotation.set(0, 0, 0);
+        }
+        dummy.updateMatrix();
+        pins.setMatrixAt(idx++, dummy.matrix);
+      }
+    }
+    pins.instanceMatrix.needsUpdate = true;
+    group.add(pins);
+
+    // 4. Recessed luminous photonic ring channel around silicon die
+    const rimMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.85,
+    });
+    rimMats.push(rimMat);
+    const glowFrame = new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.78, 0.17, 4, 0.055), rimMat);
+    glowFrame.position.z = 0.028;
+    group.add(glowFrame);
+
+    // 5. Raised mirror-polished Silicon Core Die with etched `API` typography
+    const dieBody = new THREE.Mesh(new RoundedBoxGeometry(0.74, 0.74, 0.19, 5, 0.05), subMat);
+    dieBody.position.z = 0.042;
+    group.add(dieBody);
+
+    const dieTex = this.createApiDieTexture();
+    const screenMat = new THREE.MeshPhysicalMaterial({
+      map: dieTex,
+      emissiveMap: dieTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.86,
+      roughness: 0.05,
+      metalness: 0.25,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 2.0,
+    });
+    const dieCap = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68), screenMat);
+    dieCap.position.z = 0.139;
+    group.add(dieCap);
+
+    // Floating precision optical quartz lens ring hovering above silicon die
+    const floatGlass = new THREE.Group();
+    const lensRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.012, 12, 64),
+      rimMat,
+    );
+    floatGlass.add(lensRing);
+    floatGlass.position.set(0, 0, 0.185);
+    group.add(floatGlass);
+
+    const hitMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.36, 1.36, 0.55),
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    hitMesh.userData.nodeId = 'api';
+    group.add(hitMesh);
+    this.hitMeshes.push(hitMesh);
+
+    return { group, hitMesh, chassisMats, rimMats, auraMat, screenMat, floatGlass };
+  }
+
+  private buildWebHardware(): Omit<RuntimeNode, 'meta' | 'basePos' | 'baseRot' | 'curFocus' | 'curLiftZ'> {
+    const group = new THREE.Group();
+    const chassisMats: THREE.MeshStandardMaterial[] = [];
+    const rimMats: THREE.MeshBasicMaterial[] = [];
+
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color: 0x151a24,
+      metalness: 0.88,
+      roughness: 0.2,
+      clearcoat: 0.7,
+      envMapIntensity: 1.9,
+    });
+    chassisMats.push(bodyMat);
+
+    const bezelMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.94,
+      roughness: 0.18,
+      envMapIntensity: 2.1,
+    });
+    chassisMats.push(bezelMat);
+
+    const chassis = new THREE.Mesh(new RoundedBoxGeometry(1.38, 0.92, 0.11, 5, 0.075), bodyMat);
+    const trim = new THREE.Mesh(new RoundedBoxGeometry(1.405, 0.945, 0.07, 5, 0.08), bezelMat);
+    trim.position.z = -0.005;
+    group.add(chassis, trim);
+
+    const auraMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const auraShell = new THREE.Mesh(new RoundedBoxGeometry(1.48, 1.02, 0.05, 4, 0.09), auraMat);
+    auraShell.position.z = -0.035;
+    group.add(auraShell);
+
+    const webTex = this.createWebScreenTexture();
+    const screenMat = new THREE.MeshPhysicalMaterial({
+      map: webTex,
+      emissiveMap: webTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.78,
+      roughness: 0.06,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.7,
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.82), screenMat);
+    screen.position.z = 0.057;
+    group.add(screen);
+
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+    rimMats.push(rimMat);
+
+    // Floating 3D glass telemetry panel hovered over web viewport
+    const floatGlass = new THREE.Group();
+    const glassPanel = new THREE.Mesh(
+      new RoundedBoxGeometry(0.42, 0.42, 0.02, 3, 0.035),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.18,
+        roughness: 0.05,
+        clearcoat: 1.0,
+        envMapIntensity: 2.2,
+      }),
+    );
+    const panelEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.42, 0.42, 0.022)), rimMat);
+    floatGlass.add(glassPanel, panelEdge);
+    floatGlass.position.set(0.36, -0.1, 0.115);
+    group.add(floatGlass);
+
+    const statusStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.018), rimMat);
+    statusStrip.position.set(0, 0.474, 0.02);
+    statusStrip.rotation.x = -Math.PI / 2;
+    const portSocket = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.22, 0.05, 2, 0.012), rimMat);
+    portSocket.position.set(-0.7, -0.04, 0);
+    group.add(statusStrip, portSocket);
+
+    const hitMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.62, 1.18, 0.55),
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    hitMesh.userData.nodeId = 'web';
+    group.add(hitMesh);
+    this.hitMeshes.push(hitMesh);
+
+    return { group, hitMesh, chassisMats, rimMats, auraMat, screenMat, floatGlass };
+  }
+
+  private buildDatabaseHardware(): Omit<RuntimeNode, 'meta' | 'basePos' | 'baseRot' | 'curFocus' | 'curLiftZ'> {
+    const group = new THREE.Group();
+    const chassisMats: THREE.MeshStandardMaterial[] = [];
+    const rimMats: THREE.MeshBasicMaterial[] = [];
+
+    const bladeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x131823,
+      metalness: 0.9,
+      roughness: 0.22,
+      clearcoat: 0.65,
+      envMapIntensity: 1.95,
+    });
+    chassisMats.push(bladeMat);
+
+    const railMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.95,
+      roughness: 0.18,
+      envMapIntensity: 2.1,
+    });
+    chassisMats.push(railMat);
+
+    const ledMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.82,
+    });
+    rimMats.push(ledMat);
+
+    // 3 Stacked Precision NVMe / Cloud Database Rack Blades
+    const bladeGeo = new RoundedBoxGeometry(1.24, 0.19, 0.78, 4, 0.045);
+    const yOffsets = [-0.24, 0, 0.24];
+
+    yOffsets.forEach((y, i) => {
+      const blade = new THREE.Mesh(bladeGeo, bladeMat);
+      blade.position.y = y;
+      group.add(blade);
+
+      // Front recessed brushed trim bar + glowing telemetry LED strip
+      const frontTrim = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.055, 0.02), railMat);
+      frontTrim.position.set(0, y, 0.388);
+      group.add(frontTrim);
+
+      const ledBar = new THREE.Mesh(new THREE.PlaneGeometry(0.32 - i * 0.04, 0.022), ledMat);
+      ledBar.position.set(-0.34 + i * 0.02, y, 0.401);
+      group.add(ledBar);
+
+      // Activity status dot on right side of blade
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(0.018, 12), ledMat);
+      dot.position.set(0.48, y, 0.401);
+      group.add(dot);
+    });
+
+    // Vertical machined spine pillars uniting the 3 blades
+    const pillarGeo = new THREE.BoxGeometry(0.05, 0.68, 0.05);
+    [-0.54, 0.54].forEach((x) => {
+      const p = new THREE.Mesh(pillarGeo, railMat);
+      p.position.set(x, 0, -0.28);
+      group.add(p);
+    });
+
+    // Etched OLED Top Plate on Upper Blade (`Database · SUPABASE · HIVE`)
+    const dbTex = this.createDbCapTexture();
+    const screenMat = new THREE.MeshPhysicalMaterial({
+      map: dbTex,
+      emissiveMap: dbTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.8,
+      roughness: 0.08,
+      metalness: 0.15,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 1.8,
+    });
+    const topPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.68), screenMat);
+    topPlate.position.set(0, 0.337, 0);
+    topPlate.rotation.x = -Math.PI / 2;
+    group.add(topPlate);
+
+    const auraMat = new THREE.MeshBasicMaterial({
+      color: 0x0ea5e9,
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const auraShell = new THREE.Mesh(new RoundedBoxGeometry(1.34, 0.78, 0.86, 4, 0.08), auraMat);
+    group.add(auraShell);
+
+    const hitMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.48, 0.94, 1.02),
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    hitMesh.userData.nodeId = 'db';
+    group.add(hitMesh);
+    this.hitMeshes.push(hitMesh);
+
+    return { group, hitMesh, chassisMats, rimMats, auraMat, screenMat, floatGlass: null };
+  }
+
+  private buildArchitecturalBackplane(): THREE.Group {
+    const planeGroup = new THREE.Group();
+    planeGroup.position.set(0, -0.1, -0.36);
+
+    const pts: THREE.Vector3[] = [];
+    const cols = 7;
+    const rows = 5;
+    const step = 0.62;
+    const cHalf = ((cols - 1) * step) / 2;
+    const rHalf = ((rows - 1) * step) / 2;
+
+    // Subtle precision CAD crosshairs (+) at grid intersections
+    const arm = 0.045;
+    for (let cx = 0; cx < cols; cx++) {
+      for (let cy = 0; cy < rows; cy++) {
+        const x = cx * step - cHalf;
+        const y = cy * step - rHalf;
+        pts.push(new THREE.Vector3(x - arm, y, 0), new THREE.Vector3(x + arm, y, 0));
+        pts.push(new THREE.Vector3(x, y - arm, 0), new THREE.Vector3(x, y + arm, 0));
+      }
     }
 
-    // 'web': Sleek wide glass viewport frame with inner globe/browser planes
-    const shellGeo = new THREE.BoxGeometry(0.84, 0.56, 0.22);
-    const bar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.66, 0.06, 0.07),
-      new THREE.MeshBasicMaterial({ color: 0xa5b4fc, transparent: true, opacity: 0.9 }),
-    );
-    bar.position.set(0, 0.16, 0.02);
-    const globeWire = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.18, 0)),
-      new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.9 }),
-    );
-    globeWire.position.set(0, -0.06, 0.02);
-    innerGroup.add(bar, globeWire);
-    return { shellGeo, innerGroup, haloRadius: 0.64 };
+    // Outer subtle architectural bounding frame corners
+    const fw = cHalf + 0.25;
+    const fh = rHalf + 0.25;
+    const corner = 0.22;
+    [
+      [-fw, fh, 1, -1],
+      [fw, fh, -1, -1],
+      [-fw, -fh, 1, 1],
+      [fw, -fh, -1, 1],
+    ].forEach(([x, y, sx, sy]) => {
+      pts.push(new THREE.Vector3(x, y, 0), new THREE.Vector3(x + sx * corner, y, 0));
+      pts.push(new THREE.Vector3(x, y, 0), new THREE.Vector3(x, y + sy * corner, 0));
+    });
+
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    this.backplaneMat = new THREE.LineBasicMaterial({
+      color: 0x64748b,
+      transparent: true,
+      opacity: 0.26,
+    });
+    planeGroup.add(new THREE.LineSegments(geo, this.backplaneMat));
+    return planeGroup;
   }
 
   private initWebGL() {
@@ -432,341 +1182,208 @@ export class SystemNetwork3D {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.22;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.className = 'v-core3d__canvas';
     renderer.domElement.setAttribute('aria-hidden', 'true');
-    this.wrap.insertBefore(renderer.domElement, this.labelLayer);
+    this.wrap.insertBefore(renderer.domElement, this.statusPill);
     this.renderer = renderer;
 
     const scene = new THREE.Scene();
     this.scene = scene;
 
-    this.envRenderTarget = this.buildStudioEnvironment(renderer);
+    // Official Three.js Studio RoomEnvironment for authentic PBR metal & glass specular reflections
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    this.pmremGenerator = pmrem;
+    const roomEnv = new RoomEnvironment();
+    this.envRenderTarget = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
     scene.environment = this.envRenderTarget.texture;
 
-    const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 40);
-    camera.position.set(0, 0.08, 6.95);
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+    camera.position.set(0, 0.05, 7.35);
     this.camera = camera;
 
-    // Crisp studio lighting for glass refraction & specular rims
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
-    keyLight.position.set(-4.5, 6.5, 6.5);
+    // Crisp directional studio key + cool sapphire edge rim lights
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(-4, 6, 7);
     scene.add(keyLight);
 
-    const cobaltLight = new THREE.PointLight(0x0070f3, 22, 18, 1.4);
-    cobaltLight.position.set(-3.5, 1.8, 3.2);
-    scene.add(cobaltLight);
+    const rimBlue = new THREE.PointLight(0x38bdf8, 16, 16, 1.5);
+    rimBlue.position.set(3.8, 2.5, 3.2);
+    scene.add(rimBlue);
 
-    const cyanLight = new THREE.PointLight(0x38bdf8, 18, 18, 1.4);
-    cyanLight.position.set(3.8, -1.6, 2.5);
-    scene.add(cyanLight);
+    const rimBottom = new THREE.PointLight(0x0070f3, 14, 15, 1.5);
+    rimBottom.position.set(-3.2, -2.6, 2.8);
+    scene.add(rimBottom);
 
     const root = new THREE.Group();
     this.rootGroup = root;
     scene.add(root);
 
-    // Subtle architectural outer orbital reference rings framing the topology
-    this.baseRingGroup = new THREE.Group();
-    this.baseRingMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const outerRingA = new THREE.Mesh(new THREE.TorusGeometry(2.22, 0.006, 12, 128), this.baseRingMat);
-    outerRingA.rotation.x = Math.PI * 0.44;
-    outerRingA.rotation.y = 0.18;
-    const outerRingB = new THREE.Mesh(
-      new THREE.TorusGeometry(1.92, 0.005, 10, 128),
-      new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.14 }),
-    );
-    outerRingB.rotation.x = -Math.PI * 0.32;
-    outerRingB.rotation.z = 0.3;
-    this.baseRingGroup.add(outerRingA, outerRingB);
-    root.add(this.baseRingGroup);
+    // Subtle CAD backplane crosshairs behind hardware
+    root.add(this.buildArchitecturalBackplane());
 
-    const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    // 1. Instantiate the 4 Industrial Hardware Modules
+    NODE_METAS.forEach((meta) => {
+      const built =
+        meta.id === 'mobile'
+          ? this.buildMobileHardware()
+          : meta.id === 'api'
+            ? this.buildApiSiliconHardware()
+            : meta.id === 'web'
+              ? this.buildWebHardware()
+              : this.buildDatabaseHardware();
 
-    // 1. Build the 4 Glass Architectural Nodes
-    NODE_SPECS.forEach((spec) => {
-      const nodeGroup = new THREE.Group();
-      const basePos = new THREE.Vector3(...spec.pos);
-      nodeGroup.position.copy(basePos);
+      const basePos = new THREE.Vector3(...meta.pos);
+      const baseRot = new THREE.Euler(...meta.rot);
+      built.group.position.copy(basePos);
+      built.group.rotation.copy(baseRot);
+      root.add(built.group);
 
-      const { shellGeo, innerGroup, haloRadius } = this.createNodeGeometry(spec.id);
-
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0f172a,
-        emissive: spec.accentHex,
-        emissiveIntensity: 0.24,
-        metalness: 0.18,
-        roughness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        transparent: true,
-        opacity: 0.68,
-        envMapIntensity: 2.1,
-        side: THREE.DoubleSide,
-      });
-
-      const shellMesh = new THREE.Mesh(shellGeo, glassMat);
-      nodeGroup.add(shellMesh);
-
-      // Crisp faceted glass wireframe outline
-      const edgeMat = new THREE.LineBasicMaterial({
-        color: spec.accentHex,
-        transparent: true,
-        opacity: 0.78,
-      });
-      const edgeLines = new THREE.LineSegments(new THREE.EdgesGeometry(shellGeo), edgeMat);
-      edgeLines.scale.setScalar(1.015);
-      nodeGroup.add(edgeLines);
-
-      // Inner architectural icon group
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        emissive: spec.accentHex,
-        emissiveIntensity: 1.2,
-      });
-      nodeGroup.add(innerGroup);
-
-      // Subtle glowing halo ring around each node
-      const haloMat = new THREE.MeshBasicMaterial({
-        color: spec.accentHex,
-        transparent: true,
-        opacity: 0.34,
-        side: THREE.DoubleSide,
-      });
-      const haloMesh = new THREE.Mesh(new THREE.TorusGeometry(haloRadius, 0.009, 10, 64), haloMat);
-      haloMesh.rotation.x = Math.PI * 0.42;
-      nodeGroup.add(haloMesh);
-
-      // Invisible generous raycast hit sphere for effortless hovering
-      const hitMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.68, 12, 12),
-        new THREE.MeshBasicMaterial({ visible: false }),
-      );
-      hitMesh.userData.nodeId = spec.id;
-      nodeGroup.add(hitMesh);
-      this.hitMeshes.push(hitMesh);
-
-      root.add(nodeGroup);
-
-      // Projected crisp interactive HTML label pill
-      const labelEl = document.createElement('button');
-      labelEl.type = 'button';
-      labelEl.className = 'v-net3d__pill';
-      labelEl.dataset.nodeId = spec.id;
-      labelEl.style.setProperty('--node-accent', `#${spec.accentHex.toString(16).padStart(6, '0')}`);
-      labelEl.innerHTML = `
-        <span class="v-net3d__pill-dot" aria-hidden="true"></span>
-        <span class="v-net3d__pill-text">
-          <strong class="mono">${spec.label}</strong>
-          <small>${spec.sub[lang]}</small>
-        </span>
-      `;
-      labelEl.addEventListener('pointerenter', () => {
-        this.labelHoveredId = spec.id;
-        this.hintBadge.classList.add('is-dismissed');
-        this.triggerNodeBurst(spec.id);
-      });
-      labelEl.addEventListener('pointerleave', () => {
-        if (this.labelHoveredId === spec.id) this.labelHoveredId = null;
-      });
-      labelEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.triggerNodeBurst(spec.id);
-      });
-      this.labelLayer.appendChild(labelEl);
-
-      this.nodes.set(spec.id, {
-        spec,
-        group: nodeGroup,
-        hitMesh,
-        glassMat,
-        edgeMat,
-        coreMat,
-        haloMesh,
-        haloMat,
-        innerSpin: innerGroup,
-        labelEl,
+      this.nodes.set(meta.id, {
+        meta,
+        ...built,
         basePos,
-        curHighlight: 0.4,
+        baseRot,
+        curFocus: 0.45,
+        curLiftZ: 0,
       });
     });
 
-    // 2. Build 3D Curved Fiber-Optic Paths & Bidirectional Luminous Data Packets
-    const packetGeo = new THREE.CapsuleGeometry(0.017, 0.14, 6, 10);
-    const glowGeo = new THREE.CapsuleGeometry(0.042, 0.24, 6, 10);
+    // 2. Instantiate Multi-Lane Optical Waveguide Buses with Custom GLSL Laser Shaders
+    BUS_SPECS.forEach((bus, busIdx) => {
+      const fromNode = this.nodes.get(bus.from)!;
+      const toNode = this.nodes.get(bus.to)!;
 
-    EDGE_SPECS.forEach((spec) => {
-      const fromNode = this.nodes.get(spec.from)!;
-      const toNode = this.nodes.get(spec.to)!;
+      for (let lane = 0; lane < bus.lanes; lane++) {
+        const laneOffset = bus.lanes > 1 ? lane - (bus.lanes - 1) / 2 : 0;
+        const ox = bus.laneSpread[0] * laneOffset;
+        const oy = bus.laneSpread[1] * laneOffset;
+        const oz = bus.laneSpread[2] * laneOffset;
 
-      const p0 = fromNode.basePos.clone();
-      const p2 = toNode.basePos.clone();
-      const mid = p0.clone().add(p2).multiplyScalar(0.5);
-      mid.x += spec.arcOffset[0];
-      mid.y += spec.arcOffset[1];
-      mid.z += spec.arcOffset[2];
+        const pts: THREE.Vector3[] = [
+          fromNode.basePos.clone().add(new THREE.Vector3(ox, oy, oz - 0.03)),
+          ...bus.waypoints.map(([wx, wy, wz]) => new THREE.Vector3(wx + ox, wy + oy, wz + oz)),
+          toNode.basePos.clone().add(new THREE.Vector3(ox, oy, oz - 0.03)),
+        ];
 
-      const curve = new THREE.CatmullRomCurve3([p0, mid, p2]);
+        const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.35);
+        const coreRadius = bus.primary ? 0.022 : 0.015;
+        const bloomRadius = bus.primary ? 0.056 : 0.038;
+        const coreGeo = new THREE.TubeGeometry(curve, 76, coreRadius, 10, false);
+        const bloomGeo = new THREE.TubeGeometry(curve, 64, bloomRadius, 8, false);
 
-      // Outer translucent glass conduit tube
-      const tubeGeo = new THREE.TubeGeometry(curve, 44, spec.primary ? 0.017 : 0.011, 8, false);
-      const tubeMat = new THREE.MeshBasicMaterial({
-        color: spec.primary ? 0x38bdf8 : 0x64748b,
-        transparent: true,
-        opacity: spec.primary ? 0.24 : 0.13,
-        depthWrite: false,
-      });
-      root.add(new THREE.Mesh(tubeGeo, tubeMat));
+        const dir = lane % 2 === 0 ? 1.0 : -1.0;
+        const phase = (busIdx * 0.23 + lane * 0.37) % 1.0;
+        const baseEnergy = bus.primary ? 0.62 : 0.32;
 
-      // Crisp bright inner core fiber line
-      const pts = curve.getPoints(48);
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      const coreLineMat = new THREE.LineBasicMaterial({
-        color: spec.primary ? 0x7dd3fc : 0x94a3b8,
-        transparent: true,
-        opacity: spec.primary ? 0.52 : 0.24,
-        depthWrite: false,
-      });
-      root.add(new THREE.Line(lineGeo, coreLineMat));
-
-      // Bidirectional glowing data packets streaming along curve
-      const packets: RuntimePacket[] = [];
-      for (let i = 0; i < spec.packetCount; i++) {
-        const dir: 1 | -1 = i % 2 === 0 ? 1 : -1;
-        const pColor = dir === 1 ? fromNode.spec.accentHex : toNode.spec.accentHex;
-
-        const mat = new THREE.MeshBasicMaterial({
-          color: 0xffffff,
+        const coreMat = new THREE.ShaderMaterial({
+          vertexShader: FIBER_VERTEX_SHADER,
+          fragmentShader: FIBER_FRAGMENT_SHADER,
           transparent: true,
-          opacity: 0.95,
           depthWrite: false,
+          uniforms: {
+            uTime: { value: 0 },
+            uSpeed: { value: bus.speed * (0.92 + lane * 0.12) },
+            uDirection: { value: dir },
+            uPhase: { value: phase },
+            uEnergy: { value: baseEnergy },
+            uIsBloom: { value: 0 },
+            uLightMode: { value: 0 },
+            uBaseColor: { value: new THREE.Color(0x334155) },
+            uPulseColor: { value: new THREE.Color(0x38bdf8) },
+            uHotColor: { value: new THREE.Color(0xffffff) },
+          },
         });
-        const mesh = new THREE.Mesh(packetGeo, mat);
 
-        const glowMat = new THREE.MeshBasicMaterial({
-          color: pColor,
+        const bloomMat = new THREE.ShaderMaterial({
+          vertexShader: FIBER_VERTEX_SHADER,
+          fragmentShader: FIBER_FRAGMENT_SHADER,
           transparent: true,
-          opacity: 0.55,
+          depthWrite: false,
           blending: THREE.AdditiveBlending,
-          depthWrite: false,
+          uniforms: {
+            uTime: { value: 0 },
+            uSpeed: { value: bus.speed * (0.92 + lane * 0.12) },
+            uDirection: { value: dir },
+            uPhase: { value: phase },
+            uEnergy: { value: baseEnergy },
+            uIsBloom: { value: 1 },
+            uLightMode: { value: 0 },
+            uBaseColor: { value: new THREE.Color(0x334155) },
+            uPulseColor: { value: new THREE.Color(0x0070f3) },
+            uHotColor: { value: new THREE.Color(0x38bdf8) },
+          },
         });
-        const glowMesh = new THREE.Mesh(glowGeo, glowMat);
-        mesh.add(glowMesh);
-        root.add(mesh);
 
-        packets.push({
-          mesh,
-          mat,
-          glowMesh,
-          glowMat,
-          t: i / spec.packetCount,
-          dir,
-          speedMul: 0.88 + (i % 3) * 0.16,
+        root.add(new THREE.Mesh(coreGeo, coreMat));
+        root.add(new THREE.Mesh(bloomGeo, bloomMat));
+
+        this.fibers.push({
+          from: bus.from,
+          to: bus.to,
+          primary: bus.primary,
+          coreMat,
+          bloomMat,
+          curEnergy: baseEnergy,
+          burst: 0,
         });
       }
-
-      this.edges.push({
-        spec,
-        curve,
-        tubeMat,
-        coreLineMat,
-        packets,
-        curHighlight: spec.primary ? 0.55 : 0.3,
-        burstBoost: 0,
-      });
     });
-
-    // 3. Ambient 3D Spatial Star/Data Particles
-    const pCount = 110;
-    const pPos = new Float32Array(pCount * 3);
-    const pScale = new Float32Array(pCount);
-    const pPhase = new Float32Array(pCount);
-    for (let i = 0; i < pCount; i++) {
-      const r = 1.9 + Math.random() * 1.5;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pPos[i * 3 + 2] = r * Math.cos(phi);
-      pScale[i] = 0.55 + Math.random() * 1.25;
-      pPhase[i] = Math.random() * Math.PI * 2;
-    }
-
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    pGeo.setAttribute('aScale', new THREE.BufferAttribute(pScale, 1));
-    pGeo.setAttribute('aPhase', new THREE.BufferAttribute(pPhase, 1));
-
-    this.particleMat = new THREE.ShaderMaterial({
-      vertexShader: PARTICLE_VERTEX_SHADER,
-      fragmentShader: PARTICLE_FRAGMENT_SHADER,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: {
-        uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-        uColor: { value: new THREE.Color(0x93c5fd) },
-        uOpacity: { value: 0.65 },
-      },
-    });
-    this.particles = new THREE.Points(pGeo, this.particleMat);
-    root.add(this.particles);
   }
 
   private renderFallback() {
     const fallback = document.createElement('div');
     fallback.className = 'v-core3d__fallback';
-    this.wrap.insertBefore(fallback, this.labelLayer);
+    this.wrap.insertBefore(fallback, this.statusPill);
   }
 
-  private triggerNodeBurst(nodeId: NodeId) {
-    this.edges.forEach((edge) => {
-      if (edge.spec.from === nodeId || edge.spec.to === nodeId) {
-        edge.burstBoost = 1.0;
+  private triggerBurst(nodeId: NodeId) {
+    this.fibers.forEach((f) => {
+      if (f.from === nodeId || f.to === nodeId) {
+        f.burst = 1.0;
       }
     });
   }
 
   public setFocusMode(index: number) {
     this.activeFocusMode = Math.max(0, Math.min(2, index));
-    // Pulse the nodes relevant to the selected hero capability
-    const modeTargets: NodeId[] = ['mobile', 'api', 'db'];
-    this.triggerNodeBurst(modeTargets[this.activeFocusMode] || 'api');
+    const map: NodeId[] = ['mobile', 'api', 'db'];
+    this.triggerBurst(map[this.activeFocusMode] || 'api');
+    if (!this.hoveredNodeId) {
+      this.updateTelemetryText(null);
+    }
   }
 
   public redraw() {
     const light = this.isLightTheme();
+    this.updateTelemetryText(this.hoveredNodeId);
+
     this.nodes.forEach((node) => {
-      node.glassMat.color.setHex(light ? 0xe2e8f0 : 0x0b1220);
-      node.glassMat.opacity = light ? 0.78 : 0.66;
-      node.glassMat.emissiveIntensity = light ? 0.14 : 0.26;
+      // Dark obsidian titanium in dark mode, sleek dark slate-graphite hardware in light mode (high contrast!)
+      if (node.chassisMats[0]) {
+        node.chassisMats[0].color.setHex(light ? 0x1e293b : 0x131823);
+      }
+      if (node.chassisMats[1]) {
+        node.chassisMats[1].color.setHex(light ? 0x94a3b8 : 0x64748b);
+      }
     });
 
-    this.edges.forEach((edge) => {
-      edge.packets.forEach((p) => {
-        p.mat.color.setHex(light ? 0x0f172a : 0xffffff);
-        p.glowMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-        p.glowMat.needsUpdate = true;
-      });
+    this.fibers.forEach((f) => {
+      f.coreMat.uniforms.uLightMode.value = light ? 1.0 : 0.0;
+      f.coreMat.uniforms.uBaseColor.value.setHex(light ? 0x94a3b8 : 0x334155);
+      f.coreMat.uniforms.uPulseColor.value.setHex(light ? 0x0070f3 : 0x38bdf8);
+      f.coreMat.uniforms.uHotColor.value.setHex(light ? 0x0284c7 : 0xffffff);
+
+      f.bloomMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      f.bloomMat.uniforms.uPulseColor.value.setHex(0x0070f3);
+      f.bloomMat.needsUpdate = true;
     });
 
-    if (this.baseRingMat) {
-      this.baseRingMat.color.setHex(light ? 0x0070f3 : 0x38bdf8);
-      this.baseRingMat.opacity = light ? 0.18 : 0.16;
-    }
-
-    if (this.particleMat) {
-      this.particleMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-      this.particleMat.uniforms.uColor.value.setHex(light ? 0x0070f3 : 0x93c5fd);
-      this.particleMat.uniforms.uOpacity.value = light ? 0.45 : 0.65;
-      this.particleMat.needsUpdate = true;
+    if (this.backplaneMat) {
+      this.backplaneMat.color.setHex(light ? 0x94a3b8 : 0x475569);
+      this.backplaneMat.opacity = light ? 0.35 : 0.26;
     }
 
     if (this.reduced) {
@@ -784,14 +1401,12 @@ export class SystemNetwork3D {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
 
-    // Fit full 4-node glass topology + floating labels comfortably across aspect ratios
-    const aspectScale = w < 360 ? 1.24 : w / h < 0.92 ? 1.15 : 1.0;
-    this.camera.position.z = 6.95 * aspectScale;
+    // Ensure full 4-module hardware constellation never clips on narrow viewports
+    const aspect = w / h;
+    const pullBack = aspect < 0.85 ? 1.28 : aspect < 1.02 ? 1.14 : 1.04;
+    this.camera.position.z = 7.75 * pullBack;
     this.camera.updateProjectionMatrix();
 
-    if (this.particleMat) {
-      this.particleMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
-    }
     if (this.reduced) {
       this.renderSingleFrame(0);
     }
@@ -812,20 +1427,21 @@ export class SystemNetwork3D {
 
   private onCanvasPointerLeave = () => {
     this.isPointerOverCanvas = false;
-    this.raycastHoveredId = null;
+    if (this.hoveredNodeId !== null) {
+      this.hoveredNodeId = null;
+      this.updateTelemetryText(null);
+    }
     this.mouseNdc.set(-99, -99);
     this.wrap.classList.remove('is-node-hover');
   };
 
   private onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if ((e.target as HTMLElement | null)?.closest('.v-net3d__pill')) return;
     this.isDragging = true;
     this.dragStartX = e.clientX;
     this.dragStartY = e.clientY;
     this.dragMoved = 0;
     this.wrap.classList.add('is-grabbing');
-    this.hintBadge.classList.add('is-dismissed');
   };
 
   private onDragMove = (e: PointerEvent) => {
@@ -836,10 +1452,10 @@ export class SystemNetwork3D {
     this.dragStartY = e.clientY;
     this.dragMoved += Math.abs(dx) + Math.abs(dy);
 
-    this.velRotY = dx * 0.008;
-    this.velRotX = dy * 0.007;
-    this.dragRotY += this.velRotY;
-    this.dragRotX = Math.max(-0.85, Math.min(0.85, this.dragRotX + this.velRotX));
+    this.velRotY = dx * 0.0075;
+    this.velRotX = dy * 0.0065;
+    this.dragRotY = Math.max(-0.85, Math.min(0.85, this.dragRotY + this.velRotY));
+    this.dragRotX = Math.max(-0.65, Math.min(0.65, this.dragRotX + this.velRotX));
   };
 
   private onPointerUp = () => {
@@ -847,14 +1463,7 @@ export class SystemNetwork3D {
     this.isDragging = false;
     this.wrap.classList.remove('is-grabbing');
     if (this.dragMoved < 10) {
-      const hovered = this.getEffectiveHoveredNode();
-      if (hovered) {
-        this.triggerNodeBurst(hovered);
-      } else {
-        // Click anywhere in network sends a system-wide data burst from API hub
-        this.triggerNodeBurst('api');
-        this.velRotY += 0.045;
-      }
+      this.triggerBurst(this.hoveredNodeId || 'api');
     }
   };
 
@@ -898,201 +1507,147 @@ export class SystemNetwork3D {
   private renderSingleFrame(dt: number) {
     if (!this.renderer || !this.scene || !this.camera || !this.rootGroup) return;
 
-    const light = this.isLightTheme();
     this.simTime += dt;
     this.introProgress = Math.min(1, this.introProgress + dt * 1.4);
 
-    // Smooth pointer parallax & drag inertia
     this.curPointerX += (this.pointerX - this.curPointerX) * Math.min(1, dt * 6.5);
     this.curPointerY += (this.pointerY - this.curPointerY) * Math.min(1, dt * 6.5);
-    this.curScroll += (this.scrollProgress - this.curScroll) * Math.min(1, dt * 7);
+    this.curScroll += (this.scrollProgress - this.curScroll) * Math.min(1, dt * 7.0);
 
     if (!this.isDragging) {
-      this.dragRotY += this.velRotY;
-      this.dragRotX = Math.max(-0.85, Math.min(0.85, this.dragRotX + this.velRotX));
-      this.velRotX *= Math.pow(0.06, dt);
-      this.velRotY *= Math.pow(0.06, dt);
-      this.dragRotX *= Math.pow(0.5, dt);
+      this.dragRotY = Math.max(-0.85, Math.min(0.85, this.dragRotY + this.velRotY));
+      this.dragRotX = Math.max(-0.65, Math.min(0.65, this.dragRotX + this.velRotX));
+      this.velRotX *= Math.pow(0.05, dt);
+      this.velRotY *= Math.pow(0.05, dt);
+      // Smooth elastic return toward architectural front-isometric viewing angle
+      this.dragRotX *= Math.pow(0.45, dt);
+      this.dragRotY *= Math.pow(0.45, dt);
     }
 
     const t = this.simTime;
     const introEase = 1 - Math.pow(1 - this.introProgress, 3);
-    const scale = (0.86 + 0.14 * introEase) * (1 - this.curScroll * 0.12);
+    const scale = (0.88 + 0.12 * introEase) * (1 - this.curScroll * 0.12);
 
-    // Continuous living 3D orbital sway + strong interactive mouse perspective shift
+    // Continuous smooth orbital sway + responsive 3D mouse perspective
     this.rootGroup.scale.setScalar(scale);
-    this.rootGroup.position.y = Math.sin(t * 1.15) * 0.08 - this.curScroll * 0.4;
+    this.rootGroup.position.y = Math.sin(t * 1.1) * 0.06 - this.curScroll * 0.38;
     this.rootGroup.rotation.y =
-      Math.sin(t * 0.42) * 0.28 + this.curPointerX * 0.52 + this.dragRotY + this.curScroll * 0.55;
+      Math.sin(t * 0.55) * 0.18 + this.curPointerX * 0.44 + this.dragRotY + this.curScroll * 0.35;
     this.rootGroup.rotation.x =
-      Math.cos(t * 0.36) * 0.1 + this.curPointerY * 0.34 + this.dragRotX + (1 - introEase) * 0.35;
+      0.06 + Math.cos(t * 0.46) * 0.08 + this.curPointerY * 0.28 + this.dragRotX + (1 - introEase) * 0.3;
 
-    // Subtle camera perspective offset reacting to mouse
-    this.camera.position.x = this.curPointerX * 0.38;
-    this.camera.position.y = 0.08 - this.curPointerY * 0.26;
-    this.camera.lookAt(0, -0.02, 0);
+    this.camera.position.x = this.curPointerX * 0.32;
+    this.camera.position.y = 0.05 - this.curPointerY * 0.22;
+    this.camera.lookAt(0, -0.06, 0);
 
-    // Subtle continuous spin on architectural frame rings
-    if (this.baseRingGroup) {
-      this.baseRingGroup.rotation.z = t * 0.18;
-      this.baseRingGroup.rotation.y = -t * 0.14;
-    }
-
-    // Raycast against 3D glass nodes when pointer is over the canvas
+    // Raycast hover detection on the 4 hardware modules
     if (this.isPointerOverCanvas && !this.isDragging) {
       this.raycaster.setFromCamera(this.mouseNdc, this.camera);
       const hits = this.raycaster.intersectObjects(this.hitMeshes, false);
-      const hitNodeId = (hits[0]?.object?.userData?.nodeId as NodeId | undefined) || null;
-      if (hitNodeId !== this.raycastHoveredId) {
-        this.raycastHoveredId = hitNodeId;
-        if (hitNodeId) {
-          this.hintBadge.classList.add('is-dismissed');
-          this.triggerNodeBurst(hitNodeId);
-        }
+      const hitId = (hits[0]?.object?.userData?.nodeId as NodeId | undefined) || null;
+      if (hitId !== this.hoveredNodeId) {
+        this.hoveredNodeId = hitId;
+        this.updateTelemetryText(hitId);
+        if (hitId) this.triggerBurst(hitId);
       }
-      this.wrap.classList.toggle('is-node-hover', Boolean(hitNodeId));
+      this.wrap.classList.toggle('is-node-hover', Boolean(hitId));
     }
 
-    const hoveredId = this.getEffectiveHoveredNode();
-    const smooth = Math.min(1, dt * 8.0);
+    const hovered = this.hoveredNodeId;
+    const smooth = Math.min(1, dt * 8.5);
 
-    // Compute which nodes are connected to the hovered node
-    const connectedNodes = new Set<NodeId>();
-    if (hoveredId) {
-      connectedNodes.add(hoveredId);
-      this.edges.forEach((edge) => {
-        if (edge.spec.from === hoveredId) connectedNodes.add(edge.spec.to);
-        if (edge.spec.to === hoveredId) connectedNodes.add(edge.spec.from);
+    const linkedSet = new Set<NodeId>();
+    if (hovered) {
+      linkedSet.add(hovered);
+      BUS_SPECS.forEach((b) => {
+        if (b.from === hovered) linkedSet.add(b.to);
+        if (b.to === hovered) linkedSet.add(b.from);
       });
     }
 
-    // Update each 3D glass node (levitation, inner animation, glow emphasis)
-    const width = this.wrap.clientWidth || 400;
-    const height = this.wrap.clientHeight || 400;
-
+    // Update 4 Hardware Modules (subtle float, Z-elevation on hover, OLED & rim intensity)
     this.nodes.forEach((node) => {
-      const id = node.spec.id;
-      const isHovered = hoveredId === id;
-      const isConnected = hoveredId !== null && connectedNodes.has(id);
-      const isFocusHighlight =
-        hoveredId === null &&
+      const id = node.meta.id;
+      const isHovered = hovered === id;
+      const isLinked = hovered !== null && linkedSet.has(id);
+      const isCapTarget =
+        hovered === null &&
         ((this.activeFocusMode === 0 && (id === 'mobile' || id === 'api')) ||
           (this.activeFocusMode === 1 && (id === 'api' || id === 'db')) ||
           (this.activeFocusMode === 2 && (id === 'mobile' || id === 'db' || id === 'web')));
 
-      const targetHighlight = isHovered ? 1.0 : isConnected ? 0.72 : hoveredId ? 0.16 : isFocusHighlight ? 0.65 : 0.42;
-      node.curHighlight += (targetHighlight - node.curHighlight) * smooth;
+      const targetFocus = isHovered ? 1.0 : isLinked ? 0.68 : hovered !== null ? 0.14 : isCapTarget ? 0.74 : 0.5;
+      const targetLift = isHovered ? 0.3 : isLinked ? 0.07 : 0;
 
-      // Continuous individual floating + gentle self-rotation
-      const floatY = Math.sin(t * 1.45 + node.spec.floatPhase) * 0.085;
-      node.group.position.set(node.basePos.x, node.basePos.y + floatY, node.basePos.z);
+      node.curFocus += (targetFocus - node.curFocus) * smooth;
+      node.curLiftZ += (targetLift - node.curLiftZ) * smooth;
 
-      const hoverScale = 1 + node.curHighlight * 0.12 + (isHovered ? 0.08 : 0);
-      node.group.scale.setScalar(hoverScale);
+      const floatY = Math.sin(t * 1.35 + node.meta.floatPhase) * 0.05;
+      node.group.position.set(node.basePos.x, node.basePos.y + floatY, node.basePos.z + node.curLiftZ);
 
-      // Unique subtle continuous rotation inside each architectural node
-      node.innerSpin.rotation.y = t * (id === 'api' ? 1.15 : 0.55) + node.spec.floatPhase;
-      if (id === 'api') {
-        node.innerSpin.rotation.x = Math.sin(t * 0.9) * 0.45;
+      // Livelier 3D multi-axis micro-tilt so specular studio reflections glide across beveled titanium & glass
+      node.group.rotation.set(
+        node.baseRot.x + Math.sin(t * 0.95 + node.meta.floatPhase) * 0.055,
+        node.baseRot.y + Math.cos(t * 0.82 + node.meta.floatPhase) * 0.075,
+        node.baseRot.z,
+      );
+
+      const s = 1 + (isHovered ? 0.065 : 0);
+      node.group.scale.setScalar(node.group.scale.x + (s - node.group.scale.x) * smooth);
+
+      if (node.screenMat) {
+        node.screenMat.emissiveIntensity = 0.24 + node.curFocus * 0.82;
       }
 
-      // Halo ring continuous spin + glow
-      node.haloMesh.rotation.z = t * (0.7 + node.curHighlight * 0.9);
-      node.haloMesh.scale.setScalar(1 + Math.sin(t * 2.2 + node.spec.floatPhase) * 0.05 + (isHovered ? 0.14 : 0));
-      node.haloMat.opacity = 0.18 + node.curHighlight * 0.68;
+      if (node.floatGlass) {
+        if (id === 'api') {
+          node.floatGlass.rotation.z = t * 1.1;
+          node.floatGlass.position.z = 0.18 + Math.sin(t * 2.0) * 0.02 + (isHovered ? 0.05 : 0);
+        } else {
+          node.floatGlass.position.z = 0.12 + Math.sin(t * 1.8 + node.meta.floatPhase) * 0.018 + (isHovered ? 0.055 : 0);
+        }
+      }
 
-      // Glass shell & crystalline edge luminescence
-      node.glassMat.emissiveIntensity = (light ? 0.08 : 0.16) + node.curHighlight * (light ? 0.34 : 0.68);
-      node.edgeMat.opacity = 0.25 + node.curHighlight * 0.75;
+      node.auraMat.opacity = isHovered ? 0.52 : isLinked ? 0.18 : 0.04;
 
-      // Project 3D node position to 2D crisp HUD pill coordinates
-      node.group.updateWorldMatrix(true, false);
-      this.projVec.set(0, node.spec.labelOffsetY, 0).applyMatrix4(node.group.matrixWorld).project(this.camera!);
-      const sx = (this.projVec.x * 0.5 + 0.5) * width;
-      const sy = (-this.projVec.y * 0.5 + 0.5) * height;
-
-      // Clamp gracefully inside viewport bounds so pills never clip
-      const clampedX = Math.max(66, Math.min(width - 66, sx));
-      const clampedY = Math.max(26, Math.min(height - 46, sy));
-
-      node.labelEl.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      node.labelEl.classList.toggle('is-active', isHovered);
-      node.labelEl.classList.toggle('is-linked', !isHovered && isConnected);
-      node.labelEl.classList.toggle('is-dim', hoveredId !== null && !isConnected);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 3.0 + node.meta.floatPhase);
+      node.rimMats.forEach((rm) => {
+        rm.opacity = 0.16 + node.curFocus * 0.78 + pulse * 0.1;
+      });
     });
 
-    // Update all 3D curved fiber paths & continuously moving luminous data packets
-    this.edges.forEach((edge) => {
-      const isEdgeLinked =
-        hoveredId !== null && (edge.spec.from === hoveredId || edge.spec.to === hoveredId);
+    // Update Optical Waveguide Shaders (continuous photonic pulses + route illumination on hover)
+    this.fibers.forEach((f) => {
+      const isRouteActive = hovered !== null && (f.from === hovered || f.to === hovered);
       const isModeActive =
-        hoveredId === null &&
-        ((this.activeFocusMode === 0 && (edge.spec.from === 'mobile' || edge.spec.to === 'mobile')) ||
-          (this.activeFocusMode === 1 && edge.spec.primary) ||
-          (this.activeFocusMode === 2 &&
-            (edge.spec.id === 'mobile-db' || edge.spec.id === 'api-db' || edge.spec.id === 'web-api')));
+        hovered === null &&
+        ((this.activeFocusMode === 0 && (f.from === 'mobile' || f.to === 'mobile')) ||
+          (this.activeFocusMode === 1 && f.primary) ||
+          (this.activeFocusMode === 2 && (f.to === 'db' || f.from === 'web')));
 
-      const targetHL = isEdgeLinked
-        ? 1.0
-        : hoveredId !== null
-          ? 0.08
+      const targetE = isRouteActive
+        ? 1.15
+        : hovered !== null
+          ? 0.03
           : isModeActive
-            ? 0.72
-            : edge.spec.primary
-              ? 0.52
+            ? 0.82
+            : f.primary
+              ? 0.58
               : 0.28;
 
-      edge.curHighlight += (targetHL - edge.curHighlight) * smooth;
-      edge.burstBoost = Math.max(0, edge.burstBoost - dt * 1.4);
+      f.curEnergy += (targetE - f.curEnergy) * smooth;
+      f.burst = Math.max(0, f.burst - dt * 1.5);
 
-      const energy = Math.min(1.25, edge.curHighlight + edge.burstBoost * 0.5);
-
-      edge.tubeMat.opacity = 0.04 + energy * (light ? 0.36 : 0.44);
-      edge.coreLineMat.opacity = 0.08 + energy * (light ? 0.72 : 0.88);
-      if (isEdgeLinked) {
-        const activeHex = this.nodes.get(hoveredId!)!.spec.accentHex;
-        edge.tubeMat.color.setHex(activeHex);
-        edge.coreLineMat.color.setHex(light ? activeHex : 0xffffff);
-      } else {
-        edge.tubeMat.color.setHex(edge.spec.primary ? 0x38bdf8 : 0x64748b);
-        edge.coreLineMat.color.setHex(edge.spec.primary ? (light ? 0x0070f3 : 0x7dd3fc) : 0x94a3b8);
-      }
-
-      // Advance every luminous data packet smoothly along the 3D spline
-      const speedFactor = (0.72 + energy * 1.15) * (this.activeFocusMode === 2 ? 1.28 : 1.0);
-      for (const p of edge.packets) {
-        p.t += dt * edge.spec.speed * p.speedMul * speedFactor * p.dir;
-        if (p.t > 1) p.t -= 1;
-        if (p.t < 0) p.t += 1;
-
-        edge.curve.getPointAt(p.t, this.tempPos);
-        edge.curve.getTangentAt(p.t, this.tempTan).normalize();
-        if (p.dir === -1) this.tempTan.negate();
-
-        p.mesh.position.copy(this.tempPos);
-        p.mesh.quaternion.setFromUnitVectors(this.packetAxis, this.tempTan);
-
-        const pScale = 0.65 + energy * 0.68;
-        p.mesh.scale.set(pScale, pScale * (1 + energy * 0.35), pScale);
-
-        // Fade softly right at node entry/exit
-        const endFade = Math.sin(p.t * Math.PI);
-        p.mat.opacity = Math.min(1, (0.2 + energy * 0.85) * Math.pow(endFade, 0.35));
-        p.glowMat.opacity = Math.min(0.95, (0.14 + energy * 0.72) * Math.pow(endFade, 0.35));
-      }
+      const totalE = Math.min(1.4, f.curEnergy + f.burst * 0.5);
+      f.coreMat.uniforms.uTime.value = t;
+      f.coreMat.uniforms.uEnergy.value = totalE;
+      f.bloomMat.uniforms.uTime.value = t;
+      f.bloomMat.uniforms.uEnergy.value = totalE;
     });
 
-    if (this.particles && this.particleMat) {
-      this.particles.rotation.y = t * 0.14;
-      this.particles.rotation.x = Math.sin(t * 0.28) * 0.15;
-      this.particleMat.uniforms.uTime.value = t * 1.3;
-    }
-
-    // Breathing background aura
-    const gx = (this.curPointerX * 18 + Math.sin(t * 0.9) * 8).toFixed(1);
-    const gy = (this.curPointerY * 14 + Math.cos(t * 0.75) * 8).toFixed(1);
-    const auraScale = (1 + Math.sin(t * 1.5) * 0.06 + (hoveredId ? 0.08 : 0)).toFixed(3);
-    this.glowBack.style.transform = `translate3d(${gx}px, ${gy}px, 0) scale(${auraScale})`;
+    const gx = (this.curPointerX * 16 + Math.sin(t * 0.85) * 6).toFixed(1);
+    const gy = (this.curPointerY * 12 + Math.cos(t * 0.75) * 6).toFixed(1);
+    this.glowBack.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
 
     this.renderer.render(this.scene, this.camera);
   }
@@ -1119,6 +1674,7 @@ export class SystemNetwork3D {
       else if (mat) mat.dispose();
     });
 
+    this.generatedTextures.forEach((tex) => tex.dispose());
     this.envRenderTarget?.dispose();
     this.pmremGenerator?.dispose();
     this.renderer?.dispose();
