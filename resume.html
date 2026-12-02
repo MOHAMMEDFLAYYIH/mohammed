@@ -1,179 +1,155 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en" dir="ltr" class="dark-theme">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Mohammed Ihsan Flayyih</title>
+    <meta
+      name="description"
+      content="Resume of Mohammed Ihsan Flayyih, Flutter developer and Computer Engineering student in Baghdad."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="resumeHeaderSlot"></div>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Resume — Mohammed Ihsan</title>
-  <meta name="description"
-    content="Resume of Mohammed Ihsan, Flutter developer and Computer Engineering student in Baghdad. Flutter, Dart, Supabase, Firebase, Clean Architecture." />
-  <meta name="theme-color" content="#05060a" />
-  <link rel="canonical" href="https://mohammed-ihsan-cv.pages.dev/resume.html" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v9.css?v=9.0" />
-</head>
-
-<body class="resume-body">
-  <header class="case-nav no-print">
-    <div class="container case-nav-inner">
-      <a href="index.html" class="brand"><span class="brand-name">Ihsan<span class="dot">.</span></span></a>
-      <nav class="case-nav-links">
-        <a href="index.html#work">Work</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#notes">Notes</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <div class="case-nav-actions">
-        <button class="btn btn-sm btn-ghost" onclick="window.print()">
-          <span class="icon" data-icon="printer"></span>
-          <span>Print / PDF</span>
-        </button>
-        <a href="MOHAMMED%20FLAYYIH.CV%20.docx" download class="btn btn-dark btn-sm">
-          <span class="icon" data-icon="download"></span>
-          <span>Download DOCX</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="resume-main container">
-    <header class="resume-head">
-      <span class="kicker"><span class="dot"></span>Resume · 2026</span>
-      <h1 class="resume-name">Mohammed Ihsan</h1>
-      <p class="resume-role">Flutter Developer · Mobile Application Developer</p>
-      <div class="resume-contact">
-        <span>Baghdad, Iraq</span>
-        <a href="tel:+9647755332607">+964 775 533 2607</a>
-        <a href="mailto:mohammedihsanflayyih@gmail.com">mohammedihsanflayyih@gmail.com</a>
-        <a href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener">github.com/MOHAMMEDFLAYYIH</a>
-        <a href="https://www.linkedin.com/in/mohammed-flayyih-947045259/" target="_blank"
-          rel="noopener">linkedin.com/in/mohammed-flayyih</a>
-      </div>
-      <div class="resume-actions no-print">
-        <a href="index.html#work" class="btn btn-ghost">
-          <span class="icon" data-icon="arrow-up-right"></span>
-          <span>Selected work</span>
-        </a>
-        <a href="index.html#contact" class="btn btn-ghost">
-          <span class="icon" data-icon="mail"></span>
-          <span>Contact</span>
-        </a>
-      </div>
-    </header>
-
-    <section class="resume-section">
-      <h2>Professional summary</h2>
-      <p>Flutter developer and Computer Engineering student specializing in high-performance cross-platform mobile
-        applications. Experienced in Clean Architecture, SOLID principles, and offline-first design with Dart,
-        Supabase, and Firebase. Skilled at turning complex Figma designs into pixel-perfect, responsive UIs, managing
-        state with BLoC/Cubit, and using AI-assisted workflows to ship reliable products faster.</p>
-    </section>
-
-    <section class="resume-section">
-      <h2>Technical skills</h2>
-      <dl class="resume-skills">
-        <dt>Language</dt>
-        <dd>Dart</dd>
-        <dt>Framework</dt>
-        <dd>Flutter · BLoC / Cubit · GetX</dd>
-        <dt>Backend &amp; storage</dt>
-        <dd>Supabase · Firebase · Hive · REST APIs</dd>
-        <dt>Architecture</dt>
-        <dd>Clean Architecture · SOLID · Offline-first design</dd>
-        <dt>Tools</dt>
-        <dd>Git / GitHub · VS Code · Postman · Figma</dd>
-        <dt>Other</dt>
-        <dd>Figma-to-Flutter UI · Agile · AI-assisted development</dd>
-      </dl>
-    </section>
-
-    <section class="resume-section">
-      <h2>Selected projects</h2>
-
-      <article class="resume-project">
-        <h3>Mostar <span class="resume-ar">مسطر</span></h3>
-        <p class="meta">Construction project management · Flutter · Supabase · Clean Architecture · 2024</p>
-        <ul>
-          <li>Built a full construction management app with a cost calculator, labor directory, and materials catalog.</li>
-          <li>Applied Clean Architecture for long-term scalability; used Supabase for the backend, including secured
-            wallet transactions and storage bucket policies.</li>
-        </ul>
-      </article>
-
-      <article class="resume-project">
-        <h3>NewsLingo</h3>
-        <p class="meta">English learning for Arabic speakers · Flutter · Hive · BLoC/Cubit · 2024</p>
-        <ul>
-          <li>Built a language-learning app that teaches English through real news articles, with a complete Arabic RTL
-            interface.</li>
-          <li>Implemented an offline-first architecture with Hive and predictable state management with BLoC/Cubit.</li>
-        </ul>
-      </article>
-
-      <article class="resume-project">
-        <h3>SplitEase</h3>
-        <p class="meta">Bill splitting · Flutter · Hive · Bento Grid · 2024</p>
-        <ul>
-          <li>Designed a modern Bento Grid interface with light, dark, and AMOLED theme variants.</li>
-          <li>Built local-first persistence with Hive and added multi-currency support.</li>
-        </ul>
-      </article>
-
-      <article class="resume-project">
-        <h3>Meney</h3>
-        <p class="meta">Personal finance · Flutter · Supabase · Realtime · 2023</p>
-        <ul>
-          <li>Integrated Supabase as the backend for real-time data management and syncing.</li>
-          <li>Built expense and income tracking with flexible categories and budget views.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="resume-section">
-      <h2>Education</h2>
-      <div class="resume-edu">
+    <main class="resume-wrap v-spotlight">
+      <header class="resume-head">
         <div>
-          <strong>B.Sc. Computer Engineering</strong>
-          <p>University of Technology, Baghdad</p>
+          <div class="resume-kicker">RESUME · 2026</div>
+          <h1 class="resume-name">Mohammed Ihsan Flayyih</h1>
+          <p class="resume-role">Flutter Developer · Mobile Application Developer</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            <button type="button" class="v-btn-sm-solid" id="printResumeBtn">Print / PDF</button>
+            <a class="v-btn-sm-ghost" href="/assets/cv/Mohammed-Ihsan-CV.docx" download>Download DOCX ↓</a>
+          </div>
         </div>
-        <span>Third-year student · Expected June 2027</span>
-      </div>
-    </section>
+        <div class="resume-contacts">
+          <span>Baghdad, Iraq (UTC+3)</span>
+          <a href="tel:+9647755332607">+964 775 533 2607</a>
+          <a href="mailto:mohammedihsanflayyih@gmail.com">mohammedihsanflayyih@gmail.com</a>
+          <a href="https://github.com/MOHAMMEDFLAYYIH" target="_blank" rel="noopener noreferrer">github.com/MOHAMMEDFLAYYIH</a>
+          <a href="https://www.linkedin.com/in/mohammed-flayyih-947045259/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohammed-flayyih</a>
+        </div>
+      </header>
 
-    <section class="resume-section">
-      <h2>Certifications</h2>
-      <div class="resume-edu">
+      <section class="resume-block">
+        <h2 class="resume-block__title">Summary</h2>
+        <p style="font-size:14.5px;line-height:1.75;color:var(--ds-gray-900);">
+          Flutter developer and Computer Engineering student specializing in high-performance cross-platform mobile
+          applications. Experienced in Clean Architecture, SOLID principles, and offline-first design with Dart,
+          Supabase, and Firebase. Skilled at turning complex Figma designs into pixel-perfect, responsive UIs,
+          managing state with BLoC/Cubit, and using AI-assisted workflows to ship reliable products faster.
+        </p>
+      </section>
+
+      <section class="resume-block">
+        <h2 class="resume-block__title">Technical Skills</h2>
+        <div class="resume-skills">
+          <div class="resume-skills__row"><strong>Language</strong><span>Dart</span></div>
+          <div class="resume-skills__row"><strong>Framework</strong><span>Flutter · BLoC / Cubit · GetX</span></div>
+          <div class="resume-skills__row"><strong>Backend &amp; Storage</strong><span>Supabase · Firebase · Hive · REST APIs</span></div>
+          <div class="resume-skills__row"><strong>Architecture</strong><span>Clean Architecture · SOLID · Offline-first design</span></div>
+          <div class="resume-skills__row"><strong>Tools</strong><span>Git / GitHub · VS Code · Postman · Figma</span></div>
+          <div class="resume-skills__row"><strong>Other</strong><span>Figma-to-Flutter UI · Agile · AI-assisted development</span></div>
+        </div>
+      </section>
+
+      <section class="resume-block">
+        <h2 class="resume-block__title">Selected Projects</h2>
         <div>
-          <strong>Mobile App Development Capstone</strong>
-          <p>Meta · Coursera</p>
+          <article class="resume-project">
+            <div class="resume-project__top">
+              <a class="resume-project__name" href="/work/mostar.html">Mostar مسطر ↗</a>
+              <span class="resume-project__meta">Construction Management · Flutter · Supabase · Clean Architecture · 2024</span>
+            </div>
+            <ul>
+              <li>Built a full construction management app with a cost calculator, labor directory, and materials catalog.</li>
+              <li>Applied Clean Architecture for long-term scalability; used Supabase for the backend, including secured wallet transactions and storage bucket policies.</li>
+            </ul>
+          </article>
+
+          <article class="resume-project">
+            <div class="resume-project__top">
+              <a class="resume-project__name" href="/work/newslingo.html">NewsLingo ↗</a>
+              <span class="resume-project__meta">English Learning for Arabic Speakers · Flutter · Hive · BLoC/Cubit · 2024</span>
+            </div>
+            <ul>
+              <li>Built a language-learning app that teaches English through real news articles, with a complete Arabic RTL interface.</li>
+              <li>Implemented an offline-first architecture with Hive and predictable state management with BLoC/Cubit.</li>
+            </ul>
+          </article>
+
+          <article class="resume-project">
+            <div class="resume-project__top">
+              <a class="resume-project__name" href="/work/splitease.html">SplitEase ↗</a>
+              <span class="resume-project__meta">Bill Splitting · Flutter · Hive · Bento Grid · 2024</span>
+            </div>
+            <ul>
+              <li>Designed a modern Bento Grid interface with light, dark, and AMOLED theme variants.</li>
+              <li>Built local-first persistence with Hive and added multi-currency support.</li>
+            </ul>
+          </article>
+
+          <article class="resume-project">
+            <div class="resume-project__top">
+              <a class="resume-project__name" href="/work/meney.html">Meney ↗</a>
+              <span class="resume-project__meta">Personal Finance · Flutter · Supabase · Realtime · 2023</span>
+            </div>
+            <ul>
+              <li>Integrated Supabase as the backend for real-time data management and syncing.</li>
+              <li>Built expense and income tracking with flexible categories and budget views.</li>
+            </ul>
+          </article>
         </div>
-        <span>June 9, 2025</span>
-      </div>
-      <div class="resume-edu" style="margin-top:14px">
+      </section>
+
+      <section class="resume-block">
+        <h2 class="resume-block__title">Education</h2>
         <div>
-          <strong>Flutter &amp; Dart: Developing iOS, Android, and Mobile Apps</strong>
-          <p>Google · Coursera</p>
+          <div style="font-weight:500;font-size:15px;">B.Sc. Computer Engineering</div>
+          <div style="color:var(--ds-gray-900);font-size:14px;">University of Technology, Baghdad</div>
+          <div class="mono" style="font-size:12px;color:var(--ds-gray-800);margin-top:4px;">Third-year student · Expected June 2027</div>
         </div>
-        <span>May 31, 2025</span>
-      </div>
-    </section>
+      </section>
 
-    <section class="resume-section" style="border-bottom:0">
-      <h2>Languages</h2>
-      <dl class="resume-skills">
-        <dt>Arabic</dt>
-        <dd>Native</dd>
-        <dt>English</dt>
-        <dd>Good · technical proficiency</dd>
-        <dt>German</dt>
-        <dd>Learning · working toward B2</dd>
-      </dl>
-    </section>
-  </main>
-</body>
+      <section class="resume-block">
+        <h2 class="resume-block__title">Certifications</h2>
+        <div style="display:grid;gap:14px;">
+          <div>
+            <a href="https://coursera.org/share/dfed3e7c7d3f510a9be678e4610cbf7c" target="_blank" rel="noopener noreferrer" style="font-weight:500;">
+              Mobile App Development Capstone ↗
+            </a>
+            <div class="mono" style="font-size:12px;color:var(--ds-gray-800);">Meta · Coursera · June 9, 2025</div>
+          </div>
+          <div>
+            <a href="https://coursera.org/share/eef297d024c5c0b483ad6574677da0d9" target="_blank" rel="noopener noreferrer" style="font-weight:500;">
+              Flutter &amp; Dart: Developing iOS, Android, and Mobile Apps ↗
+            </a>
+            <div class="mono" style="font-size:12px;color:var(--ds-gray-800);">Google · Coursera · May 31, 2025</div>
+          </div>
+        </div>
+      </section>
 
+      <section class="resume-block">
+        <h2 class="resume-block__title">Languages</h2>
+        <div class="resume-skills">
+          <div class="resume-skills__row"><strong>Arabic</strong><span>Native</span></div>
+          <div class="resume-skills__row"><strong>English</strong><span>Good · technical proficiency</span></div>
+          <div class="resume-skills__row"><strong>German</strong><span>Learning · working toward B2</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="resumeFooterSlot"></div>
+
+    <script type="module" src="/src/resume.ts"></script>
+  </body>
 </html>

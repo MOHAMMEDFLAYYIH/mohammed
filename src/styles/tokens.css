@@ -1,0 +1,72 @@
+/* ==========================================================================
+   EXACT VERCEL.COM GEIST DESIGN SYSTEM TOKENS (2026)
+   Default: .dark-theme (#000000 void), switchable via footer radio to .light-theme
+   ========================================================================== */
+:root,
+.dark-theme {
+  --ds-background-200: #000000;
+  --ds-background-100: #0a0a0a;
+  --ds-gray-100: #1a1a1a;
+  --ds-gray-200: #1f1f1f;
+  --ds-gray-300: #292929;
+  --ds-gray-400: #2e2e2e;
+  --ds-gray-500: #454545;
+  --ds-gray-600: #878787;
+  --ds-gray-700: #8f8f8f;
+  --ds-gray-800: #7d7d7d;
+  --ds-gray-900: #a1a1a1;
+  --ds-gray-1000: #ededed;
+
+  --ds-gray-alpha-100: rgba(255, 255, 255, 0.06);
+  --ds-gray-alpha-200: rgba(255, 255, 255, 0.09);
+  --ds-gray-alpha-300: rgba(255, 255, 255, 0.13);
+  --ds-gray-alpha-400: rgba(255, 255, 255, 0.14);
+
+  --ds-blue-700: #0070f3;
+  --ds-blue-glow: rgba(0, 112, 243, 0.24);
+  --ds-window-fade: linear-gradient(180deg, rgba(0, 0, 0, 0) 48%, #000000 100%);
+  color-scheme: dark;
+}
+
+.light-theme {
+  --ds-background-200: #ffffff;
+  --ds-background-100: #fafafa;
+  --ds-gray-100: #f2f2f2;
+  --ds-gray-200: #ebebeb;
+  --ds-gray-300: #e6e6e6;
+  --ds-gray-400: #e3e3e3;
+  --ds-gray-500: #c9c9c9;
+  --ds-gray-600: #a8a8a8;
+  --ds-gray-700: #8f8f8f;
+  --ds-gray-800: #7d7d7d;
+  --ds-gray-900: #666666;
+  --ds-gray-1000: #171717;
+
+  --ds-gray-alpha-100: rgba(0, 0, 0, 0.04);
+  --ds-gray-alpha-200: rgba(0, 0, 0, 0.06);
+  --ds-gray-alpha-300: rgba(0, 0, 0, 0.09);
+  --ds-gray-alpha-400: rgba(0, 0, 0, 0.11);
+
+  --ds-window-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 48%, #ffffff 100%);
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'Geist', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', 'IBM Plex Sans Arabic', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-height: 64px;
+  --page-margin: clamp(20px, 2.5vw, 32px);
+  --page-width: 1280px;
+  --header-width: 1400px;
+  --container: min(var(--page-width), 100% - (var(--page-margin) * 2));
+  --header-container: min(var(--header-width), 100% - (var(--page-margin) * 2));
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --z-rail: 100;
+  --z-drawer: 200;
+}

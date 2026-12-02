@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-
-Sitemap: https://mohammed-ihsan-cv.pages.dev/sitemap.xml

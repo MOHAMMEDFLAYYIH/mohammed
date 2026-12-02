@@ -1,7 +1,8 @@
-*.mov
-*.MOV
-*.mp4
-*.MP4
-*.avi
-*.AVI
-output/
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
