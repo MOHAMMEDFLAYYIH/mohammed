@@ -6,7 +6,7 @@ import { PROJECTS, type Lang, type ProjectItem } from './data/portfolio';
 import { CaseDrawer } from './components/caseDrawer';
 import { bindPageInteractions, renderPageMarkup } from './components/renderApp';
 import { createScrollMotion, type MotionController } from './motion/timelines';
-import { KineticCore3D } from './scene/KineticCore3D';
+import { SystemNetwork3D } from './scene/SystemNetwork3D';
 import {
   applyTheme,
   resolveInitialLang,
@@ -20,7 +20,7 @@ const drawerEl = document.getElementById('caseDrawer')!;
 let currentLang: Lang = resolveInitialLang();
 let currentTheme: ThemeMode = resolveInitialTheme();
 
-let core3d: KineticCore3D | null = null;
+let network3d: SystemNetwork3D | null = null;
 let motionCtrl: MotionController | null = null;
 let disposeInteractions: (() => void) | null = null;
 
@@ -49,8 +49,8 @@ function mountApplication() {
   disposeInteractions = null;
   motionCtrl?.dispose();
   motionCtrl = null;
-  core3d?.dispose();
-  core3d = null;
+  network3d?.dispose();
+  network3d = null;
 
   appRoot.innerHTML = renderPageMarkup(currentLang, currentTheme);
 
@@ -62,10 +62,10 @@ function mountApplication() {
     onSelectTheme: (nextMode) => {
       currentTheme = nextMode;
       applyTheme(nextMode);
-      core3d?.redraw();
+      network3d?.redraw();
     },
     onFocusCapability: (index) => {
-      core3d?.setFocusMode(index);
+      network3d?.setFocusMode(index);
     },
     onOpenCase: (id) => {
       caseDrawer.open(id);
@@ -74,7 +74,7 @@ function mountApplication() {
 
   const prismHost = document.getElementById('prismHost');
   if (prismHost) {
-    core3d = new KineticCore3D(prismHost);
+    network3d = new SystemNetwork3D(prismHost);
   }
 
   motionCtrl = createScrollMotion(appRoot);
@@ -92,7 +92,7 @@ if (initialHash.startsWith('#case=')) {
 
 window.addEventListener('pagehide', () => {
   disposeInteractions?.();
-  core3d?.dispose();
+  network3d?.dispose();
   motionCtrl?.dispose();
   caseDrawer.dispose();
 });

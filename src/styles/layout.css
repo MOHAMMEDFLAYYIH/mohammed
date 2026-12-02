@@ -546,6 +546,112 @@ html[lang='ar'] .v-hero__h1 {
   cursor: grabbing;
 }
 
+.v-net3d.is-node-hover {
+  cursor: pointer;
+}
+
+.v-net3d__labels {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.v-net3d__pill {
+  --node-accent: #0070f3;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--node-accent) 34%, var(--ds-gray-300));
+  background: color-mix(in srgb, var(--ds-background-100) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  direction: ltr;
+  text-align: left;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition:
+    opacity 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    background-color 220ms ease;
+}
+
+.light-theme .v-net3d__pill {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+
+.v-net3d__pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--node-accent);
+  box-shadow: 0 0 10px var(--node-accent);
+  flex-shrink: 0;
+}
+
+.v-net3d__pill-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.v-net3d__pill-text strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ds-gray-1000);
+  letter-spacing: 0.01em;
+}
+
+.v-net3d__pill-text small {
+  font-size: 9.5px;
+  color: var(--ds-gray-800);
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 260ms cubic-bezier(0.16, 1, 0.3, 1), max-height 220ms ease, opacity 220ms ease, margin-top 220ms ease;
+}
+
+.v-net3d__pill.is-active,
+.v-net3d__pill:hover {
+  z-index: 6;
+  border-color: var(--node-accent);
+  background: color-mix(in srgb, var(--ds-background-100) 94%, transparent);
+  box-shadow: 0 0 0 1px var(--node-accent), 0 12px 32px color-mix(in srgb, var(--node-accent) 32%, transparent);
+}
+
+.light-theme .v-net3d__pill.is-active,
+.light-theme .v-net3d__pill:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.v-net3d__pill.is-active .v-net3d__pill-text small,
+.v-net3d__pill:hover .v-net3d__pill-text small {
+  max-width: 170px;
+  max-height: 18px;
+  opacity: 1;
+  margin-top: 2px;
+}
+
+.v-net3d__pill.is-linked {
+  border-color: color-mix(in srgb, var(--node-accent) 65%, var(--ds-gray-400));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--node-accent) 20%, transparent);
+}
+
+.v-net3d__pill.is-dim {
+  opacity: 0.34;
+}
+
 .v-core3d__canvas {
   position: relative;
   z-index: 2;
